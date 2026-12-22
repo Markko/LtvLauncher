@@ -1,3 +1,6 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -64,7 +67,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dialogOptionBackButtonActionShowClock => 'إظهار الساعة';
 
   @override
-  String get dialogTextNoFileExplorer => 'يرجى تثبيت مستكشف الملفات لاختيار صورة.';
+  String get dialogTextNoFileExplorer =>
+      'يرجى تثبيت مستكشف الملفات لاختيار صورة.';
 
   @override
   String disambiguateCategoryTitle(String title) {
@@ -164,10 +168,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get themes => 'السمات';
 
   @override
-  String get hideHighlightOutlineOnHomescreen => 'إخفاء مخطط التمييز على الشاشة الرئيسية';
+  String get hideHighlightOutlineOnHomescreen =>
+      'إخفاء مخطط التمييز على الشاشة الرئيسية';
 
   @override
-  String get appSelectorTransitionAnimation => 'رسوم متحركة لانتقال محدد التطبيقات';
+  String get appSelectorTransitionAnimation =>
+      'رسوم متحركة لانتقال محدد التطبيقات';
 
   @override
   String get sort => 'فرز';
@@ -218,7 +224,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get setAsDefaultLauncher => 'تعيين كمشغل افتراضي';
 
   @override
-  String get defaultLauncherDescription => 'عند تعيينه كمشغل افتراضي، سيعود زر الصفحة الرئيسية دائماً إلى LTvLauncher. سيتم أيضاً تشغيل التلفزيون مباشرة في LTvLauncher.';
+  String get defaultLauncherDescription =>
+      'عند تعيينه كمشغل افتراضي، سيعود زر الصفحة الرئيسية دائماً إلى LTvLauncher. سيتم أيضاً تشغيل التلفزيون مباشرة في LTvLauncher.';
 
   @override
   String get inputs => 'المدخلات';
@@ -244,7 +251,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get importSuccess => 'تم استيراد النسخ الاحتياطي بنجاح';
 
   @override
-  String get importConfirm => 'هل أنت متأكد أنك تريد استيراد النسخ الاحتياطي؟ سيؤدي هذا إلى الكتابة فوق إعداداتك وتخطيطك الحاليين.';
+  String get importConfirm =>
+      'هل أنت متأكد أنك تريد استيراد النسخ الاحتياطي؟ سيؤدي هذا إلى الكتابة فوق إعداداتك وتخطيطك الحاليين.';
 
   @override
   String get noBackupFiles => 'لم يتم العثور على ملفات نسخ احتياطي';
@@ -272,10 +280,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get continueWatching => 'متابعة المشاهدة';
 
   @override
-  String get showContinueWatchingOnHome => 'إظهار متابعة المشاهدة على الصفحة الرئيسية';
+  String get showContinueWatchingOnHome =>
+      'إظهار متابعة المشاهدة على الصفحة الرئيسية';
 
   @override
-  String get permissionDeniedContinueWatching => 'الإذن مطلوب لإظهار متابعة المشاهدة';
+  String get permissionDeniedContinueWatching =>
+      'الإذن مطلوب لإظهار متابعة المشاهدة';
 
   @override
   String get interface => 'الواجهة';
@@ -302,13 +312,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get screensaverAnimationBounce => 'ارتداد DVD';
 
   @override
-  String get screensaverAnimationBounceSubtitle => 'ارتداد شعار DVD الكلاسيكي مع تغير الألوان عند الحواف';
+  String get screensaverAnimationBounceSubtitle =>
+      'ارتداد شعار DVD الكلاسيكي مع تغير الألوان عند الحواف';
 
   @override
   String get screensaverAnimationFade => 'تلاشٍ هادئ';
 
   @override
-  String get screensaverAnimationFadeSubtitle => 'تلاشٍ وظهور سلس في مواضع جديدة';
+  String get screensaverAnimationFadeSubtitle =>
+      'تلاشٍ وظهور سلس في مواضع جديدة';
 
   @override
   String get screensaverAnimationScatter => 'تبعثر الحروف';
@@ -446,7 +458,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fahrenheit => 'فهرنهايت (°F)';
 
   @override
-  String get breezyWeatherSetupHint => 'قم بتثبيت تطبيق Breezy Weather وتفعيل \'مشاركة البيانات المحلية\' في إعداداته لعرض الطقس وتحذيرات الأمطار.';
+  String get breezyWeatherSetupHint =>
+      'قم بتثبيت تطبيق Breezy Weather وتفعيل \'مشاركة البيانات المحلية\' في إعداداته لعرض الطقس وتحذيرات الأمطار.';
 
   @override
   String get displayAndScreensaver => 'الشاشة وشاشة التوقف';
@@ -455,7 +468,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notifications => 'الإشعارات';
 
   @override
-  String get continueWatchingDescription => 'عرض الأفلام والبرامج التلفزيونية التي تمت مشاهدتها مؤخرًا على الشاشة الرئيسية';
+  String get continueWatchingDescription =>
+      'عرض الأفلام والبرامج التلفزيونية التي تمت مشاهدتها مؤخرًا على الشاشة الرئيسية';
 
   @override
   String get requestPermission => 'طلب الإذن';
@@ -467,7 +481,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get openApp => 'فتح';
 
   @override
-  String get noBlockedAppsDesc => 'يُسمح لجميع التطبيقات حاليًا بإظهار الإشعارات';
+  String get noBlockedAppsDesc =>
+      'يُسمح لجميع التطبيقات حاليًا بإظهار الإشعارات';
 
   @override
   String get notificationsAllowed => 'الإشعارات مسموحة';

@@ -1,3 +1,6 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -58,13 +61,15 @@ class AppLocalizationsHi extends AppLocalizations {
   String get dialogOptionBackButtonActionDoNothing => 'कुछ न करें';
 
   @override
-  String get dialogOptionBackButtonActionShowScreensaver => 'स्क्रीनसेवर दिखाएं';
+  String get dialogOptionBackButtonActionShowScreensaver =>
+      'स्क्रीनसेवर दिखाएं';
 
   @override
   String get dialogOptionBackButtonActionShowClock => 'घड़ी दिखाएं';
 
   @override
-  String get dialogTextNoFileExplorer => 'कृपया चित्र चुनने के लिए फ़ाइल एक्सप्लोरर इंस्टॉल करें।';
+  String get dialogTextNoFileExplorer =>
+      'कृपया चित्र चुनने के लिए फ़ाइल एक्सप्लोरर इंस्टॉल करें।';
 
   @override
   String disambiguateCategoryTitle(String title) {
@@ -164,7 +169,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get themes => 'थीम';
 
   @override
-  String get hideHighlightOutlineOnHomescreen => 'होम स्क्रीन पर हाइलाइट आउटलाइन छिपाएं';
+  String get hideHighlightOutlineOnHomescreen =>
+      'होम स्क्रीन पर हाइलाइट आउटलाइन छिपाएं';
 
   @override
   String get appSelectorTransitionAnimation => 'ऐप सेलेक्टर ट्रांज़िशन एनिमेशन';
@@ -218,7 +224,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get setAsDefaultLauncher => 'डिफ़ॉल्ट लॉन्चर के रूप में सेट करें';
 
   @override
-  String get defaultLauncherDescription => 'डिफ़ॉल्ट लॉन्चर के रूप में सेट होने पर, होम बटन हमेशा LTvLauncher पर वापस आएगा। टीवी भी सीधे LTvLauncher में बूट होगा।';
+  String get defaultLauncherDescription =>
+      'डिफ़ॉल्ट लॉन्चर के रूप में सेट होने पर, होम बटन हमेशा LTvLauncher पर वापस आएगा। टीवी भी सीधे LTvLauncher में बूट होगा।';
 
   @override
   String get inputs => 'इनपुट';
@@ -244,7 +251,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get importSuccess => 'बैकअप सफलतापूर्वक आयात किया गया';
 
   @override
-  String get importConfirm => 'क्या आप वाकई बैकअप आयात करना चाहते हैं? यह आपकी वर्तमान सेटिंग्स और लेआउट को ओवरराइट कर देगा।';
+  String get importConfirm =>
+      'क्या आप वाकई बैकअप आयात करना चाहते हैं? यह आपकी वर्तमान सेटिंग्स और लेआउट को ओवरराइट कर देगा।';
 
   @override
   String get noBackupFiles => 'कोई बैकअप फ़ाइल नहीं मिली';
@@ -275,7 +283,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get showContinueWatchingOnHome => 'होम पर \'देखना जारी रखें\' दिखाएं';
 
   @override
-  String get permissionDeniedContinueWatching => '\'देखना जारी रखें\' दिखाने के लिए अनुमति आवश्यक है';
+  String get permissionDeniedContinueWatching =>
+      '\'देखना जारी रखें\' दिखाने के लिए अनुमति आवश्यक है';
 
   @override
   String get interface => 'इंटरफ़ेस';
@@ -302,13 +311,15 @@ class AppLocalizationsHi extends AppLocalizations {
   String get screensaverAnimationBounce => 'डीवीडी बाउंस';
 
   @override
-  String get screensaverAnimationBounceSubtitle => 'दीवार से टकराने पर रंग बदलने वाला क्लासिक डीवीडी लोगो बाउंस';
+  String get screensaverAnimationBounceSubtitle =>
+      'दीवार से टकराने पर रंग बदलने वाला क्लासिक डीवीडी लोगो बाउंस';
 
   @override
   String get screensaverAnimationFade => 'शांत फ़ेड';
 
   @override
-  String get screensaverAnimationFadeSubtitle => 'नए स्थानों पर सहजता से फ़ेड आउट और इन';
+  String get screensaverAnimationFadeSubtitle =>
+      'नए स्थानों पर सहजता से फ़ेड आउट और इन';
 
   @override
   String get screensaverAnimationScatter => 'अक्षर बिखराव';
@@ -446,7 +457,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get fahrenheit => 'फ़ारेनहाइट (°F)';
 
   @override
-  String get breezyWeatherSetupHint => 'मौसम और बारिश की चेतावनी देखने के लिए Breezy Weather इंस्टॉल करें और उसकी सेटिंग्स में \'स्थानीय डेटा साझाकरण\' सक्षम करें।';
+  String get breezyWeatherSetupHint =>
+      'मौसम और बारिश की चेतावनी देखने के लिए Breezy Weather इंस्टॉल करें और उसकी सेटिंग्स में \'स्थानीय डेटा साझाकरण\' सक्षम करें।';
 
   @override
   String get displayAndScreensaver => 'डिस्प्ले और स्क्रीनसेवर';
@@ -455,7 +467,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get notifications => 'सूचनाएं';
 
   @override
-  String get continueWatchingDescription => 'होम स्क्रीन पर हाल ही में देखी गई फिल्में और टीवी शो दिखाएं';
+  String get continueWatchingDescription =>
+      'होम स्क्रीन पर हाल ही में देखी गई फिल्में और टीवी शो दिखाएं';
 
   @override
   String get requestPermission => 'अनुमति का अनुरोध करें';
@@ -467,7 +480,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get openApp => 'खोलें';
 
   @override
-  String get noBlockedAppsDesc => 'सभी ऐप्स को वर्तमान में सूचनाएं दिखाने की अनुमति है';
+  String get noBlockedAppsDesc =>
+      'सभी ऐप्स को वर्तमान में सूचनाएं दिखाने की अनुमति है';
 
   @override
   String get notificationsAllowed => 'सूचनाएं चालू हैं';

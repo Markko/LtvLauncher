@@ -1,3 +1,6 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -64,7 +67,8 @@ class AppLocalizationsHe extends AppLocalizations {
   String get dialogOptionBackButtonActionShowClock => 'הצגת שעון';
 
   @override
-  String get dialogTextNoFileExplorer => 'נא להתקין סייר קבצים כדי לבחור תמונה.';
+  String get dialogTextNoFileExplorer =>
+      'נא להתקין סייר קבצים כדי לבחור תמונה.';
 
   @override
   String disambiguateCategoryTitle(String title) {
@@ -209,16 +213,19 @@ class AppLocalizationsHe extends AppLocalizations {
   String get accessibility => 'נגישות';
 
   @override
-  String get defaultLauncherIsDefault => 'LTvLauncher הוא מסך הבית המוגדר כברירת מחדל';
+  String get defaultLauncherIsDefault =>
+      'LTvLauncher הוא מסך הבית המוגדר כברירת מחדל';
 
   @override
-  String get defaultLauncherNotDefault => 'LTvLauncher אינו מוגדר כמסך הבית כברירת מחדל';
+  String get defaultLauncherNotDefault =>
+      'LTvLauncher אינו מוגדר כמסך הבית כברירת מחדל';
 
   @override
   String get setAsDefaultLauncher => 'הגדרה כמסך הבית כברירת מחדל';
 
   @override
-  String get defaultLauncherDescription => 'כאשר מוגדר כמסך הבית כברירת מחדל, כפתור הבית תמיד יחזיר אל LTvLauncher. הטלוויזיה גם תופעל ישירות לתוך LTvLauncher.';
+  String get defaultLauncherDescription =>
+      'כאשר מוגדר כמסך הבית כברירת מחדל, כפתור הבית תמיד יחזיר אל LTvLauncher. הטלוויזיה גם תופעל ישירות לתוך LTvLauncher.';
 
   @override
   String get inputs => 'כניסות';
@@ -244,7 +251,8 @@ class AppLocalizationsHe extends AppLocalizations {
   String get importSuccess => 'הגיבוי יובא בהצלחה';
 
   @override
-  String get importConfirm => 'האם אתה בטוח שברצונך לייבא את הגיבוי? פעולה זו תחליף את ההגדרות והפריסה הנוכחיות שלך.';
+  String get importConfirm =>
+      'האם אתה בטוח שברצונך לייבא את הגיבוי? פעולה זו תחליף את ההגדרות והפריסה הנוכחיות שלך.';
 
   @override
   String get noBackupFiles => 'לא נמצאו קבצי גיבוי';
@@ -275,7 +283,8 @@ class AppLocalizationsHe extends AppLocalizations {
   String get showContinueWatchingOnHome => 'הצגת \'המשך צפייה\' במסך הבית';
 
   @override
-  String get permissionDeniedContinueWatching => 'נדרשת הרשאה להצגת \'המשך צפייה\'';
+  String get permissionDeniedContinueWatching =>
+      'נדרשת הרשאה להצגת \'המשך צפייה\'';
 
   @override
   String get interface => 'ממשק';
@@ -302,13 +311,15 @@ class AppLocalizationsHe extends AppLocalizations {
   String get screensaverAnimationBounce => 'הקפצת DVD';
 
   @override
-  String get screensaverAnimationBounceSubtitle => 'הקפצה קלאסית של לוגו DVD מרחף עם שינויי צבע בקירות';
+  String get screensaverAnimationBounceSubtitle =>
+      'הקפצה קלאסית של לוגו DVD מרחף עם שינויי צבע בקירות';
 
   @override
   String get screensaverAnimationFade => 'עמעום מינימלי';
 
   @override
-  String get screensaverAnimationFadeSubtitle => 'עמעום חלק פנימה והחוצה במיקומים חדשים';
+  String get screensaverAnimationFadeSubtitle =>
+      'עמעום חלק פנימה והחוצה במיקומים חדשים';
 
   @override
   String get screensaverAnimationScatter => 'פיזור תווים';
@@ -332,7 +343,8 @@ class AppLocalizationsHe extends AppLocalizations {
   String get systemWidePopupAlert => 'התראת חלון קופץ בכלל המערכת';
 
   @override
-  String get overlayPermissionRequired => 'נדרשת הרשאת תצוגה מעל יישומים אחרים (Overlay)';
+  String get overlayPermissionRequired =>
+      'נדרשת הרשאת תצוגה מעל יישומים אחרים (Overlay)';
 
   @override
   String get enabled => 'מופעל';
@@ -446,7 +458,8 @@ class AppLocalizationsHe extends AppLocalizations {
   String get fahrenheit => 'פרנהייט (°F)';
 
   @override
-  String get breezyWeatherSetupHint => 'יש להתקין את Breezy Weather ולהפעיל את \'Local data sharing\' / \'Gadgetbridge\' בהגדרות שלו כדי לראות התראות מזג אוויר וגשם.';
+  String get breezyWeatherSetupHint =>
+      'יש להתקין את Breezy Weather ולהפעיל את \'Local data sharing\' / \'Gadgetbridge\' בהגדרות שלו כדי לראות התראות מזג אוויר וגשם.';
 
   @override
   String get displayAndScreensaver => 'תצוגה ושומר מסך';
@@ -455,7 +468,8 @@ class AppLocalizationsHe extends AppLocalizations {
   String get notifications => 'התראות';
 
   @override
-  String get continueWatchingDescription => 'הצגת סרטים ותוכניות טלוויזיה שנצפו לאחרונה מאפליקציות נתמכות במסך הבית שלך';
+  String get continueWatchingDescription =>
+      'הצגת סרטים ותוכניות טלוויזיה שנצפו לאחרונה מאפליקציות נתמכות במסך הבית שלך';
 
   @override
   String get requestPermission => 'בקשת הרשאה';

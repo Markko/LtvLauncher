@@ -1,3 +1,6 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -64,7 +67,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dialogOptionBackButtonActionShowClock => 'Show clock';
 
   @override
-  String get dialogTextNoFileExplorer => 'Please install a file explorer in order to pick a picture.';
+  String get dialogTextNoFileExplorer =>
+      'Please install a file explorer in order to pick a picture.';
 
   @override
   String disambiguateCategoryTitle(String title) {
@@ -164,10 +168,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get themes => 'Themes';
 
   @override
-  String get hideHighlightOutlineOnHomescreen => 'Hide highlight outline on homescreen';
+  String get hideHighlightOutlineOnHomescreen =>
+      'Hide highlight outline on homescreen';
 
   @override
-  String get appSelectorTransitionAnimation => 'App selector transition animation';
+  String get appSelectorTransitionAnimation =>
+      'App selector transition animation';
 
   @override
   String get sort => 'Sort';
@@ -212,13 +218,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get defaultLauncherIsDefault => 'LTvLauncher is the default launcher';
 
   @override
-  String get defaultLauncherNotDefault => 'LTvLauncher is not the default launcher';
+  String get defaultLauncherNotDefault =>
+      'LTvLauncher is not the default launcher';
 
   @override
   String get setAsDefaultLauncher => 'Set as default launcher';
 
   @override
-  String get defaultLauncherDescription => 'When set as the default launcher, the Home button will always return to LTvLauncher. The TV will also boot directly into LTvLauncher.';
+  String get defaultLauncherDescription =>
+      'When set as the default launcher, the Home button will always return to LTvLauncher. The TV will also boot directly into LTvLauncher.';
 
   @override
   String get inputs => 'Inputs';
@@ -244,7 +252,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get importSuccess => 'Backup imported successfully';
 
   @override
-  String get importConfirm => 'Are you sure you want to import the backup? This will overwrite your current settings and layout.';
+  String get importConfirm =>
+      'Are you sure you want to import the backup? This will overwrite your current settings and layout.';
 
   @override
   String get noBackupFiles => 'No backup files found';
@@ -275,7 +284,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get showContinueWatchingOnHome => 'Show Continue Watching on Home';
 
   @override
-  String get permissionDeniedContinueWatching => 'Permission required to show Continue Watching';
+  String get permissionDeniedContinueWatching =>
+      'Permission required to show Continue Watching';
 
   @override
   String get interface => 'Interface';
@@ -302,19 +312,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get screensaverAnimationBounce => 'DVD Bounce';
 
   @override
-  String get screensaverAnimationBounceSubtitle => 'Classic floating DVD logo bounce with wall color shifts';
+  String get screensaverAnimationBounceSubtitle =>
+      'Classic floating DVD logo bounce with wall color shifts';
 
   @override
   String get screensaverAnimationFade => 'Minimal Fade';
 
   @override
-  String get screensaverAnimationFadeSubtitle => 'Smooth fade out and in at new positions';
+  String get screensaverAnimationFadeSubtitle =>
+      'Smooth fade out and in at new positions';
 
   @override
   String get screensaverAnimationScatter => 'Character Scatter';
 
   @override
-  String get screensaverAnimationScatterSubtitle => 'Playful bouncing characters';
+  String get screensaverAnimationScatterSubtitle =>
+      'Playful bouncing characters';
 
   @override
   String get dataUsagePeriod => 'Data Usage Period';
@@ -446,7 +459,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fahrenheit => 'Fahrenheit (°F)';
 
   @override
-  String get breezyWeatherSetupHint => 'Install Breezy Weather and enable \'Local data sharing\' / \'Gadgetbridge\' in its settings to see weather and rain warnings.';
+  String get breezyWeatherSetupHint =>
+      'Install Breezy Weather and enable \'Local data sharing\' / \'Gadgetbridge\' in its settings to see weather and rain warnings.';
 
   @override
   String get displayAndScreensaver => 'Display & Screensaver';
@@ -455,7 +469,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifications => 'Notifications';
 
   @override
-  String get continueWatchingDescription => 'Show recently watched movies and TV shows from supported apps on your home screen';
+  String get continueWatchingDescription =>
+      'Show recently watched movies and TV shows from supported apps on your home screen';
 
   @override
   String get requestPermission => 'Request Permission';
@@ -467,7 +482,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get openApp => 'Open';
 
   @override
-  String get noBlockedAppsDesc => 'All applications are currently allowed to show notifications';
+  String get noBlockedAppsDesc =>
+      'All applications are currently allowed to show notifications';
 
   @override
   String get notificationsAllowed => 'Notifications Allowed';

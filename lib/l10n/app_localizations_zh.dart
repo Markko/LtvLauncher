@@ -1,3 +1,6 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -218,7 +221,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get setAsDefaultLauncher => '设为默认桌面';
 
   @override
-  String get defaultLauncherDescription => '设为默认桌面后，按 Home 键将始终返回 LTvLauncher。电视开机也会直接进入 LTvLauncher。';
+  String get defaultLauncherDescription =>
+      '设为默认桌面后，按 Home 键将始终返回 LTvLauncher。电视开机也会直接进入 LTvLauncher。';
 
   @override
   String get inputs => '输入源';
@@ -446,7 +450,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fahrenheit => '华氏度 (°F)';
 
   @override
-  String get breezyWeatherSetupHint => '安装 Breezy Weather 并在其设置中开启“本地数据共享”/“Gadgetbridge”以显示天气和降雨预警。';
+  String get breezyWeatherSetupHint =>
+      '安装 Breezy Weather 并在其设置中开启“本地数据共享”/“Gadgetbridge”以显示天气和降雨预警。';
 
   @override
   String get displayAndScreensaver => '显示与屏幕保护程序';
@@ -502,7 +507,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
 class AppLocalizationsZhHant extends AppLocalizationsZh {
-  AppLocalizationsZhHant(): super('zh_Hant');
+  AppLocalizationsZhHant() : super('zh_Hant');
 
   @override
   String get aboutFlauncher => '關於 LTvLauncher';
@@ -716,7 +721,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get setAsDefaultLauncher => '設為預設啟動器';
 
   @override
-  String get defaultLauncherDescription => '設為預設啟動器後，按下主畫面鍵一律會回到 LTvLauncher，電視開機時也會直接進入 LTvLauncher。';
+  String get defaultLauncherDescription =>
+      '設為預設啟動器後，按下主畫面鍵一律會回到 LTvLauncher，電視開機時也會直接進入 LTvLauncher。';
 
   @override
   String get inputs => '輸入';
@@ -944,7 +950,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get fahrenheit => '華氏（°F）';
 
   @override
-  String get breezyWeatherSetupHint => '請安裝 Breezy Weather，並在其設定中啟用「本機資料分享」/「Gadgetbridge」，才能看到天氣與降雨警示。';
+  String get breezyWeatherSetupHint =>
+      '請安裝 Breezy Weather，並在其設定中啟用「本機資料分享」/「Gadgetbridge」，才能看到天氣與降雨警示。';
 
   @override
   String get displayAndScreensaver => '顯示與螢幕保護程式';

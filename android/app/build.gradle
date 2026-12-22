@@ -62,15 +62,20 @@ android {
         includeInBundle = false
     }
 
+    compileSdk 36
+    ndkVersion flutter.ndkVersion
+
     defaultConfig {
         applicationId "com.leanbitlab.ltvL"
-        compileSdk 35
-        minSdk 21
+        minSdk 24
         targetSdk 35
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
-        ndk {
-            abiFilters 'armeabi-v7a', 'arm64-v8a'
+        // --split-per-abi sets up its own ABI splits, which cannot be combined with abiFilters.
+        if (!project.hasProperty('split-per-abi')) {
+            ndk {
+                abiFilters 'armeabi-v7a', 'arm64-v8a'
+            }
         }
     }
 
@@ -90,30 +95,14 @@ android {
         debug {
             applicationIdSuffix '.debug'
             signingConfig signingConfigs.debug
-            ndk {
-                abiFilters 'armeabi-v7a', 'arm64-v8a'
-            }
         }
         release {
             minifyEnabled true
             shrinkResources true
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             if (hasKeystore) {
                 signingConfig signingConfigs.release
             }
-            ndk {
-                abiFilters 'armeabi-v7a', 'arm64-v8a'
-            }
-        }
-    }
-
-    splits {
-        abi {
-            // https://stackoverflow.com/a/39950584/21037183
-            enable gradle.startParameter.taskNames.any { it.contains("assembleRelease") } && System.getenv("UNIVERSAL_ONLY") != "true"
-            reset()
-            include "armeabi-v7a", "arm64-v8a"
-            universalApk true
         }
     }
 
@@ -123,18 +112,6 @@ android {
     }
 
     namespace 'com.leanbitlab.ltvL'
-
-    applicationVariants.all { variant ->
-        variant.outputs.all { output ->
-            output.versionCodeOverride = variant.versionCode
-            def abi = output.getFilter(com.android.build.OutputFile.ABI)
-            if (abi != null) {
-                outputFileName = "LTvLauncher-${abi}-${variant.buildType.name}.apk"
-            } else {
-                outputFileName = "LTvLauncher-universal-${variant.buildType.name}.apk"
-            }
-        }
-    }
 }
 
 flutter {

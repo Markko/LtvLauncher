@@ -1,3 +1,6 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -19,7 +22,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get alphabetical => 'За алфавітним порядком';
 
   @override
-  String get appCardHighlightAnimation => 'Анімація підсвічування картки застосунку';
+  String get appCardHighlightAnimation =>
+      'Анімація підсвічування картки застосунку';
 
   @override
   String get appInfo => 'Відомості про застосунок';
@@ -64,7 +68,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get dialogOptionBackButtonActionShowClock => 'Показати годинник';
 
   @override
-  String get dialogTextNoFileExplorer => 'Щоб вибрати зображення, установіть файловий менеджер.';
+  String get dialogTextNoFileExplorer =>
+      'Щоб вибрати зображення, установіть файловий менеджер.';
 
   @override
   String disambiguateCategoryTitle(String title) {
@@ -158,16 +163,19 @@ class AppLocalizationsUk extends AppLocalizations {
   String get showCategoryTitles => 'Показувати назви категорій';
 
   @override
-  String get showCategoryAppCount => 'Показувати кількість застосунків у категоріях';
+  String get showCategoryAppCount =>
+      'Показувати кількість застосунків у категоріях';
 
   @override
   String get themes => 'Теми';
 
   @override
-  String get hideHighlightOutlineOnHomescreen => 'Приховати контур виділення на головному екрані';
+  String get hideHighlightOutlineOnHomescreen =>
+      'Приховати контур виділення на головному екрані';
 
   @override
-  String get appSelectorTransitionAnimation => 'Анімація переходів під час вибору застосунку';
+  String get appSelectorTransitionAnimation =>
+      'Анімація переходів під час вибору застосунку';
 
   @override
   String get sort => 'Сортування';
@@ -209,16 +217,19 @@ class AppLocalizationsUk extends AppLocalizations {
   String get accessibility => 'Доступність';
 
   @override
-  String get defaultLauncherIsDefault => 'LTvLauncher є лаунчером за замовчуванням';
+  String get defaultLauncherIsDefault =>
+      'LTvLauncher є лаунчером за замовчуванням';
 
   @override
-  String get defaultLauncherNotDefault => 'LTvLauncher не є лаунчером за замовчуванням';
+  String get defaultLauncherNotDefault =>
+      'LTvLauncher не є лаунчером за замовчуванням';
 
   @override
   String get setAsDefaultLauncher => 'Установити лаунчером за замовчуванням';
 
   @override
-  String get defaultLauncherDescription => 'Якщо установити LTvLauncher лаунчером за замовчуванням, кнопка «Домівка» завжди повертатиме на головний екран LTvLauncher. Телевізор також запускатиметься одразу в LTvLauncher.';
+  String get defaultLauncherDescription =>
+      'Якщо установити LTvLauncher лаунчером за замовчуванням, кнопка «Домівка» завжди повертатиме на головний екран LTvLauncher. Телевізор також запускатиметься одразу в LTvLauncher.';
 
   @override
   String get inputs => 'Джерела сигналу';
@@ -244,7 +255,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get importSuccess => 'Резервну копію успішно імпортовано';
 
   @override
-  String get importConfirm => 'Імпортувати резервну копію? Поточні налаштування та компонування буде замінено.';
+  String get importConfirm =>
+      'Імпортувати резервну копію? Поточні налаштування та компонування буде замінено.';
 
   @override
   String get noBackupFiles => 'Файли резервних копій не знайдено';
@@ -266,16 +278,19 @@ class AppLocalizationsUk extends AppLocalizations {
   String get notificationBell => 'Значок сповіщень';
 
   @override
-  String get autoHideNotificationBell => 'Автоматично приховувати значок сповіщень';
+  String get autoHideNotificationBell =>
+      'Автоматично приховувати значок сповіщень';
 
   @override
   String get continueWatching => 'Продовжити перегляд';
 
   @override
-  String get showContinueWatchingOnHome => 'Показувати «Продовжити перегляд» на головному екрані';
+  String get showContinueWatchingOnHome =>
+      'Показувати «Продовжити перегляд» на головному екрані';
 
   @override
-  String get permissionDeniedContinueWatching => 'Для показу «Продовжити перегляд» потрібен дозвіл';
+  String get permissionDeniedContinueWatching =>
+      'Для показу «Продовжити перегляд» потрібен дозвіл';
 
   @override
   String get interface => 'Інтерфейс';
@@ -302,19 +317,22 @@ class AppLocalizationsUk extends AppLocalizations {
   String get screensaverAnimationBounce => 'Відбивання DVD';
 
   @override
-  String get screensaverAnimationBounceSubtitle => 'Класичне відбивання логотипа DVD з зміною кольору біля країв';
+  String get screensaverAnimationBounceSubtitle =>
+      'Класичне відбивання логотипа DVD з зміною кольору біля країв';
 
   @override
   String get screensaverAnimationFade => 'Мінімальне згасання';
 
   @override
-  String get screensaverAnimationFadeSubtitle => 'Плавне згасання й поява в нових позиціях';
+  String get screensaverAnimationFadeSubtitle =>
+      'Плавне згасання й поява в нових позиціях';
 
   @override
   String get screensaverAnimationScatter => 'Розсіювання символів';
 
   @override
-  String get screensaverAnimationScatterSubtitle => 'Жваві символи, що відскакують';
+  String get screensaverAnimationScatterSubtitle =>
+      'Жваві символи, що відскакують';
 
   @override
   String get dataUsagePeriod => 'Період обліку трафіку';
@@ -332,7 +350,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get systemWidePopupAlert => 'Системне спливне сповіщення';
 
   @override
-  String get overlayPermissionRequired => 'Потрібен дозвіл на показ поверх інших застосунків';
+  String get overlayPermissionRequired =>
+      'Потрібен дозвіл на показ поверх інших застосунків';
 
   @override
   String get enabled => 'Увімкнено';
@@ -341,7 +360,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get disabled => 'Вимкнено';
 
   @override
-  String get showAppNamesBelowIcons => 'Показувати назви застосунків під піктограмами';
+  String get showAppNamesBelowIcons =>
+      'Показувати назви застосунків під піктограмами';
 
   @override
   String get dataUsage => 'Використання даних';
@@ -446,7 +466,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get fahrenheit => 'Фаренгейт (°F)';
 
   @override
-  String get breezyWeatherSetupHint => 'Установіть Breezy Weather і ввімкніть «Локальний обмін даними» або «Gadgetbridge» у його налаштуваннях, щоб переглядати погодні й дощові попередження.';
+  String get breezyWeatherSetupHint =>
+      'Установіть Breezy Weather і ввімкніть «Локальний обмін даними» або «Gadgetbridge» у його налаштуваннях, щоб переглядати погодні й дощові попередження.';
 
   @override
   String get displayAndScreensaver => 'Екран і заставка';
@@ -455,7 +476,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get notifications => 'Сповіщення';
 
   @override
-  String get continueWatchingDescription => 'Показувати нещодавно переглянуті фільми й телешоу з підтримуваних застосунків на головному екрані';
+  String get continueWatchingDescription =>
+      'Показувати нещодавно переглянуті фільми й телешоу з підтримуваних застосунків на головному екрані';
 
   @override
   String get requestPermission => 'Запитати дозвіл';
@@ -467,7 +489,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get openApp => 'Відкрити';
 
   @override
-  String get noBlockedAppsDesc => 'Усі застосунки наразі можуть показувати сповіщення';
+  String get noBlockedAppsDesc =>
+      'Усі застосунки наразі можуть показувати сповіщення';
 
   @override
   String get notificationsAllowed => 'Сповіщення дозволено';
@@ -482,7 +505,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get dpadOptionsHint => 'OK: параметри';
 
   @override
-  String get autoAddNewApps => 'Додавати щойно встановлені застосунки до лаунчера';
+  String get autoAddNewApps =>
+      'Додавати щойно встановлені застосунки до лаунчера';
 
   @override
   String get whatsNew => 'Що нового';

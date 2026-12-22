@@ -74,6 +74,8 @@ android {
         // --split-per-abi sets up its own ABI splits, which cannot be combined with abiFilters.
         if (!project.hasProperty('split-per-abi')) {
             ndk {
+                // Flutter pre-fills this with x86_64, which we do not build libflutter/libapp for.
+                abiFilters.clear()
                 abiFilters 'armeabi-v7a', 'arm64-v8a'
             }
         }

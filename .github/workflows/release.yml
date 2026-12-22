@@ -12,92 +12,141 @@ on:
         default: 'v-dev'
 
 permissions:
-  contents: write
+  contents: read
 
+# The signing key is only available to the "sign" job, which runs no third-party action and no project
+# or dependency code. Only the "publish" job can write to the repository, and it never sees the key.
 jobs:
-  build-and-release:
+  build:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Set up Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
         with:
           distribution: 'zulu'
           java-version: '21'
 
-      - name: Install SQLite
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y sqlite3 libsqlite3-dev
-
       - name: Set up Flutter
-        uses: subosito/flutter-action@v2
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
-          flutter-version: '3.24.5'
+          flutter-version: '3.50.4'
 
       - name: Install Dependencies
-        run: flutter pub get
+        run: flutter pub get --enforce-lockfile
 
       - name: Generate Mocks
-        run: flutter pub run build_runner build --delete-conflicting-outputs
+        run: dart run build_runner build
 
       - name: Generate Database Migrations Schema
-        run: flutter pub run drift_dev schema generate drift_schemas/ test/generated_migrations/
+        run: dart run drift_dev schema generate drift_schemas/ test/generated_migrations/
 
       - name: Run Tests
         run: flutter test
 
-      - name: Configure Keystore Signing
+      - name: Build Unsigned Release APKs
+        run: |
+          out=build/app/outputs/flutter-apk
+          mkdir -p dist
+          flutter build apk --release --target-platform=android-arm,android-arm64
+          mv "$out/app-release.apk" dist/LTvLauncher-universal-release.apk
+          flutter build apk --release --split-per-abi --target-platform=android-arm,android-arm64
+          mv "$out/app-armeabi-v7a-release.apk" dist/LTvLauncher-armeabi-v7a-release.apk
+          mv "$out/app-arm64-v8a-release.apk" dist/LTvLauncher-arm64-v8a-release.apk
+          # The release notes script reads the APK sizes from here.
+          cp dist/*.apk "$out/"
+
+      - name: Generate Release Notes
+        env:
+          TAG_NAME: ${{ github.event.inputs.tag_name || github.ref_name }}
+        run: |
+          python3 .github/scripts/generate_release_notes.py
+          mv release_notes.md dist/
+
+      - name: Upload Unsigned APKs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unsigned
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
+
+  sign:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions: {}
+
+    steps:
+      - name: Download Unsigned APKs
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: unsigned
+          path: dist
+
+      - name: Sign APKs
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           if [ -z "$KEYSTORE_BASE64" ]; then
             echo "::error::KEYSTORE_BASE64 is empty, refusing to publish unsigned APKs"
             exit 1
           fi
-          python3 -c "import os, base64; s = os.environ['KEYSTORE_BASE64']; s = ''.join(s.split()); m = len(s) % 4; s += '=' * (4 - m) if m else ''; open('android/my-release-key.jks', 'wb').write(base64.b64decode(s))"
+          keystore="$RUNNER_TEMP/release.jks"
+          trap 'rm -f "$keystore"' EXIT
+          python3 -c "import os, sys, base64; s = ''.join(os.environ['KEYSTORE_BASE64'].split()); s += '=' * (-len(s) % 4); open(sys.argv[1], 'wb').write(base64.b64decode(s))" "$keystore"
+          tools="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -n 1)"
+          for apk in dist/*.apk; do
+            "$tools/zipalign" -c -P 16 4 "$apk"
+            "$tools/apksigner" sign --ks "$keystore" --ks-key-alias "$KEY_ALIAS" \
+              --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD "$apk"
+            "$tools/apksigner" verify --print-certs "$apk"
+          done
+          rm -f dist/*.idsig
 
-      - name: Build Release APKs
-        env:
-          KEYSTORE_FILE: "../my-release-key.jks"
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: |
-          # Build universal APK first
-          flutter build apk --release --target-platform=android-arm,android-arm64
-          # Rename/save it temporarily
-          mv build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/app-release.apk.temp
-          # Build split APKs
-          flutter build apk --release --split-per-abi --target-platform=android-arm,android-arm64
-          # Rename to final LTvLauncher-* names
-          mv build/app/outputs/flutter-apk/app-release.apk.temp build/app/outputs/flutter-apk/LTvLauncher-universal-release.apk
-          mv build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk build/app/outputs/flutter-apk/LTvLauncher-armeabi-v7a-release.apk
-          mv build/app/outputs/flutter-apk/app-arm64-v8a-release.apk build/app/outputs/flutter-apk/LTvLauncher-arm64-v8a-release.apk
+      - name: Upload Signed APKs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: signed
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
 
-      - name: Generate Release Notes
-        env:
-          TAG_NAME: ${{ github.event.inputs.tag_name || github.ref_name }}
-        run: python3 .github/scripts/generate_release_notes.py
+  publish:
+    needs: sign
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download Signed APKs
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: signed
 
       - name: Create GitHub Release and Upload APKs
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ github.event.inputs.tag_name || github.ref_name }}
-          body_path: release_notes.md
-          files: |
-            build/app/outputs/flutter-apk/LTvLauncher-universal-release.apk
-            build/app/outputs/flutter-apk/LTvLauncher-armeabi-v7a-release.apk
-            build/app/outputs/flutter-apk/LTvLauncher-arm64-v8a-release.apk
-          draft: false
-          prerelease: ${{ contains(github.event.inputs.tag_name || github.ref_name, '-') }}
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG_NAME: ${{ github.event.inputs.tag_name || github.ref_name }}
+        run: |
+          prerelease=false
+          case "$TAG_NAME" in *-*) prerelease=true ;; esac
+          if gh release view "$TAG_NAME" > /dev/null 2>&1; then
+            gh release edit "$TAG_NAME" --notes-file release_notes.md --prerelease="$prerelease"
+            gh release upload "$TAG_NAME" LTvLauncher-*.apk --clobber
+          else
+            gh release create "$TAG_NAME" LTvLauncher-*.apk --target "$GITHUB_SHA" \
+              --title "$TAG_NAME" --notes-file release_notes.md --prerelease="$prerelease"
+          fi
 
       # Stable releases only (v* tags without a "-"). Posts the release to the Telegram channel; needs the secrets
       # TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID. The script lives in LeanBitLab/LeanType (docs/scripts/telegram_post.py).

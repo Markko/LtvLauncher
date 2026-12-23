@@ -40,7 +40,7 @@ void main() {
     await tester.pumpWidget(buildSubject());
     await tester.pumpAndSettle();
 
-    expect(find.text('Hide Nearly Finished'), findsOneWidget);
+    expect(find.text('Hide nearly finished'), findsOneWidget);
     expect(find.text('Off'), findsOneWidget);
     expect(find.text('80%'), findsOneWidget);
     expect(find.text('90%'), findsOneWidget);

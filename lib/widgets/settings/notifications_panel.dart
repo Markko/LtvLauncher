@@ -42,7 +42,7 @@ class NotificationsPanel extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            "Notifications",
+                            localizations.notifications,
                             style: theme.textTheme.titleLarge,
                           ),
                           Row(
@@ -71,7 +71,7 @@ class NotificationsPanel extends StatelessWidget {
                                     await notificationsService.dismissAll();
                                   },
                                   icon: const Icon(Icons.clear_all, size: 18),
-                                  label: const Text("Clear All"),
+                                  label: Text(localizations.clearAll),
                                   style: ButtonStyle(
                                     foregroundColor: WidgetStateProperty.resolveWith(
                                       (states) => states.contains(WidgetState.focused)
@@ -114,7 +114,7 @@ class NotificationsPanel extends StatelessWidget {
                                   ),
                                   const SizedBox(height: 16),
                                   Text(
-                                    "All caught up!",
+                                    localizations.allCaughtUp,
                                     style: theme.textTheme.bodyLarge?.copyWith(
                                       color: theme.hintColor,
                                     ),

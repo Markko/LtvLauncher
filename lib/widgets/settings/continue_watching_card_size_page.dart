@@ -16,6 +16,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+import 'package:flauncher/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -26,23 +27,13 @@ class ContinueWatchingCardSizePage extends StatelessWidget {
 
   const ContinueWatchingCardSizePage({super.key});
 
-  static const List<(int, String, String)> cardSizePresets = [
-    (80, '80 dp • Extra Small', '142 × 80 dp'),
-    (90, '90 dp • Very Small', '160 × 90 dp'),
-    (100, '100 dp • Small', '178 × 100 dp'),
-    (110, '110 dp • Compact', '196 × 110 dp'),
-    (120, '120 dp • Medium Small', '213 × 120 dp'),
-    (130, '130 dp • Medium', '231 × 130 dp'),
-    (135, '135 dp • Standard (Default)', '240 × 135 dp'),
-    (140, '140 dp • Medium Large', '249 × 140 dp'),
-    (150, '150 dp • Large', '267 × 150 dp'),
-    (160, '160 dp • Very Large', '284 × 160 dp'),
-    (170, '170 dp • Extra Large', '302 × 170 dp'),
-    (180, '180 dp • Huge', '320 × 180 dp'),
-  ];
+  static const List<int> cardSizePresets = [80, 90, 100, 110, 120, 130, 135, 140, 150, 160, 170, 180];
+  static const int _default = 135;
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations localizations = AppLocalizations.of(context)!;
+
     return Selector<SettingsService, String>(
       selector: (_, settingsService) => settingsService.continueWatchingCardSize,
       builder: (context, currentSizeStr, _) {
@@ -57,7 +48,7 @@ class ContinueWatchingCardSizePage extends StatelessWidget {
               child: Row(
                 children: [
                   Text(
-                    'Card Size',
+                    localizations.cardSize,
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                 ],
@@ -68,11 +59,11 @@ class ContinueWatchingCardSizePage extends StatelessWidget {
               child: SingleChildScrollView(
                 child: Column(
                   children: () {
-                    final hasSelected = cardSizePresets.any((preset) => preset.$1 == currentHeight);
+                    final hasSelected = cardSizePresets.any((preset) => preset == currentHeight);
                     return cardSizePresets.map((preset) {
-                      final height = preset.$1;
-                      final title = preset.$2;
-                      final subtitle = preset.$3;
+                      final height = preset;
+                      final title = height == _default ? '$height dp • ${localizations.optionDefault}' : '$height dp';
+                      final subtitle = '${(height * 16 / 9).round()} × $height dp';
                       final isSelected = currentHeight == height;
 
                       return _CardSizeRadioTile(

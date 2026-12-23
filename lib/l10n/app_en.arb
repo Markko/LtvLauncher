@@ -194,5 +194,171 @@
     "supportUs": "Support us",
     "gotIt": "Got it",
     "chineseTraditional": "Chinese (Traditional)",
-    "clockSize": "Clock size"
+    "clockSize": "Clock size",
+    "addToFavorites": "Add to Favorites",
+    "removeFromFavorites": "Remove from Favorites",
+    "setCustomBanner": "Set custom banner",
+    "clearCustomBanner": "Clear custom banner",
+    "setBannerError": "Failed to set banner: {error}",
+    "@setBannerError": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "clearBannerError": "Failed to clear banner: {error}",
+    "@clearBannerError": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "grantUsagePermission": "Grant usage permission",
+    "daily": "Daily",
+    "weekly": "Weekly",
+    "monthly": "Monthly",
+    "optionDefault": "Default",
+    "styleMinimal": "Minimal",
+    "stylePremium": "Premium",
+    "styleGlow": "Glow",
+    "styleSquircle": "Squircle",
+    "styleClassic": "Classic",
+    "styleCapsule": "Capsule",
+    "styleBold": "Bold",
+    "styleRetro": "Retro",
+    "styleElegant": "Elegant",
+    "styleNeon": "Neon",
+    "stylePixel": "Pixel",
+    "styleDigital": "Digital",
+    "clockMinimalDescription": "Thin, elegant font",
+    "clockBoldDescription": "Thick, highly visible font",
+    "clockRetroDescription": "Monospaced, retro terminal style",
+    "clockElegantDescription": "Classic serif typeface",
+    "clockNeonDescription": "Ultra-thin, glowing style",
+    "clockPixelDescription": "Bold monospaced, arcade feel",
+    "clockDigitalDescription": "Clean monospaced display",
+    "clearAll": "Clear all",
+    "allCaughtUp": "All caught up!",
+    "noInputs": "No inputs detected",
+    "sectionsReorderHint": "Select with ◄ / ► then use ▲ / ▼ to reorder",
+    "noApplicationsFound": "No applications found",
+    "lastUsed": "Last used",
+    "customName": "Custom name",
+    "customOption": "Custom...",
+    "homeButtonFixHint": "If you are using Google TV, enable \"{setting}\" to make the Home button open this launcher.",
+    "@homeButtonFixHint": {
+        "placeholders": {
+            "setting": {
+                "type": "String"
+            }
+        }
+    },
+    "selectedAccent": "Selected accent",
+    "hideAllFrom": "Hide all from {name}",
+    "@hideAllFrom": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "playResume": "Play / Resume",
+    "cardSize": "Card size",
+    "maximumItems": "Maximum items",
+    "hideNearlyFinished": "Hide nearly finished",
+    "playbackProgressBar": "Playback progress bar",
+    "playbackPercentage": "Playback percentage",
+    "episodeDetails": "Episode & video details",
+    "continueWatchingApps": "Apps with Continue Watching",
+    "blockedCount": "{count} blocked",
+    "@blockedCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "manage": "Manage",
+    "restoreHiddenPrograms": "Restore hidden programs",
+    "hiddenCount": "{count} hidden",
+    "@hiddenCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "hiddenProgramsRestored": "All hidden programs restored",
+    "unlimited": "Unlimited",
+    "itemsCount": "{count} items",
+    "@itemsCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "off": "Off",
+    "watchNextAccess": "Watch Next access",
+    "maxItemsDescription": "Display up to {count} recent items",
+    "@maxItemsDescription": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "unlimitedDescription": "Display all available items",
+    "hideThresholdDescription": "Hide items watched past {percent}%",
+    "@hideThresholdDescription": {
+        "placeholders": {
+            "percent": {
+                "type": "int"
+            }
+        }
+    },
+    "hideThresholdOffDescription": "Show all items regardless of progress",
+    "blockedFromContinueWatching": "Blocked from Continue Watching",
+    "allAppsAllowedDescription": "All supported apps can show items in Continue Watching.",
+    "unblock": "Unblock",
+    "activeAppsDescription": "Apps currently providing Continue Watching items on your home screen",
+    "noActiveApps": "No apps are currently providing Continue Watching items. When supported apps add items, they will appear here.",
+    "allInstalledApps": "All installed apps",
+    "allInstalledAppsDescription": "Turn off to block an app from adding items to Continue Watching",
+    "blocked": "Blocked",
+    "allowed": "Allowed",
+    "deleteSectionTitle": "Delete \"{name}\"?",
+    "@deleteSectionTitle": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "deleteSectionDescription": "The section is removed from the home screen. Your apps stay installed.",
+    "emptySectionHint": "Hold OK on an app and choose \"{action}\" to add it here.",
+    "@emptySectionHint": {
+        "placeholders": {
+            "action": {
+                "type": "String"
+            }
+        }
+    },
+    "colorPurple": "Purple",
+    "colorTeal": "Teal",
+    "colorBlue": "Blue",
+    "colorOrange": "Orange",
+    "colorPink": "Pink",
+    "colorGreen": "Green",
+    "colorWhite": "White",
+    "colorYellow": "Yellow",
+    "colorRed": "Red",
+    "colorCyan": "Cyan",
+    "colorIndigo": "Indigo",
+    "colorLime": "Lime",
+    "colorAmber": "Amber",
+    "colorRose": "Rose",
+    "colorIceBlue": "Ice blue"
 }

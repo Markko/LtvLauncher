@@ -6,6 +6,7 @@ import 'package:flauncher/models/category.dart';
 import 'package:flauncher/providers/apps_service.dart';
 import 'package:flauncher/widgets/add_to_category_dialog.dart';
 import 'package:flutter/material.dart';
+import 'package:flauncher/widgets/settings/focusable_settings_tile.dart';
 import 'package:provider/provider.dart';
 import 'package:flauncher/l10n/app_localizations.dart';
 
@@ -62,6 +63,7 @@ class AppDetailsPage extends StatelessWidget {
             children: [
               _buildListTile(
                 context,
+                autofocus: true,
                 icon: Icons.open_in_new,
                 title: localizations.open,
                 onTap: () async {
@@ -72,7 +74,7 @@ class AppDetailsPage extends StatelessWidget {
               _buildListTile(
                 context,
                 icon: appsService.isAppInFavorites(application) ? Icons.star : Icons.star_border,
-                title: appsService.isAppInFavorites(application) ? 'Remove from Fav' : 'Add to Fav',
+                title: appsService.isAppInFavorites(application) ? localizations.removeFromFavorites : localizations.addToFavorites,
                 onTap: () => appsService.toggleFavorite(application),
               ),
               _buildListTile(
@@ -121,14 +123,12 @@ class AppDetailsPage extends StatelessWidget {
   }
 
   Widget _buildListTile(BuildContext context,
-      {required IconData icon, required String title, required VoidCallback onTap}) {
-    return ListTile(
-      leading: Icon(icon, color: Colors.white70),
+      {required IconData icon, required String title, required VoidCallback onTap, bool autofocus = false}) {
+    return FocusableSettingsTile(
+      autofocus: autofocus,
+      leading: Icon(icon),
       title: Text(title, style: Theme.of(context).textTheme.bodyMedium),
-      onTap: onTap,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-      // Add hover/focus color if needed, but default ListTile focus usually works.
-      // We can enhance it later if the user requests specific aesthetics for these details too.
+      onPressed: onTap,
     );
   }
 }

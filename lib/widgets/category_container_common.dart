@@ -1,4 +1,4 @@
-import 'package:flauncher/widgets/settings/launcher_sections_panel_page.dart';
+import 'package:flauncher/widgets/settings/applications_panel_page.dart';
 import 'package:flauncher/widgets/settings/settings_panel.dart';
 import 'package:flutter/material.dart';
 import 'package:flauncher/l10n/app_localizations.dart';
@@ -21,20 +21,37 @@ Widget categoryContainerEmptyState(BuildContext context) {
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 8),
         child: Align(
-          alignment: Alignment.centerLeft,
-          child: AspectRatio(
-            aspectRatio: 16 / 9,
-            child: Card(
-              clipBehavior: Clip.antiAlias,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-              child: InkWell(
-                onTap: () => SettingsPanel.show(context, initialRoute: LauncherSectionsPanelPage.routeName),
-                child: Padding(
-                  padding: EdgeInsets.all(8),
-                  child: Center(
-                    child: Text(
-                      localizations.textEmptyCategory,
-                      textAlign: TextAlign.center,
+          alignment: AlignmentDirectional.centerStart,
+          child: SizedBox(
+            width: 380,
+            child: Builder(
+              builder: (context) => Card(
+                clipBehavior: Clip.antiAlias,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                  side: Focus.of(context).hasFocus
+                      ? BorderSide(color: Theme.of(context).colorScheme.primary, width: 2)
+                      : BorderSide.none,
+                ),
+                child: InkWell(
+                  onTap: () => SettingsPanel.show(context, initialRoute: ApplicationsPanelPage.routeName),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(localizations.textEmptyCategory),
+                        const SizedBox(height: 4),
+                        Flexible(
+                          child: Text(
+                            localizations.emptySectionHint(localizations.withEllipsisAddTo),
+                            style: Theme.of(context).textTheme.bodySmall,
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 3,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+import 'package:flauncher/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -26,15 +27,12 @@ class ContinueWatchingHideThresholdPage extends StatelessWidget {
 
   const ContinueWatchingHideThresholdPage({super.key});
 
-  static const List<(int, String, String)> hideThresholdPresets = [
-    (0, 'Off', 'Show all items regardless of progress • Default'),
-    (80, '80%', 'Hide items watched past 80%'),
-    (90, '90%', 'Hide items watched past 90%'),
-    (95, '95%', 'Hide items watched past 95%'),
-  ];
+  static const List<int> hideThresholdPresets = [0, 80, 90, 95];
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations localizations = AppLocalizations.of(context)!;
+
     return Selector<SettingsService, int>(
       selector: (_, settingsService) => settingsService.continueWatchingHideThreshold,
       builder: (context, currentThreshold, _) {
@@ -47,7 +45,7 @@ class ContinueWatchingHideThresholdPage extends StatelessWidget {
               child: Row(
                 children: [
                   Text(
-                    'Hide Nearly Finished',
+                    localizations.hideNearlyFinished,
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                 ],
@@ -58,11 +56,13 @@ class ContinueWatchingHideThresholdPage extends StatelessWidget {
               child: SingleChildScrollView(
                 child: Column(
                   children: () {
-                    final hasSelected = hideThresholdPresets.any((preset) => preset.$1 == currentThreshold);
+                    final hasSelected = hideThresholdPresets.any((preset) => preset == currentThreshold);
                     return hideThresholdPresets.map((preset) {
-                      final threshold = preset.$1;
-                      final title = preset.$2;
-                      final subtitle = preset.$3;
+                      final threshold = preset;
+                      final title = threshold == 0 ? localizations.off : '$threshold%';
+                      final subtitle = threshold == 0
+                          ? '${localizations.hideThresholdOffDescription} • ${localizations.optionDefault}'
+                          : localizations.hideThresholdDescription(threshold);
                       final isSelected = currentThreshold == threshold;
 
                       return _HideThresholdRadioTile(

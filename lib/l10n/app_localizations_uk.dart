@@ -522,4 +522,301 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get clockSize => 'Розмір годинника';
+
+  @override
+  String get addToFavorites => 'Додати до обраного';
+
+  @override
+  String get removeFromFavorites => 'Вилучити з обраного';
+
+  @override
+  String get setCustomBanner => 'Установити власний банер';
+
+  @override
+  String get clearCustomBanner => 'Прибрати власний банер';
+
+  @override
+  String setBannerError(String error) {
+    return 'Не вдалося встановити банер: $error';
+  }
+
+  @override
+  String clearBannerError(String error) {
+    return 'Не вдалося прибрати банер: $error';
+  }
+
+  @override
+  String get grantUsagePermission => 'Надати доступ до статистики';
+
+  @override
+  String get daily => 'Щодня';
+
+  @override
+  String get weekly => 'Щотижня';
+
+  @override
+  String get monthly => 'Щомісяця';
+
+  @override
+  String get optionDefault => 'Типово';
+
+  @override
+  String get styleMinimal => 'Мінімалізм';
+
+  @override
+  String get stylePremium => 'Преміум';
+
+  @override
+  String get styleGlow => 'Сяйво';
+
+  @override
+  String get styleSquircle => 'Супереліпс';
+
+  @override
+  String get styleClassic => 'Класика';
+
+  @override
+  String get styleCapsule => 'Капсула';
+
+  @override
+  String get styleBold => 'Жирний';
+
+  @override
+  String get styleRetro => 'Ретро';
+
+  @override
+  String get styleElegant => 'Елегантний';
+
+  @override
+  String get styleNeon => 'Неон';
+
+  @override
+  String get stylePixel => 'Піксель';
+
+  @override
+  String get styleDigital => 'Цифровий';
+
+  @override
+  String get clockMinimalDescription => 'Тонкий елегантний шрифт';
+
+  @override
+  String get clockBoldDescription => 'Товстий, добре помітний шрифт';
+
+  @override
+  String get clockRetroDescription => 'Моноширинний, у стилі ретротермінала';
+
+  @override
+  String get clockElegantDescription => 'Класичний шрифт із зарубками';
+
+  @override
+  String get clockNeonDescription => 'Надтонкий сяйний стиль';
+
+  @override
+  String get clockPixelDescription => 'Жирний моноширинний, у дусі аркад';
+
+  @override
+  String get clockDigitalDescription => 'Чіткий моноширинний дисплей';
+
+  @override
+  String get clearAll => 'Очистити все';
+
+  @override
+  String get allCaughtUp => 'Нових сповіщень немає!';
+
+  @override
+  String get noInputs => 'Входів не виявлено';
+
+  @override
+  String get sectionsReorderHint =>
+      'Виберіть за допомогою ◄ / ►, потім переміщуйте за допомогою ▲ / ▼';
+
+  @override
+  String get noApplicationsFound => 'Застосунків не знайдено';
+
+  @override
+  String get lastUsed => 'Останнє використання';
+
+  @override
+  String get customName => 'Власна назва';
+
+  @override
+  String get customOption => 'Власна...';
+
+  @override
+  String homeButtonFixHint(String setting) {
+    return 'Якщо у вас Google TV, увімкніть «$setting», щоб кнопка «Домівка» відкривала цей лаунчер.';
+  }
+
+  @override
+  String get selectedAccent => 'Вибраний колір';
+
+  @override
+  String hideAllFrom(String name) {
+    return 'Приховати все з $name';
+  }
+
+  @override
+  String get playResume => 'Дивитися / Продовжити';
+
+  @override
+  String get cardSize => 'Розмір карток';
+
+  @override
+  String get maximumItems => 'Максимум елементів';
+
+  @override
+  String get hideNearlyFinished => 'Приховувати майже переглянуте';
+
+  @override
+  String get playbackProgressBar => 'Смуга поступу';
+
+  @override
+  String get playbackPercentage => 'Відсоток перегляду';
+
+  @override
+  String get episodeDetails => 'Відомості про серію та відео';
+
+  @override
+  String get continueWatchingApps => 'Застосунки в «Продовжити перегляд»';
+
+  @override
+  String blockedCount(int count) {
+    return 'Заблоковано: $count';
+  }
+
+  @override
+  String get manage => 'Керувати';
+
+  @override
+  String get restoreHiddenPrograms => 'Повернути приховані програми';
+
+  @override
+  String hiddenCount(int count) {
+    return 'Приховано: $count';
+  }
+
+  @override
+  String get hiddenProgramsRestored => 'Усі приховані програми повернено';
+
+  @override
+  String get unlimited => 'Без обмежень';
+
+  @override
+  String itemsCount(int count) {
+    return 'Елементів: $count';
+  }
+
+  @override
+  String get off => 'Вимк.';
+
+  @override
+  String get watchNextAccess => 'Доступ до Watch Next';
+
+  @override
+  String maxItemsDescription(int count) {
+    return 'Показувати недавніх елементів, не більше: $count';
+  }
+
+  @override
+  String get unlimitedDescription => 'Показувати всі доступні елементи';
+
+  @override
+  String hideThresholdDescription(int percent) {
+    return 'Приховувати переглянуте більш ніж на $percent%';
+  }
+
+  @override
+  String get hideThresholdOffDescription =>
+      'Показувати всі елементи незалежно від поступу';
+
+  @override
+  String get blockedFromContinueWatching =>
+      'Заблоковано в «Продовжити перегляд»';
+
+  @override
+  String get allAppsAllowedDescription =>
+      'Усі підтримувані застосунки можуть показувати елементи в «Продовжити перегляд».';
+
+  @override
+  String get unblock => 'Розблокувати';
+
+  @override
+  String get activeAppsDescription =>
+      'Застосунки, які зараз додають елементи до «Продовжити перегляд» на головному екрані';
+
+  @override
+  String get noActiveApps =>
+      'Зараз жоден застосунок не додає елементів до «Продовжити перегляд». Вони з’являться тут, коли їх додадуть підтримувані застосунки.';
+
+  @override
+  String get allInstalledApps => 'Усі встановлені застосунки';
+
+  @override
+  String get allInstalledAppsDescription =>
+      'Вимкніть застосунок, щоб він не додавав елементи до «Продовжити перегляд»';
+
+  @override
+  String get blocked => 'Заблоковано';
+
+  @override
+  String get allowed => 'Дозволено';
+
+  @override
+  String deleteSectionTitle(String name) {
+    return 'Видалити «$name»?';
+  }
+
+  @override
+  String get deleteSectionDescription =>
+      'Розділ зникне з головного екрана. Застосунки залишаться встановленими.';
+
+  @override
+  String emptySectionHint(String action) {
+    return 'Утримуйте OK на застосунку й виберіть «$action», щоб додати його сюди.';
+  }
+
+  @override
+  String get colorPurple => 'Фіолетовий';
+
+  @override
+  String get colorTeal => 'Бірюзовий';
+
+  @override
+  String get colorBlue => 'Синій';
+
+  @override
+  String get colorOrange => 'Помаранчевий';
+
+  @override
+  String get colorPink => 'Рожевий';
+
+  @override
+  String get colorGreen => 'Зелений';
+
+  @override
+  String get colorWhite => 'Білий';
+
+  @override
+  String get colorYellow => 'Жовтий';
+
+  @override
+  String get colorRed => 'Червоний';
+
+  @override
+  String get colorCyan => 'Блакитний';
+
+  @override
+  String get colorIndigo => 'Індиго';
+
+  @override
+  String get colorLime => 'Лаймовий';
+
+  @override
+  String get colorAmber => 'Бурштиновий';
+
+  @override
+  String get colorRose => 'Рожево-червоний';
+
+  @override
+  String get colorIceBlue => 'Крижаний синій';
 }

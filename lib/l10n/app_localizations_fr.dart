@@ -524,4 +524,303 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get clockSize => 'Taille de l\'horloge';
+
+  @override
+  String get addToFavorites => 'Ajouter aux favoris';
+
+  @override
+  String get removeFromFavorites => 'Retirer des favoris';
+
+  @override
+  String get setCustomBanner => 'Définir une bannière personnalisée';
+
+  @override
+  String get clearCustomBanner => 'Supprimer la bannière personnalisée';
+
+  @override
+  String setBannerError(String error) {
+    return 'Impossible de définir la bannière : $error';
+  }
+
+  @override
+  String clearBannerError(String error) {
+    return 'Impossible de supprimer la bannière : $error';
+  }
+
+  @override
+  String get grantUsagePermission => 'Autoriser l\'accès à l\'utilisation';
+
+  @override
+  String get daily => 'Quotidien';
+
+  @override
+  String get weekly => 'Hebdomadaire';
+
+  @override
+  String get monthly => 'Mensuel';
+
+  @override
+  String get optionDefault => 'Par défaut';
+
+  @override
+  String get styleMinimal => 'Minimaliste';
+
+  @override
+  String get stylePremium => 'Premium';
+
+  @override
+  String get styleGlow => 'Lueur';
+
+  @override
+  String get styleSquircle => 'Supercercle';
+
+  @override
+  String get styleClassic => 'Classique';
+
+  @override
+  String get styleCapsule => 'Capsule';
+
+  @override
+  String get styleBold => 'Gras';
+
+  @override
+  String get styleRetro => 'Rétro';
+
+  @override
+  String get styleElegant => 'Élégant';
+
+  @override
+  String get styleNeon => 'Néon';
+
+  @override
+  String get stylePixel => 'Pixel';
+
+  @override
+  String get styleDigital => 'Numérique';
+
+  @override
+  String get clockMinimalDescription => 'Police fine et élégante';
+
+  @override
+  String get clockBoldDescription => 'Police épaisse et très lisible';
+
+  @override
+  String get clockRetroDescription => 'Chasse fixe, style terminal rétro';
+
+  @override
+  String get clockElegantDescription => 'Police classique à empattements';
+
+  @override
+  String get clockNeonDescription => 'Style ultra-fin et lumineux';
+
+  @override
+  String get clockPixelDescription => 'Chasse fixe en gras, style arcade';
+
+  @override
+  String get clockDigitalDescription => 'Affichage net à chasse fixe';
+
+  @override
+  String get clearAll => 'Tout effacer';
+
+  @override
+  String get allCaughtUp => 'Vous êtes à jour !';
+
+  @override
+  String get noInputs => 'Aucune entrée détectée';
+
+  @override
+  String get sectionsReorderHint =>
+      'Sélectionnez avec ◄ / ► puis déplacez avec ▲ / ▼';
+
+  @override
+  String get noApplicationsFound => 'Aucune application trouvée';
+
+  @override
+  String get lastUsed => 'Dernière utilisation';
+
+  @override
+  String get customName => 'Nom personnalisé';
+
+  @override
+  String get customOption => 'Personnalisé...';
+
+  @override
+  String homeButtonFixHint(String setting) {
+    return 'Si vous utilisez Google TV, activez « $setting » pour que le bouton Accueil ouvre ce lanceur.';
+  }
+
+  @override
+  String get selectedAccent => 'Accent sélectionné';
+
+  @override
+  String hideAllFrom(String name) {
+    return 'Tout masquer de $name';
+  }
+
+  @override
+  String get playResume => 'Lire / Reprendre';
+
+  @override
+  String get cardSize => 'Taille des cartes';
+
+  @override
+  String get maximumItems => 'Nombre maximal';
+
+  @override
+  String get hideNearlyFinished => 'Masquer les contenus presque terminés';
+
+  @override
+  String get playbackProgressBar => 'Barre de progression';
+
+  @override
+  String get playbackPercentage => 'Pourcentage de lecture';
+
+  @override
+  String get episodeDetails => 'Détails de l\'épisode et de la vidéo';
+
+  @override
+  String get continueWatchingApps =>
+      'Applications avec « Continuer à regarder »';
+
+  @override
+  String blockedCount(int count) {
+    return '$count bloquées';
+  }
+
+  @override
+  String get manage => 'Gérer';
+
+  @override
+  String get restoreHiddenPrograms => 'Restaurer les programmes masqués';
+
+  @override
+  String hiddenCount(int count) {
+    return '$count masqués';
+  }
+
+  @override
+  String get hiddenProgramsRestored =>
+      'Tous les programmes masqués ont été restaurés';
+
+  @override
+  String get unlimited => 'Illimité';
+
+  @override
+  String itemsCount(int count) {
+    return '$count éléments';
+  }
+
+  @override
+  String get off => 'Désactivé';
+
+  @override
+  String get watchNextAccess => 'Accès à Watch Next';
+
+  @override
+  String maxItemsDescription(int count) {
+    return 'Afficher jusqu\'à $count éléments récents';
+  }
+
+  @override
+  String get unlimitedDescription => 'Afficher tous les éléments disponibles';
+
+  @override
+  String hideThresholdDescription(int percent) {
+    return 'Masquer les éléments vus à plus de $percent%';
+  }
+
+  @override
+  String get hideThresholdOffDescription =>
+      'Afficher tous les éléments, quelle que soit la progression';
+
+  @override
+  String get blockedFromContinueWatching =>
+      'Bloquée dans « Continuer à regarder »';
+
+  @override
+  String get allAppsAllowedDescription =>
+      'Toutes les applications compatibles peuvent afficher des éléments dans « Continuer à regarder ».';
+
+  @override
+  String get unblock => 'Débloquer';
+
+  @override
+  String get activeAppsDescription =>
+      'Applications qui fournissent actuellement des éléments « Continuer à regarder » sur l\'écran d\'accueil';
+
+  @override
+  String get noActiveApps =>
+      'Aucune application ne fournit actuellement d\'éléments « Continuer à regarder ». Ils apparaîtront ici dès que des applications compatibles en ajouteront.';
+
+  @override
+  String get allInstalledApps => 'Toutes les applications installées';
+
+  @override
+  String get allInstalledAppsDescription =>
+      'Désactivez une application pour l\'empêcher d\'ajouter des éléments à « Continuer à regarder »';
+
+  @override
+  String get blocked => 'Bloquée';
+
+  @override
+  String get allowed => 'Autorisée';
+
+  @override
+  String deleteSectionTitle(String name) {
+    return 'Supprimer « $name » ?';
+  }
+
+  @override
+  String get deleteSectionDescription =>
+      'La section est retirée de l\'écran d\'accueil. Vos applications restent installées.';
+
+  @override
+  String emptySectionHint(String action) {
+    return 'Maintenez OK sur une application et choisissez « $action » pour l\'ajouter ici.';
+  }
+
+  @override
+  String get colorPurple => 'Violet';
+
+  @override
+  String get colorTeal => 'Sarcelle';
+
+  @override
+  String get colorBlue => 'Bleu';
+
+  @override
+  String get colorOrange => 'Orange';
+
+  @override
+  String get colorPink => 'Rose';
+
+  @override
+  String get colorGreen => 'Vert';
+
+  @override
+  String get colorWhite => 'Blanc';
+
+  @override
+  String get colorYellow => 'Jaune';
+
+  @override
+  String get colorRed => 'Rouge';
+
+  @override
+  String get colorCyan => 'Cyan';
+
+  @override
+  String get colorIndigo => 'Indigo';
+
+  @override
+  String get colorLime => 'Citron vert';
+
+  @override
+  String get colorAmber => 'Ambre';
+
+  @override
+  String get colorRose => 'Rose vif';
+
+  @override
+  String get colorIceBlue => 'Bleu glacier';
 }

@@ -514,4 +514,300 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clockSize => 'Clock size';
+
+  @override
+  String get addToFavorites => 'Add to Favorites';
+
+  @override
+  String get removeFromFavorites => 'Remove from Favorites';
+
+  @override
+  String get setCustomBanner => 'Set custom banner';
+
+  @override
+  String get clearCustomBanner => 'Clear custom banner';
+
+  @override
+  String setBannerError(String error) {
+    return 'Failed to set banner: $error';
+  }
+
+  @override
+  String clearBannerError(String error) {
+    return 'Failed to clear banner: $error';
+  }
+
+  @override
+  String get grantUsagePermission => 'Grant usage permission';
+
+  @override
+  String get daily => 'Daily';
+
+  @override
+  String get weekly => 'Weekly';
+
+  @override
+  String get monthly => 'Monthly';
+
+  @override
+  String get optionDefault => 'Default';
+
+  @override
+  String get styleMinimal => 'Minimal';
+
+  @override
+  String get stylePremium => 'Premium';
+
+  @override
+  String get styleGlow => 'Glow';
+
+  @override
+  String get styleSquircle => 'Squircle';
+
+  @override
+  String get styleClassic => 'Classic';
+
+  @override
+  String get styleCapsule => 'Capsule';
+
+  @override
+  String get styleBold => 'Bold';
+
+  @override
+  String get styleRetro => 'Retro';
+
+  @override
+  String get styleElegant => 'Elegant';
+
+  @override
+  String get styleNeon => 'Neon';
+
+  @override
+  String get stylePixel => 'Pixel';
+
+  @override
+  String get styleDigital => 'Digital';
+
+  @override
+  String get clockMinimalDescription => 'Thin, elegant font';
+
+  @override
+  String get clockBoldDescription => 'Thick, highly visible font';
+
+  @override
+  String get clockRetroDescription => 'Monospaced, retro terminal style';
+
+  @override
+  String get clockElegantDescription => 'Classic serif typeface';
+
+  @override
+  String get clockNeonDescription => 'Ultra-thin, glowing style';
+
+  @override
+  String get clockPixelDescription => 'Bold monospaced, arcade feel';
+
+  @override
+  String get clockDigitalDescription => 'Clean monospaced display';
+
+  @override
+  String get clearAll => 'Clear all';
+
+  @override
+  String get allCaughtUp => 'All caught up!';
+
+  @override
+  String get noInputs => 'No inputs detected';
+
+  @override
+  String get sectionsReorderHint =>
+      'Select with ◄ / ► then use ▲ / ▼ to reorder';
+
+  @override
+  String get noApplicationsFound => 'No applications found';
+
+  @override
+  String get lastUsed => 'Last used';
+
+  @override
+  String get customName => 'Custom name';
+
+  @override
+  String get customOption => 'Custom...';
+
+  @override
+  String homeButtonFixHint(String setting) {
+    return 'If you are using Google TV, enable \"$setting\" to make the Home button open this launcher.';
+  }
+
+  @override
+  String get selectedAccent => 'Selected accent';
+
+  @override
+  String hideAllFrom(String name) {
+    return 'Hide all from $name';
+  }
+
+  @override
+  String get playResume => 'Play / Resume';
+
+  @override
+  String get cardSize => 'Card size';
+
+  @override
+  String get maximumItems => 'Maximum items';
+
+  @override
+  String get hideNearlyFinished => 'Hide nearly finished';
+
+  @override
+  String get playbackProgressBar => 'Playback progress bar';
+
+  @override
+  String get playbackPercentage => 'Playback percentage';
+
+  @override
+  String get episodeDetails => 'Episode & video details';
+
+  @override
+  String get continueWatchingApps => 'Apps with Continue Watching';
+
+  @override
+  String blockedCount(int count) {
+    return '$count blocked';
+  }
+
+  @override
+  String get manage => 'Manage';
+
+  @override
+  String get restoreHiddenPrograms => 'Restore hidden programs';
+
+  @override
+  String hiddenCount(int count) {
+    return '$count hidden';
+  }
+
+  @override
+  String get hiddenProgramsRestored => 'All hidden programs restored';
+
+  @override
+  String get unlimited => 'Unlimited';
+
+  @override
+  String itemsCount(int count) {
+    return '$count items';
+  }
+
+  @override
+  String get off => 'Off';
+
+  @override
+  String get watchNextAccess => 'Watch Next access';
+
+  @override
+  String maxItemsDescription(int count) {
+    return 'Display up to $count recent items';
+  }
+
+  @override
+  String get unlimitedDescription => 'Display all available items';
+
+  @override
+  String hideThresholdDescription(int percent) {
+    return 'Hide items watched past $percent%';
+  }
+
+  @override
+  String get hideThresholdOffDescription =>
+      'Show all items regardless of progress';
+
+  @override
+  String get blockedFromContinueWatching => 'Blocked from Continue Watching';
+
+  @override
+  String get allAppsAllowedDescription =>
+      'All supported apps can show items in Continue Watching.';
+
+  @override
+  String get unblock => 'Unblock';
+
+  @override
+  String get activeAppsDescription =>
+      'Apps currently providing Continue Watching items on your home screen';
+
+  @override
+  String get noActiveApps =>
+      'No apps are currently providing Continue Watching items. When supported apps add items, they will appear here.';
+
+  @override
+  String get allInstalledApps => 'All installed apps';
+
+  @override
+  String get allInstalledAppsDescription =>
+      'Turn off to block an app from adding items to Continue Watching';
+
+  @override
+  String get blocked => 'Blocked';
+
+  @override
+  String get allowed => 'Allowed';
+
+  @override
+  String deleteSectionTitle(String name) {
+    return 'Delete \"$name\"?';
+  }
+
+  @override
+  String get deleteSectionDescription =>
+      'The section is removed from the home screen. Your apps stay installed.';
+
+  @override
+  String emptySectionHint(String action) {
+    return 'Hold OK on an app and choose \"$action\" to add it here.';
+  }
+
+  @override
+  String get colorPurple => 'Purple';
+
+  @override
+  String get colorTeal => 'Teal';
+
+  @override
+  String get colorBlue => 'Blue';
+
+  @override
+  String get colorOrange => 'Orange';
+
+  @override
+  String get colorPink => 'Pink';
+
+  @override
+  String get colorGreen => 'Green';
+
+  @override
+  String get colorWhite => 'White';
+
+  @override
+  String get colorYellow => 'Yellow';
+
+  @override
+  String get colorRed => 'Red';
+
+  @override
+  String get colorCyan => 'Cyan';
+
+  @override
+  String get colorIndigo => 'Indigo';
+
+  @override
+  String get colorLime => 'Lime';
+
+  @override
+  String get colorAmber => 'Amber';
+
+  @override
+  String get colorRose => 'Rose';
+
+  @override
+  String get colorIceBlue => 'Ice blue';
 }

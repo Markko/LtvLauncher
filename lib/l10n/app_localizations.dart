@@ -1089,6 +1089,540 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clock size'**
   String get clockSize;
+
+  /// No description provided for @addToFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to Favorites'**
+  String get addToFavorites;
+
+  /// No description provided for @removeFromFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from Favorites'**
+  String get removeFromFavorites;
+
+  /// No description provided for @setCustomBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Set custom banner'**
+  String get setCustomBanner;
+
+  /// No description provided for @clearCustomBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear custom banner'**
+  String get clearCustomBanner;
+
+  /// No description provided for @setBannerError.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to set banner: {error}'**
+  String setBannerError(String error);
+
+  /// No description provided for @clearBannerError.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to clear banner: {error}'**
+  String clearBannerError(String error);
+
+  /// No description provided for @grantUsagePermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Grant usage permission'**
+  String get grantUsagePermission;
+
+  /// No description provided for @daily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get daily;
+
+  /// No description provided for @weekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get weekly;
+
+  /// No description provided for @monthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get monthly;
+
+  /// No description provided for @optionDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get optionDefault;
+
+  /// No description provided for @styleMinimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimal'**
+  String get styleMinimal;
+
+  /// No description provided for @stylePremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium'**
+  String get stylePremium;
+
+  /// No description provided for @styleGlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Glow'**
+  String get styleGlow;
+
+  /// No description provided for @styleSquircle.
+  ///
+  /// In en, this message translates to:
+  /// **'Squircle'**
+  String get styleSquircle;
+
+  /// No description provided for @styleClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get styleClassic;
+
+  /// No description provided for @styleCapsule.
+  ///
+  /// In en, this message translates to:
+  /// **'Capsule'**
+  String get styleCapsule;
+
+  /// No description provided for @styleBold.
+  ///
+  /// In en, this message translates to:
+  /// **'Bold'**
+  String get styleBold;
+
+  /// No description provided for @styleRetro.
+  ///
+  /// In en, this message translates to:
+  /// **'Retro'**
+  String get styleRetro;
+
+  /// No description provided for @styleElegant.
+  ///
+  /// In en, this message translates to:
+  /// **'Elegant'**
+  String get styleElegant;
+
+  /// No description provided for @styleNeon.
+  ///
+  /// In en, this message translates to:
+  /// **'Neon'**
+  String get styleNeon;
+
+  /// No description provided for @stylePixel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pixel'**
+  String get stylePixel;
+
+  /// No description provided for @styleDigital.
+  ///
+  /// In en, this message translates to:
+  /// **'Digital'**
+  String get styleDigital;
+
+  /// No description provided for @clockMinimalDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Thin, elegant font'**
+  String get clockMinimalDescription;
+
+  /// No description provided for @clockBoldDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Thick, highly visible font'**
+  String get clockBoldDescription;
+
+  /// No description provided for @clockRetroDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Monospaced, retro terminal style'**
+  String get clockRetroDescription;
+
+  /// No description provided for @clockElegantDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic serif typeface'**
+  String get clockElegantDescription;
+
+  /// No description provided for @clockNeonDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Ultra-thin, glowing style'**
+  String get clockNeonDescription;
+
+  /// No description provided for @clockPixelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Bold monospaced, arcade feel'**
+  String get clockPixelDescription;
+
+  /// No description provided for @clockDigitalDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean monospaced display'**
+  String get clockDigitalDescription;
+
+  /// No description provided for @clearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get clearAll;
+
+  /// No description provided for @allCaughtUp.
+  ///
+  /// In en, this message translates to:
+  /// **'All caught up!'**
+  String get allCaughtUp;
+
+  /// No description provided for @noInputs.
+  ///
+  /// In en, this message translates to:
+  /// **'No inputs detected'**
+  String get noInputs;
+
+  /// No description provided for @sectionsReorderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select with ◄ / ► then use ▲ / ▼ to reorder'**
+  String get sectionsReorderHint;
+
+  /// No description provided for @noApplicationsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No applications found'**
+  String get noApplicationsFound;
+
+  /// No description provided for @lastUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Last used'**
+  String get lastUsed;
+
+  /// No description provided for @customName.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom name'**
+  String get customName;
+
+  /// No description provided for @customOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom...'**
+  String get customOption;
+
+  /// No description provided for @homeButtonFixHint.
+  ///
+  /// In en, this message translates to:
+  /// **'If you are using Google TV, enable \"{setting}\" to make the Home button open this launcher.'**
+  String homeButtonFixHint(String setting);
+
+  /// No description provided for @selectedAccent.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected accent'**
+  String get selectedAccent;
+
+  /// No description provided for @hideAllFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide all from {name}'**
+  String hideAllFrom(String name);
+
+  /// No description provided for @playResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Play / Resume'**
+  String get playResume;
+
+  /// No description provided for @cardSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Card size'**
+  String get cardSize;
+
+  /// No description provided for @maximumItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum items'**
+  String get maximumItems;
+
+  /// No description provided for @hideNearlyFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide nearly finished'**
+  String get hideNearlyFinished;
+
+  /// No description provided for @playbackProgressBar.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback progress bar'**
+  String get playbackProgressBar;
+
+  /// No description provided for @playbackPercentage.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback percentage'**
+  String get playbackPercentage;
+
+  /// No description provided for @episodeDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Episode & video details'**
+  String get episodeDetails;
+
+  /// No description provided for @continueWatchingApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps with Continue Watching'**
+  String get continueWatchingApps;
+
+  /// No description provided for @blockedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} blocked'**
+  String blockedCount(int count);
+
+  /// No description provided for @manage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get manage;
+
+  /// No description provided for @restoreHiddenPrograms.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore hidden programs'**
+  String get restoreHiddenPrograms;
+
+  /// No description provided for @hiddenCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} hidden'**
+  String hiddenCount(int count);
+
+  /// No description provided for @hiddenProgramsRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'All hidden programs restored'**
+  String get hiddenProgramsRestored;
+
+  /// No description provided for @unlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited'**
+  String get unlimited;
+
+  /// No description provided for @itemsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items'**
+  String itemsCount(int count);
+
+  /// No description provided for @off.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get off;
+
+  /// No description provided for @watchNextAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch Next access'**
+  String get watchNextAccess;
+
+  /// No description provided for @maxItemsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Display up to {count} recent items'**
+  String maxItemsDescription(int count);
+
+  /// No description provided for @unlimitedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Display all available items'**
+  String get unlimitedDescription;
+
+  /// No description provided for @hideThresholdDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide items watched past {percent}%'**
+  String hideThresholdDescription(int percent);
+
+  /// No description provided for @hideThresholdOffDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all items regardless of progress'**
+  String get hideThresholdOffDescription;
+
+  /// No description provided for @blockedFromContinueWatching.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked from Continue Watching'**
+  String get blockedFromContinueWatching;
+
+  /// No description provided for @allAppsAllowedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'All supported apps can show items in Continue Watching.'**
+  String get allAppsAllowedDescription;
+
+  /// No description provided for @unblock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get unblock;
+
+  /// No description provided for @activeAppsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps currently providing Continue Watching items on your home screen'**
+  String get activeAppsDescription;
+
+  /// No description provided for @noActiveApps.
+  ///
+  /// In en, this message translates to:
+  /// **'No apps are currently providing Continue Watching items. When supported apps add items, they will appear here.'**
+  String get noActiveApps;
+
+  /// No description provided for @allInstalledApps.
+  ///
+  /// In en, this message translates to:
+  /// **'All installed apps'**
+  String get allInstalledApps;
+
+  /// No description provided for @allInstalledAppsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off to block an app from adding items to Continue Watching'**
+  String get allInstalledAppsDescription;
+
+  /// No description provided for @blocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked'**
+  String get blocked;
+
+  /// No description provided for @allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed'**
+  String get allowed;
+
+  /// No description provided for @deleteSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\"?'**
+  String deleteSectionTitle(String name);
+
+  /// No description provided for @deleteSectionDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The section is removed from the home screen. Your apps stay installed.'**
+  String get deleteSectionDescription;
+
+  /// No description provided for @emptySectionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold OK on an app and choose \"{action}\" to add it here.'**
+  String emptySectionHint(String action);
+
+  /// No description provided for @colorPurple.
+  ///
+  /// In en, this message translates to:
+  /// **'Purple'**
+  String get colorPurple;
+
+  /// No description provided for @colorTeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Teal'**
+  String get colorTeal;
+
+  /// No description provided for @colorBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get colorBlue;
+
+  /// No description provided for @colorOrange.
+  ///
+  /// In en, this message translates to:
+  /// **'Orange'**
+  String get colorOrange;
+
+  /// No description provided for @colorPink.
+  ///
+  /// In en, this message translates to:
+  /// **'Pink'**
+  String get colorPink;
+
+  /// No description provided for @colorGreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get colorGreen;
+
+  /// No description provided for @colorWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'White'**
+  String get colorWhite;
+
+  /// No description provided for @colorYellow.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow'**
+  String get colorYellow;
+
+  /// No description provided for @colorRed.
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get colorRed;
+
+  /// No description provided for @colorCyan.
+  ///
+  /// In en, this message translates to:
+  /// **'Cyan'**
+  String get colorCyan;
+
+  /// No description provided for @colorIndigo.
+  ///
+  /// In en, this message translates to:
+  /// **'Indigo'**
+  String get colorIndigo;
+
+  /// No description provided for @colorLime.
+  ///
+  /// In en, this message translates to:
+  /// **'Lime'**
+  String get colorLime;
+
+  /// No description provided for @colorAmber.
+  ///
+  /// In en, this message translates to:
+  /// **'Amber'**
+  String get colorAmber;
+
+  /// No description provided for @colorRose.
+  ///
+  /// In en, this message translates to:
+  /// **'Rose'**
+  String get colorRose;
+
+  /// No description provided for @colorIceBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'Ice blue'**
+  String get colorIceBlue;
 }
 
 class _AppLocalizationsDelegate

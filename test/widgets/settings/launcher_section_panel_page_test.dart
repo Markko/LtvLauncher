@@ -20,6 +20,7 @@ import 'package:flauncher/providers/apps_service.dart';
 import 'package:flauncher/models/category.dart';
 import 'package:flauncher/widgets/settings/launcher_section_panel_page.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flauncher/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -52,7 +53,7 @@ void main() {
     expect(find.text("Favorites"), findsWidgets);
   });
 
-  testWidgets("'Delete' calls AppsService", (tester) async {
+  testWidgets("'Delete' asks first, then calls AppsService", (tester) async {
     final appsService = MockAppsService();
     final favoritesCategory =
         fakeCategory(name: "Favorites", sort: CategorySort.alphabetical, type: CategoryType.row, rowHeight: 110);
@@ -67,8 +68,19 @@ void main() {
     expect(deleteButton, findsOneWidget);
     await tester.tap(deleteButton);
     await tester.pumpAndSettle();
+    expect(find.text('Delete "Favorites"?'), findsOneWidget);
 
-    verify(appsService.deleteSection(0));
+    // Cancel is focused, so a second press on OK does not delete.
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsNothing);
+    verifyNever(appsService.deleteSection(any));
+
+    await tester.tap(deleteButton);
+    await tester.pumpAndSettle();
+    await tester.tap(find.descendant(of: find.byType(AlertDialog), matching: find.text("Delete")));
+    await tester.pumpAndSettle();
+    verify(appsService.deleteSection(0)).called(1);
   });
 
   testWidgets("Saving a new section returns to the previous page", (tester) async {

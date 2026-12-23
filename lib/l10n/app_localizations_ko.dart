@@ -504,4 +504,294 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get clockSize => '시계 크기';
+
+  @override
+  String get addToFavorites => '즐겨찾기에 추가';
+
+  @override
+  String get removeFromFavorites => '즐겨찾기에서 제거';
+
+  @override
+  String get setCustomBanner => '사용자 지정 배너 설정';
+
+  @override
+  String get clearCustomBanner => '사용자 지정 배너 해제';
+
+  @override
+  String setBannerError(String error) {
+    return '배너를 설정하지 못했습니다: $error';
+  }
+
+  @override
+  String clearBannerError(String error) {
+    return '배너를 해제하지 못했습니다: $error';
+  }
+
+  @override
+  String get grantUsagePermission => '사용량 접근 권한 허용';
+
+  @override
+  String get daily => '매일';
+
+  @override
+  String get weekly => '매주';
+
+  @override
+  String get monthly => '매월';
+
+  @override
+  String get optionDefault => '기본값';
+
+  @override
+  String get styleMinimal => '미니멀';
+
+  @override
+  String get stylePremium => '프리미엄';
+
+  @override
+  String get styleGlow => '글로우';
+
+  @override
+  String get styleSquircle => '스퀴클';
+
+  @override
+  String get styleClassic => '클래식';
+
+  @override
+  String get styleCapsule => '캡슐';
+
+  @override
+  String get styleBold => '굵게';
+
+  @override
+  String get styleRetro => '레트로';
+
+  @override
+  String get styleElegant => '우아함';
+
+  @override
+  String get styleNeon => '네온';
+
+  @override
+  String get stylePixel => '픽셀';
+
+  @override
+  String get styleDigital => '디지털';
+
+  @override
+  String get clockMinimalDescription => '얇고 우아한 글꼴';
+
+  @override
+  String get clockBoldDescription => '굵고 잘 보이는 글꼴';
+
+  @override
+  String get clockRetroDescription => '고정폭, 레트로 터미널 스타일';
+
+  @override
+  String get clockElegantDescription => '클래식 세리프 글꼴';
+
+  @override
+  String get clockNeonDescription => '매우 얇고 빛나는 스타일';
+
+  @override
+  String get clockPixelDescription => '굵은 고정폭, 아케이드 느낌';
+
+  @override
+  String get clockDigitalDescription => '깔끔한 고정폭 표시';
+
+  @override
+  String get clearAll => '모두 지우기';
+
+  @override
+  String get allCaughtUp => '새 알림이 없습니다!';
+
+  @override
+  String get noInputs => '감지된 입력이 없습니다';
+
+  @override
+  String get sectionsReorderHint => '◄ / ►로 선택한 다음 ▲ / ▼로 순서 변경';
+
+  @override
+  String get noApplicationsFound => '애플리케이션을 찾을 수 없습니다';
+
+  @override
+  String get lastUsed => '마지막 사용';
+
+  @override
+  String get customName => '사용자 지정 이름';
+
+  @override
+  String get customOption => '사용자 지정...';
+
+  @override
+  String homeButtonFixHint(String setting) {
+    return 'Google TV를 사용하는 경우 \"$setting\"을(를) 켜면 홈 버튼으로 이 런처가 열립니다.';
+  }
+
+  @override
+  String get selectedAccent => '선택한 강조 색상';
+
+  @override
+  String hideAllFrom(String name) {
+    return '$name의 항목 모두 숨기기';
+  }
+
+  @override
+  String get playResume => '재생 / 이어보기';
+
+  @override
+  String get cardSize => '카드 크기';
+
+  @override
+  String get maximumItems => '최대 항목 수';
+
+  @override
+  String get hideNearlyFinished => '거의 다 본 항목 숨기기';
+
+  @override
+  String get playbackProgressBar => '재생 진행률 표시줄';
+
+  @override
+  String get playbackPercentage => '재생 비율';
+
+  @override
+  String get episodeDetails => '에피소드 및 동영상 정보';
+
+  @override
+  String get continueWatchingApps => '계속 시청 앱';
+
+  @override
+  String blockedCount(int count) {
+    return '$count개 차단됨';
+  }
+
+  @override
+  String get manage => '관리';
+
+  @override
+  String get restoreHiddenPrograms => '숨긴 프로그램 복원';
+
+  @override
+  String hiddenCount(int count) {
+    return '$count개 숨김';
+  }
+
+  @override
+  String get hiddenProgramsRestored => '숨긴 프로그램을 모두 복원했습니다';
+
+  @override
+  String get unlimited => '무제한';
+
+  @override
+  String itemsCount(int count) {
+    return '$count개 항목';
+  }
+
+  @override
+  String get off => '끔';
+
+  @override
+  String get watchNextAccess => 'Watch Next 액세스';
+
+  @override
+  String maxItemsDescription(int count) {
+    return '최근 항목을 최대 $count개 표시';
+  }
+
+  @override
+  String get unlimitedDescription => '사용 가능한 모든 항목 표시';
+
+  @override
+  String hideThresholdDescription(int percent) {
+    return '$percent% 넘게 시청한 항목 숨기기';
+  }
+
+  @override
+  String get hideThresholdOffDescription => '진행률과 관계없이 모든 항목 표시';
+
+  @override
+  String get blockedFromContinueWatching => '계속 시청에서 차단됨';
+
+  @override
+  String get allAppsAllowedDescription => '지원되는 모든 앱이 계속 시청에 항목을 표시할 수 있습니다.';
+
+  @override
+  String get unblock => '차단 해제';
+
+  @override
+  String get activeAppsDescription => '현재 홈 화면의 계속 시청에 항목을 제공하는 앱';
+
+  @override
+  String get noActiveApps =>
+      '현재 계속 시청 항목을 제공하는 앱이 없습니다. 지원되는 앱이 항목을 추가하면 여기에 표시됩니다.';
+
+  @override
+  String get allInstalledApps => '설치된 모든 앱';
+
+  @override
+  String get allInstalledAppsDescription => '끄면 해당 앱이 계속 시청에 항목을 추가할 수 없습니다';
+
+  @override
+  String get blocked => '차단됨';
+
+  @override
+  String get allowed => '허용됨';
+
+  @override
+  String deleteSectionTitle(String name) {
+    return '\"$name\"을(를) 삭제할까요?';
+  }
+
+  @override
+  String get deleteSectionDescription => '섹션이 홈 화면에서 제거됩니다. 앱은 설치된 상태로 유지됩니다.';
+
+  @override
+  String emptySectionHint(String action) {
+    return '앱에서 OK를 길게 누르고 \"$action\"을(를) 선택하면 여기에 추가됩니다.';
+  }
+
+  @override
+  String get colorPurple => '보라색';
+
+  @override
+  String get colorTeal => '청록색';
+
+  @override
+  String get colorBlue => '파란색';
+
+  @override
+  String get colorOrange => '주황색';
+
+  @override
+  String get colorPink => '분홍색';
+
+  @override
+  String get colorGreen => '초록색';
+
+  @override
+  String get colorWhite => '흰색';
+
+  @override
+  String get colorYellow => '노란색';
+
+  @override
+  String get colorRed => '빨간색';
+
+  @override
+  String get colorCyan => '시안';
+
+  @override
+  String get colorIndigo => '남색';
+
+  @override
+  String get colorLime => '라임색';
+
+  @override
+  String get colorAmber => '호박색';
+
+  @override
+  String get colorRose => '장미색';
+
+  @override
+  String get colorIceBlue => '아이스 블루';
 }

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+import 'package:flauncher/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -26,16 +27,13 @@ class ContinueWatchingMaxItemsPage extends StatelessWidget {
 
   const ContinueWatchingMaxItemsPage({super.key});
 
-  static const List<(int, String, String)> maxItemsPresets = [
-    (5, '5 Items', 'Display up to 5 recent items'),
-    (10, '10 Items', 'Display up to 10 recent items'),
-    (15, '15 Items', 'Display up to 15 recent items • Default'),
-    (20, '20 Items', 'Display up to 20 recent items'),
-    (0, 'Unlimited', 'Display all available items'),
-  ];
+  static const List<int> maxItemsPresets = [5, 10, 15, 20, 0];
+  static const int _default = 15;
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations localizations = AppLocalizations.of(context)!;
+
     return Selector<SettingsService, int>(
       selector: (_, settingsService) => settingsService.continueWatchingMaxItems,
       builder: (context, currentCount, _) {
@@ -48,7 +46,7 @@ class ContinueWatchingMaxItemsPage extends StatelessWidget {
               child: Row(
                 children: [
                   Text(
-                    'Maximum Items',
+                    localizations.maximumItems,
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                 ],
@@ -59,11 +57,14 @@ class ContinueWatchingMaxItemsPage extends StatelessWidget {
               child: SingleChildScrollView(
                 child: Column(
                   children: () {
-                    final hasSelected = maxItemsPresets.any((preset) => preset.$1 == currentCount);
+                    final hasSelected = maxItemsPresets.any((preset) => preset == currentCount);
                     return maxItemsPresets.map((preset) {
-                      final count = preset.$1;
-                      final title = preset.$2;
-                      final subtitle = preset.$3;
+                      final count = preset;
+                      final title = count == 0 ? localizations.unlimited : localizations.itemsCount(count);
+                      final description =
+                          count == 0 ? localizations.unlimitedDescription : localizations.maxItemsDescription(count);
+                      final subtitle =
+                          count == _default ? '$description • ${localizations.optionDefault}' : description;
                       final isSelected = currentCount == count;
 
                       return _MaxItemsRadioTile(

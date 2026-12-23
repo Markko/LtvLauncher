@@ -163,7 +163,7 @@ void main() {
     expect(find.byType(LTvLauncherAboutDialog), findsOneWidget);
   });
 
-  testWidgets("'Support & Donate' opens donate dialog", (tester) async {
+  testWidgets("'Support us' opens donate dialog", (tester) async {
     final settingsService = MockSettingsService();
     final appsService = MockAppsService();
     when(appsService.launcherSections).thenReturn([]);
@@ -173,7 +173,7 @@ void main() {
 
     await _pumpWidgetWithProviders(tester, settingsService, appsService);
 
-    await tester.tap(find.text("Support & Donate"));
+    await tester.tap(find.text("Support us"));
     await tester.pumpAndSettle();
     expect(find.byType(DonateDialog), findsOneWidget);
   });

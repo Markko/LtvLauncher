@@ -129,6 +129,8 @@ class CategoryRow extends StatelessWidget
   }
 
   void _onMove(BuildContext context, AxisDirection direction, App movingApp) {
+    // The live list: a second key press can arrive before this section is rebuilt.
+    final applications = category.applications;
     final index = applications.indexOf(movingApp);
     if (index == -1) return;
 

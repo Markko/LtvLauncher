@@ -5,6 +5,7 @@ import 'package:flauncher/providers/settings_service.dart';
 import 'package:flauncher/providers/watch_next_service.dart';
 import 'package:flauncher/actions.dart';
 import 'package:flauncher/widgets/app_card_keys.dart';
+import 'package:flauncher/widgets/smooth_scroll.dart';
 import 'package:flauncher/widgets/focus_keyboard_listener.dart';
 import 'package:flauncher/widgets/watch_next_info_panel.dart';
 import 'package:flutter/material.dart';
@@ -183,15 +184,10 @@ class WatchNextCard extends StatefulWidget {
   State<WatchNextCard> createState() => _WatchNextCardState();
 }
 
-class _WatchNextCardState extends State<WatchNextCard> with TickerProviderStateMixin {
+class _WatchNextCardState extends State<WatchNextCard> with SingleTickerProviderStateMixin {
   late final FocusNode _focusNode;
   bool _clicked = false;
   Uint8List? _appIconBytes;
-  late final AnimationController _animation = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 1200),
-  );
-
   double _bumpDirection = 0;
   late final AnimationController _bumpController = AnimationController(
     vsync: this,
@@ -239,12 +235,7 @@ class _WatchNextCardState extends State<WatchNextCard> with TickerProviderStateM
   void _onFocusChange() {
     setState(() {});
     if (_focusNode.hasFocus) {
-      Scrollable.ensureVisible(
-        context,
-        alignment: 0.5,
-        curve: Curves.easeInOut,
-        duration: const Duration(milliseconds: 100),
-      );
+      smoothEnsureVisible(context);
     }
   }
 
@@ -253,7 +244,6 @@ class _WatchNextCardState extends State<WatchNextCard> with TickerProviderStateM
     FocusManager.instance.removeHighlightModeListener(_focusHighlightModeChanged);
     _focusNode.removeListener(_onFocusChange);
     _focusNode.dispose();
-    _animation.dispose();
     _bumpController.dispose();
     super.dispose();
   }
@@ -261,14 +251,11 @@ class _WatchNextCardState extends State<WatchNextCard> with TickerProviderStateM
   void _onPressed() {
     if (!_clicked) {
       setState(() => _clicked = true);
-      Future.delayed(const Duration(milliseconds: 150), () {
-        if (!mounted) return;
-        widget.watchNextService.launch(widget.program);
-        Future.delayed(const Duration(milliseconds: 500), () {
-          if (mounted) {
-            setState(() => _clicked = false);
-          }
-        });
+      widget.watchNextService.launch(widget.program);
+      Future.delayed(const Duration(milliseconds: 650), () {
+        if (mounted) {
+          setState(() => _clicked = false);
+        }
       });
     }
   }
@@ -333,12 +320,11 @@ class _WatchNextCardState extends State<WatchNextCard> with TickerProviderStateM
         ? accentColor.withOpacity(0.85)
         : Colors.black;
 
-    final Widget highlightWidget = cardFocusOutline(
+    final Widget highlightWidget = CardFocusOutline(
       visible: shouldHighlight && !hideHighlightOutlineOnHomescreen,
       theme: themes,
       accentColor: accentColor,
-      animationEnabled: appHighlightAnimationEnabled,
-      animation: _animation,
+      pulse: appHighlightAnimationEnabled,
       borderRadius: borderRadius,
       innerBorderRadius: innerBorderRadius,
     );

@@ -34,6 +34,9 @@ class App
 
   DateTime? lastLaunchedAt; // For "Last Used" category sorting
 
+  /// Goes up when the tile image of this app changes, for example after picking a custom banner.
+  int imageRevision = 0;
+
   App({
     required this.packageName,
     required this.name,

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:drift/drift.dart';
@@ -54,6 +55,115 @@ void main() {
 
       expect(appsService.getApp('app.off') == null, isTrue);
       verifyNever(database.deleteApps(any));
+    });
+  });
+
+  group("AppsService start and images", () {
+    late MockFLauncherChannel channel;
+    late MockFLauncherDatabase database;
+    late Completer<List<Map<dynamic, dynamic>>> systemApps;
+
+    /// Settings needs an action to launch; app.off is saved but no longer reported.
+    AppsService start() {
+      channel = MockFLauncherChannel();
+      database = MockFLauncherDatabase();
+      systemApps = Completer();
+      App app(String packageName) =>
+          App(packageName: packageName, name: packageName, version: "1", hidden: false);
+      when(channel.getApplications()).thenAnswer((_) => systemApps.future);
+      when(channel.getApplicationIcon(any)).thenAnswer((_) async => Uint8List(0));
+      when(channel.getApplicationBanner(any)).thenAnswer((_) async => Uint8List.fromList([1]));
+      when(channel.launchApp(any)).thenAnswer((_) async {});
+      when(channel.launchActivityFromAction(any)).thenAnswer((_) async {});
+      when(database.getApplications()).thenAnswer(
+          (_) async => [app("app.settings"), app("app.off")]);
+      when(database.getCategories())
+          .thenAnswer((_) async => [Category(id: 1, name: "Saved", order: 0)]);
+      when(database.getAppsCategories()).thenAnswer((_) async => [
+            AppCategory(categoryId: 1, appPackageName: "app.settings", order: 0),
+            AppCategory(categoryId: 1, appPackageName: "app.off", order: 1),
+          ]);
+      when(database.getLauncherSpacers()).thenAnswer((_) async => []);
+      when(database.transaction(any)).thenAnswer((call) => call.positionalArguments[0]());
+      when(database.wasCreated).thenReturn(false);
+      when(database.persistApps(any)).thenAnswer((_) async {});
+      when(database.updateApp(any, any)).thenAnswer((_) async {});
+      final appsService = AppsService(channel, database);
+      addTearDown(appsService.dispose);
+      return appsService;
+    }
+
+    void reportSystemApps() => systemApps.complete([
+          {'packageName': 'app.settings', 'name': 'Settings', 'version': '1', 'sideloaded': false, 'action': 'SETTINGS'}
+        ]);
+
+    Future<void> settle() => Future.delayed(const Duration(milliseconds: 20));
+
+    List<String> shown(AppsService appsService) =>
+        (appsService.launcherSections.single as Category).applications.map((app) => app.packageName).toList();
+
+    test("shows the saved sections before Android reports its apps", () async {
+      final appsService = start();
+      await settle();
+      expect(appsService.initialized, isTrue);
+      expect(shown(appsService), ["app.settings", "app.off"]);
+
+      reportSystemApps();
+      await settle();
+      expect(shown(appsService), ["app.settings"]);
+      verify(channel.getApplications()).called(1);
+    });
+
+    test("does not show an app at the next start that was unavailable before", () async {
+      start();
+      reportSystemApps();
+      await settle();
+
+      final appsService = start();
+      await settle();
+      expect(shown(appsService), ["app.settings"]);
+    });
+
+    test("does not take a failed app query for unavailable apps", () async {
+      start();
+      systemApps.complete([]);
+      await settle();
+
+      final appsService = start();
+      await settle();
+      expect(shown(appsService), ["app.settings", "app.off"]);
+    });
+
+    test("an app launched before Android reports its apps uses its action", () async {
+      final appsService = start();
+      await settle();
+      final launch = appsService.launchApp(appsService.getApp("app.settings")!);
+      reportSystemApps();
+      await launch;
+      verify(channel.launchActivityFromAction("SETTINGS")).called(1);
+      verifyNever(channel.launchApp(any));
+    });
+
+    test("launches without waiting for the database", () async {
+      final appsService = start();
+      reportSystemApps();
+      await settle();
+      final update = Completer<void>();
+      when(database.updateApp(any, any)).thenAnswer((_) => update.future);
+
+      final launch = appsService.launchApp(appsService.getApp("app.settings")!);
+      verify(channel.launchActivityFromAction("SETTINGS")).called(1);
+      update.complete();
+      await launch;
+    });
+
+    test("loads an image once for simultaneous callers, and icons only without a banner", () async {
+      final appsService = start();
+      reportSystemApps();
+      await settle();
+      await Future.wait([for (int i = 0; i < 3; i++) appsService.getAppBanner("app.settings")]);
+      verify(channel.getApplicationBanner("app.settings")).called(1);
+      verifyNever(channel.getApplicationIcon(any));
     });
   });
 

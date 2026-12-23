@@ -72,23 +72,23 @@ class _ContinueWatchingSettingsPageState extends State<ContinueWatchingSettingsP
     } else {
       switch (settingsService.continueWatchingCardSize) {
         case 'compact':
-          sizeLabel = '112 dp (Compact)';
+          sizeLabel = '112 dp';
           break;
         case 'large':
-          sizeLabel = '157 dp (Large)';
+          sizeLabel = '157 dp';
           break;
         case 'normal':
         default:
-          sizeLabel = '135 dp (Standard)';
+          sizeLabel = '135 dp';
           break;
       }
     }
 
     final maxItems = settingsService.continueWatchingMaxItems;
-    final maxItemsLabel = maxItems <= 0 ? 'Unlimited' : '$maxItems items';
+    final maxItemsLabel = maxItems <= 0 ? localizations.unlimited : localizations.itemsCount(maxItems);
 
     final hideThreshold = settingsService.continueWatchingHideThreshold;
-    final hideThresholdLabel = hideThreshold <= 0 ? 'Off' : '$hideThreshold%';
+    final hideThresholdLabel = hideThreshold <= 0 ? localizations.off : '$hideThreshold%';
 
     final blockedCount = settingsService.hiddenWatchNextPackages.length;
     final hiddenProgramsCount = settingsService.hiddenWatchNextProgramIds.length;
@@ -152,7 +152,7 @@ class _ContinueWatchingSettingsPageState extends State<ContinueWatchingSettingsP
                 // Card Size
                 FocusableSettingsTile(
                   leading: const Icon(Icons.aspect_ratio_outlined),
-                  title: Text('Card Size', style: Theme.of(context).textTheme.bodyMedium),
+                  title: Text(localizations.cardSize, style: Theme.of(context).textTheme.bodyMedium),
                   trailing: Text(
                     sizeLabel,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.white70),
@@ -162,7 +162,7 @@ class _ContinueWatchingSettingsPageState extends State<ContinueWatchingSettingsP
                 // Max items
                 FocusableSettingsTile(
                   leading: const Icon(Icons.format_list_numbered_outlined),
-                  title: Text('Maximum Items', style: Theme.of(context).textTheme.bodyMedium),
+                  title: Text(localizations.maximumItems, style: Theme.of(context).textTheme.bodyMedium),
                   trailing: Text(
                     maxItemsLabel,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.white70),
@@ -172,7 +172,7 @@ class _ContinueWatchingSettingsPageState extends State<ContinueWatchingSettingsP
                 // Hide nearly finished items
                 FocusableSettingsTile(
                   leading: const Icon(Icons.visibility_off_outlined),
-                  title: Text('Hide Nearly Finished', style: Theme.of(context).textTheme.bodyMedium),
+                  title: Text(localizations.hideNearlyFinished, style: Theme.of(context).textTheme.bodyMedium),
                   trailing: Text(
                     hideThresholdLabel,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.white70),
@@ -183,29 +183,29 @@ class _ContinueWatchingSettingsPageState extends State<ContinueWatchingSettingsP
                 RoundedSwitchListTile(
                   value: settingsService.continueWatchingShowProgress,
                   onChanged: (v) => settingsService.setContinueWatchingShowProgress(v),
-                  title: Text('Playback Progress Bar', style: Theme.of(context).textTheme.bodyMedium),
+                  title: Text(localizations.playbackProgressBar, style: Theme.of(context).textTheme.bodyMedium),
                   secondary: const Icon(Icons.linear_scale_outlined),
                 ),
                 // Show percentage badge
                 RoundedSwitchListTile(
                   value: settingsService.continueWatchingShowPercentage,
                   onChanged: (v) => settingsService.setContinueWatchingShowPercentage(v),
-                  title: Text('Playback Percentage', style: Theme.of(context).textTheme.bodyMedium),
+                  title: Text(localizations.playbackPercentage, style: Theme.of(context).textTheme.bodyMedium),
                   secondary: const Icon(Icons.percent_outlined),
                 ),
                 // Show description
                 RoundedSwitchListTile(
                   value: settingsService.continueWatchingShowDescription,
                   onChanged: (v) => settingsService.setContinueWatchingShowDescription(v),
-                  title: Text('Episode & Video Details', style: Theme.of(context).textTheme.bodyMedium),
+                  title: Text(localizations.episodeDetails, style: Theme.of(context).textTheme.bodyMedium),
                   secondary: const Icon(Icons.subtitles_outlined),
                 ),
                 // App Management (Apps & Blocked Content)
                 FocusableSettingsTile(
                   leading: const Icon(Icons.apps_outlined),
-                  title: Text('Apps with Continue Watching', style: Theme.of(context).textTheme.bodyMedium),
+                  title: Text(localizations.continueWatchingApps, style: Theme.of(context).textTheme.bodyMedium),
                   trailing: Text(
-                    blockedCount > 0 ? '$blockedCount blocked' : 'Manage',
+                    blockedCount > 0 ? localizations.blockedCount(blockedCount) : localizations.manage,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: blockedCount > 0 ? Colors.orange : Colors.grey,
                         ),
@@ -217,11 +217,11 @@ class _ContinueWatchingSettingsPageState extends State<ContinueWatchingSettingsP
                   FocusableSettingsTile(
                     leading: const Icon(Icons.restore, color: Colors.orangeAccent),
                     title: Text(
-                      'Restore Hidden Programs',
+                      localizations.restoreHiddenPrograms,
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Colors.orangeAccent),
                     ),
                     trailing: Text(
-                      '$hiddenProgramsCount hidden',
+                      localizations.hiddenCount(hiddenProgramsCount),
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.orangeAccent),
                     ),
                     onPressed: () async {
@@ -229,7 +229,7 @@ class _ContinueWatchingSettingsPageState extends State<ContinueWatchingSettingsP
                       await watchNextService.refresh();
                       if (context.mounted) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('All hidden programs restored')),
+                          SnackBar(content: Text(localizations.hiddenProgramsRestored)),
                         );
                       }
                     },
@@ -243,7 +243,7 @@ class _ContinueWatchingSettingsPageState extends State<ContinueWatchingSettingsP
               FocusableSettingsTile(
                 leading: const Icon(Icons.security),
                 title: Text(
-                  localizations.notificationAccess.replaceAll('Notification', 'Watch Next'),
+                  localizations.watchNextAccess,
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
                 trailing: Text(

@@ -103,6 +103,11 @@ class FLauncherApp extends StatelessWidget
                 foregroundColor: Colors.white, // Revert to white for settings list
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 splashFactory: NoSplash.splashFactory,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              ).copyWith(
+                // The same outline as the settings tiles: the default focus tint is hard to see on a TV.
+                side: WidgetStateProperty.resolveWith((states) =>
+                    states.contains(WidgetState.focused) ? BorderSide(color: accentColor, width: 2) : null),
               )
           ),
           dialogTheme: DialogThemeData(

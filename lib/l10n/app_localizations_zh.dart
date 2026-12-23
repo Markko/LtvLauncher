@@ -503,6 +503,295 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get clockSize => '时钟大小';
+
+  @override
+  String get addToFavorites => '添加到收藏';
+
+  @override
+  String get removeFromFavorites => '从收藏中移除';
+
+  @override
+  String get setCustomBanner => '设置自定义横幅';
+
+  @override
+  String get clearCustomBanner => '清除自定义横幅';
+
+  @override
+  String setBannerError(String error) {
+    return '无法设置横幅：$error';
+  }
+
+  @override
+  String clearBannerError(String error) {
+    return '无法清除横幅：$error';
+  }
+
+  @override
+  String get grantUsagePermission => '授予使用情况权限';
+
+  @override
+  String get daily => '每日';
+
+  @override
+  String get weekly => '每周';
+
+  @override
+  String get monthly => '每月';
+
+  @override
+  String get optionDefault => '默认';
+
+  @override
+  String get styleMinimal => '极简';
+
+  @override
+  String get stylePremium => '高级';
+
+  @override
+  String get styleGlow => '发光';
+
+  @override
+  String get styleSquircle => '超椭圆';
+
+  @override
+  String get styleClassic => '经典';
+
+  @override
+  String get styleCapsule => '胶囊';
+
+  @override
+  String get styleBold => '粗体';
+
+  @override
+  String get styleRetro => '复古';
+
+  @override
+  String get styleElegant => '优雅';
+
+  @override
+  String get styleNeon => '霓虹';
+
+  @override
+  String get stylePixel => '像素';
+
+  @override
+  String get styleDigital => '数字';
+
+  @override
+  String get clockMinimalDescription => '纤细优雅的字体';
+
+  @override
+  String get clockBoldDescription => '粗大醒目的字体';
+
+  @override
+  String get clockRetroDescription => '等宽复古终端风格';
+
+  @override
+  String get clockElegantDescription => '经典衬线字体';
+
+  @override
+  String get clockNeonDescription => '极细发光风格';
+
+  @override
+  String get clockPixelDescription => '粗体等宽，街机风格';
+
+  @override
+  String get clockDigitalDescription => '简洁的等宽显示';
+
+  @override
+  String get clearAll => '全部清除';
+
+  @override
+  String get allCaughtUp => '没有新通知！';
+
+  @override
+  String get noInputs => '未检测到输入源';
+
+  @override
+  String get sectionsReorderHint => '用 ◄ / ► 选中，再用 ▲ / ▼ 调整顺序';
+
+  @override
+  String get noApplicationsFound => '未找到应用';
+
+  @override
+  String get lastUsed => '上次使用';
+
+  @override
+  String get customName => '自定义名称';
+
+  @override
+  String get customOption => '自定义…';
+
+  @override
+  String homeButtonFixHint(String setting) {
+    return '如果您使用 Google TV，请启用“$setting”，让 Home 键打开此启动器。';
+  }
+
+  @override
+  String get selectedAccent => '所选强调色';
+
+  @override
+  String hideAllFrom(String name) {
+    return '隐藏 $name 的全部内容';
+  }
+
+  @override
+  String get playResume => '播放 / 继续';
+
+  @override
+  String get cardSize => '卡片大小';
+
+  @override
+  String get maximumItems => '最大数量';
+
+  @override
+  String get hideNearlyFinished => '隐藏即将看完的内容';
+
+  @override
+  String get playbackProgressBar => '播放进度条';
+
+  @override
+  String get playbackPercentage => '播放百分比';
+
+  @override
+  String get episodeDetails => '剧集和视频详情';
+
+  @override
+  String get continueWatchingApps => '继续观看的应用';
+
+  @override
+  String blockedCount(int count) {
+    return '已屏蔽 $count 个';
+  }
+
+  @override
+  String get manage => '管理';
+
+  @override
+  String get restoreHiddenPrograms => '恢复隐藏的节目';
+
+  @override
+  String hiddenCount(int count) {
+    return '已隐藏 $count 个';
+  }
+
+  @override
+  String get hiddenProgramsRestored => '已恢复所有隐藏的节目';
+
+  @override
+  String get unlimited => '不限';
+
+  @override
+  String itemsCount(int count) {
+    return '$count 项';
+  }
+
+  @override
+  String get off => '关闭';
+
+  @override
+  String get watchNextAccess => 'Watch Next 访问权限';
+
+  @override
+  String maxItemsDescription(int count) {
+    return '最多显示 $count 个最近项目';
+  }
+
+  @override
+  String get unlimitedDescription => '显示所有可用项目';
+
+  @override
+  String hideThresholdDescription(int percent) {
+    return '隐藏观看超过 $percent% 的项目';
+  }
+
+  @override
+  String get hideThresholdOffDescription => '无论进度如何都显示所有项目';
+
+  @override
+  String get blockedFromContinueWatching => '已在继续观看中屏蔽';
+
+  @override
+  String get allAppsAllowedDescription => '所有受支持的应用都可以在继续观看中显示项目。';
+
+  @override
+  String get unblock => '取消屏蔽';
+
+  @override
+  String get activeAppsDescription => '当前在主屏幕上提供继续观看项目的应用';
+
+  @override
+  String get noActiveApps => '目前没有应用提供继续观看项目。受支持的应用添加项目后，会显示在这里。';
+
+  @override
+  String get allInstalledApps => '所有已安装的应用';
+
+  @override
+  String get allInstalledAppsDescription => '关闭后，该应用将无法向继续观看添加项目';
+
+  @override
+  String get blocked => '已屏蔽';
+
+  @override
+  String get allowed => '已允许';
+
+  @override
+  String deleteSectionTitle(String name) {
+    return '删除“$name”？';
+  }
+
+  @override
+  String get deleteSectionDescription => '该分区将从主屏幕移除，您的应用仍会保留。';
+
+  @override
+  String emptySectionHint(String action) {
+    return '在应用上长按 OK，然后选择“$action”，即可添加到这里。';
+  }
+
+  @override
+  String get colorPurple => '紫色';
+
+  @override
+  String get colorTeal => '蓝绿色';
+
+  @override
+  String get colorBlue => '蓝色';
+
+  @override
+  String get colorOrange => '橙色';
+
+  @override
+  String get colorPink => '粉色';
+
+  @override
+  String get colorGreen => '绿色';
+
+  @override
+  String get colorWhite => '白色';
+
+  @override
+  String get colorYellow => '黄色';
+
+  @override
+  String get colorRed => '红色';
+
+  @override
+  String get colorCyan => '青色';
+
+  @override
+  String get colorIndigo => '靛蓝色';
+
+  @override
+  String get colorLime => '青柠色';
+
+  @override
+  String get colorAmber => '琥珀色';
+
+  @override
+  String get colorRose => '玫瑰色';
+
+  @override
+  String get colorIceBlue => '冰蓝色';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1003,4 +1292,293 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get clockSize => '時鐘大小';
+
+  @override
+  String get addToFavorites => '加入我的最愛';
+
+  @override
+  String get removeFromFavorites => '從我的最愛移除';
+
+  @override
+  String get setCustomBanner => '設定自訂橫幅';
+
+  @override
+  String get clearCustomBanner => '清除自訂橫幅';
+
+  @override
+  String setBannerError(String error) {
+    return '無法設定橫幅：$error';
+  }
+
+  @override
+  String clearBannerError(String error) {
+    return '無法清除橫幅：$error';
+  }
+
+  @override
+  String get grantUsagePermission => '授予使用情況權限';
+
+  @override
+  String get daily => '每日';
+
+  @override
+  String get weekly => '每週';
+
+  @override
+  String get monthly => '每月';
+
+  @override
+  String get optionDefault => '預設';
+
+  @override
+  String get styleMinimal => '極簡';
+
+  @override
+  String get stylePremium => '尊爵';
+
+  @override
+  String get styleGlow => '發光';
+
+  @override
+  String get styleSquircle => '超橢圓';
+
+  @override
+  String get styleClassic => '經典';
+
+  @override
+  String get styleCapsule => '膠囊';
+
+  @override
+  String get styleBold => '粗體';
+
+  @override
+  String get styleRetro => '復古';
+
+  @override
+  String get styleElegant => '優雅';
+
+  @override
+  String get styleNeon => '霓虹';
+
+  @override
+  String get stylePixel => '像素';
+
+  @override
+  String get styleDigital => '數位';
+
+  @override
+  String get clockMinimalDescription => '纖細優雅的字型';
+
+  @override
+  String get clockBoldDescription => '粗大醒目的字型';
+
+  @override
+  String get clockRetroDescription => '等寬復古終端機風格';
+
+  @override
+  String get clockElegantDescription => '經典襯線字型';
+
+  @override
+  String get clockNeonDescription => '極細發光風格';
+
+  @override
+  String get clockPixelDescription => '粗體等寬，街機風格';
+
+  @override
+  String get clockDigitalDescription => '簡潔的等寬顯示';
+
+  @override
+  String get clearAll => '全部清除';
+
+  @override
+  String get allCaughtUp => '沒有新通知！';
+
+  @override
+  String get noInputs => '未偵測到輸入來源';
+
+  @override
+  String get sectionsReorderHint => '用 ◄ / ► 選取，再用 ▲ / ▼ 調整順序';
+
+  @override
+  String get noApplicationsFound => '找不到應用程式';
+
+  @override
+  String get lastUsed => '上次使用';
+
+  @override
+  String get customName => '自訂名稱';
+
+  @override
+  String get customOption => '自訂…';
+
+  @override
+  String homeButtonFixHint(String setting) {
+    return '如果您使用 Google TV，請啟用「$setting」，讓主畫面鍵開啟此啟動器。';
+  }
+
+  @override
+  String get selectedAccent => '所選強調色';
+
+  @override
+  String hideAllFrom(String name) {
+    return '隱藏 $name 的所有內容';
+  }
+
+  @override
+  String get playResume => '播放 / 繼續';
+
+  @override
+  String get cardSize => '卡片大小';
+
+  @override
+  String get maximumItems => '數量上限';
+
+  @override
+  String get hideNearlyFinished => '隱藏即將看完的內容';
+
+  @override
+  String get playbackProgressBar => '播放進度列';
+
+  @override
+  String get playbackPercentage => '播放百分比';
+
+  @override
+  String get episodeDetails => '劇集與影片詳細資料';
+
+  @override
+  String get continueWatchingApps => '繼續觀看的應用程式';
+
+  @override
+  String blockedCount(int count) {
+    return '已封鎖 $count 個';
+  }
+
+  @override
+  String get manage => '管理';
+
+  @override
+  String get restoreHiddenPrograms => '還原隱藏的節目';
+
+  @override
+  String hiddenCount(int count) {
+    return '已隱藏 $count 個';
+  }
+
+  @override
+  String get hiddenProgramsRestored => '已還原所有隱藏的節目';
+
+  @override
+  String get unlimited => '無限制';
+
+  @override
+  String itemsCount(int count) {
+    return '$count 項';
+  }
+
+  @override
+  String get off => '關閉';
+
+  @override
+  String get watchNextAccess => 'Watch Next 存取權';
+
+  @override
+  String maxItemsDescription(int count) {
+    return '最多顯示 $count 個最近項目';
+  }
+
+  @override
+  String get unlimitedDescription => '顯示所有可用項目';
+
+  @override
+  String hideThresholdDescription(int percent) {
+    return '隱藏觀看超過 $percent% 的項目';
+  }
+
+  @override
+  String get hideThresholdOffDescription => '無論進度為何都顯示所有項目';
+
+  @override
+  String get blockedFromContinueWatching => '已在繼續觀看中封鎖';
+
+  @override
+  String get allAppsAllowedDescription => '所有支援的應用程式都可以在繼續觀看中顯示項目。';
+
+  @override
+  String get unblock => '解除封鎖';
+
+  @override
+  String get activeAppsDescription => '目前在主畫面上提供繼續觀看項目的應用程式';
+
+  @override
+  String get noActiveApps => '目前沒有應用程式提供繼續觀看項目。支援的應用程式新增項目後，會顯示在這裡。';
+
+  @override
+  String get allInstalledApps => '所有已安裝的應用程式';
+
+  @override
+  String get allInstalledAppsDescription => '關閉後，該應用程式將無法在繼續觀看中新增項目';
+
+  @override
+  String get blocked => '已封鎖';
+
+  @override
+  String get allowed => '已允許';
+
+  @override
+  String deleteSectionTitle(String name) {
+    return '刪除「$name」？';
+  }
+
+  @override
+  String get deleteSectionDescription => '此區段會從主畫面移除，您的應用程式仍會保留。';
+
+  @override
+  String emptySectionHint(String action) {
+    return '在應用程式上長按 OK，然後選擇「$action」，即可加入這裡。';
+  }
+
+  @override
+  String get colorPurple => '紫色';
+
+  @override
+  String get colorTeal => '藍綠色';
+
+  @override
+  String get colorBlue => '藍色';
+
+  @override
+  String get colorOrange => '橘色';
+
+  @override
+  String get colorPink => '粉紅色';
+
+  @override
+  String get colorGreen => '綠色';
+
+  @override
+  String get colorWhite => '白色';
+
+  @override
+  String get colorYellow => '黃色';
+
+  @override
+  String get colorRed => '紅色';
+
+  @override
+  String get colorCyan => '青色';
+
+  @override
+  String get colorIndigo => '靛藍色';
+
+  @override
+  String get colorLime => '萊姆色';
+
+  @override
+  String get colorAmber => '琥珀色';
+
+  @override
+  String get colorRose => '玫瑰色';
+
+  @override
+  String get colorIceBlue => '冰藍色';
 }

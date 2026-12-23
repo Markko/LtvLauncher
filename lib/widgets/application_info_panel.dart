@@ -36,12 +36,10 @@ class ApplicationInfoPanel extends StatefulWidget
 {
   final Category? category;
   final App application;
-  final ImageProvider? applicationIcon;
 
   const ApplicationInfoPanel({
     required this.category,
     required this.application,
-    this.applicationIcon
   });
 
   @override
@@ -51,10 +49,12 @@ class ApplicationInfoPanel extends StatefulWidget
 class _ApplicationInfoPanelState extends State<ApplicationInfoPanel>
 {
   late Future<bool> _hasCustomBannerFuture;
+  late final Future<Uint8List> _iconFuture;
 
   @override
   void initState() {
     super.initState();
+    _iconFuture = context.read<AppsService>().getAppIcon(widget.application.packageName);
     _hasCustomBannerFuture = context.read<AppsService>()
         .hasCustomBanner(widget.application.packageName);
   }
@@ -80,10 +80,25 @@ class _ApplicationInfoPanelState extends State<ApplicationInfoPanel>
           children: [
             Row(
               children: [
-                if (widget.applicationIcon != null)
-                  Image(image: widget.applicationIcon!, width: 50)
-                else
-                  const Icon(Icons.image_not_supported_outlined),
+                SizedBox.square(
+                  dimension: 44,
+                  child: FutureBuilder<Uint8List>(
+                    future: _iconFuture,
+                    builder: (context, snapshot) {
+                      final Uint8List? icon = snapshot.data;
+                      if (icon != null && icon.isNotEmpty) {
+                        return Image.memory(
+                          icon,
+                          cacheWidth: (44 * MediaQuery.devicePixelRatioOf(context)).ceil(),
+                        );
+                      }
+                      // Blank while loading, so that the fallback does not flash up.
+                      return snapshot.connectionState == ConnectionState.done
+                          ? const Icon(Icons.android, size: 36)
+                          : const SizedBox();
+                    },
+                  ),
+                ),
                 const SizedBox(width: 8),
                 Flexible(
                   child: Text(
@@ -166,7 +181,7 @@ class _ApplicationInfoPanelState extends State<ApplicationInfoPanel>
                              Container(width: 8),
                              Flexible(
                                child: Text(
-                                 isInFavorites ? 'Remove from Fav' : 'Add to Fav',
+                                 isInFavorites ? localizations.removeFromFavorites : localizations.addToFavorites,
                                  style: Theme.of(context).textTheme.bodyMedium,
                                  overflow: TextOverflow.ellipsis,
                                ),
@@ -234,7 +249,7 @@ class _ApplicationInfoPanelState extends State<ApplicationInfoPanel>
                                children: [
                                  const Icon(Icons.image_search),
                                  Container(width: 8),
-                                 Text('Set Custom Banner', style: Theme.of(context).textTheme.bodyMedium),
+                                 Text(localizations.setCustomBanner, style: Theme.of(context).textTheme.bodyMedium),
                                ],
                              ),
                              onPressed: () async {
@@ -260,7 +275,7 @@ class _ApplicationInfoPanelState extends State<ApplicationInfoPanel>
                                } catch (e) {
                                  if (context.mounted) {
                                    ScaffoldMessenger.of(context).showSnackBar(
-                                     SnackBar(content: Text('Failed to set banner: $e')),
+                                     SnackBar(content: Text(localizations.setBannerError(e.toString()))),
                                    );
                                  }
                                }
@@ -273,7 +288,7 @@ class _ApplicationInfoPanelState extends State<ApplicationInfoPanel>
                                  children: [
                                    const Icon(Icons.hide_image_outlined),
                                    Container(width: 8),
-                                   Text('Clear Custom Banner', style: Theme.of(context).textTheme.bodyMedium),
+                                   Text(localizations.clearCustomBanner, style: Theme.of(context).textTheme.bodyMedium),
                                  ],
                                ),
                                onPressed: () async {
@@ -287,7 +302,7 @@ class _ApplicationInfoPanelState extends State<ApplicationInfoPanel>
                                  } catch (e) {
                                    if (context.mounted) {
                                      ScaffoldMessenger.of(context).showSnackBar(
-                                       SnackBar(content: Text('Failed to clear banner: $e')),
+                                       SnackBar(content: Text(localizations.clearBannerError(e.toString()))),
                                      );
                                    }
                                  }

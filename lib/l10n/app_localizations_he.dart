@@ -512,4 +512,299 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get clockSize => 'גודל השעון';
+
+  @override
+  String get addToFavorites => 'הוספה למועדפים';
+
+  @override
+  String get removeFromFavorites => 'הסרה מהמועדפים';
+
+  @override
+  String get setCustomBanner => 'הגדרת באנר מותאם אישית';
+
+  @override
+  String get clearCustomBanner => 'הסרת הבאנר המותאם אישית';
+
+  @override
+  String setBannerError(String error) {
+    return 'הגדרת הבאנר נכשלה: $error';
+  }
+
+  @override
+  String clearBannerError(String error) {
+    return 'הסרת הבאנר נכשלה: $error';
+  }
+
+  @override
+  String get grantUsagePermission => 'מתן הרשאת שימוש';
+
+  @override
+  String get daily => 'יומי';
+
+  @override
+  String get weekly => 'שבועי';
+
+  @override
+  String get monthly => 'חודשי';
+
+  @override
+  String get optionDefault => 'ברירת מחדל';
+
+  @override
+  String get styleMinimal => 'מינימלי';
+
+  @override
+  String get stylePremium => 'פרימיום';
+
+  @override
+  String get styleGlow => 'זוהר';
+
+  @override
+  String get styleSquircle => 'ריבוע מעוגל';
+
+  @override
+  String get styleClassic => 'קלאסי';
+
+  @override
+  String get styleCapsule => 'קפסולה';
+
+  @override
+  String get styleBold => 'מודגש';
+
+  @override
+  String get styleRetro => 'רטרו';
+
+  @override
+  String get styleElegant => 'אלגנטי';
+
+  @override
+  String get styleNeon => 'ניאון';
+
+  @override
+  String get stylePixel => 'פיקסל';
+
+  @override
+  String get styleDigital => 'דיגיטלי';
+
+  @override
+  String get clockMinimalDescription => 'גופן דק ואלגנטי';
+
+  @override
+  String get clockBoldDescription => 'גופן עבה וברור מאוד';
+
+  @override
+  String get clockRetroDescription => 'רוחב קבוע, סגנון מסוף רטרו';
+
+  @override
+  String get clockElegantDescription => 'גופן סריף קלאסי';
+
+  @override
+  String get clockNeonDescription => 'סגנון זוהר ודק במיוחד';
+
+  @override
+  String get clockPixelDescription => 'רוחב קבוע מודגש, בסגנון ארקייד';
+
+  @override
+  String get clockDigitalDescription => 'תצוגה נקייה ברוחב קבוע';
+
+  @override
+  String get clearAll => 'ניקוי הכול';
+
+  @override
+  String get allCaughtUp => 'אין התראות חדשות!';
+
+  @override
+  String get noInputs => 'לא זוהו כניסות';
+
+  @override
+  String get sectionsReorderHint =>
+      'בחרו עם ◄ / ► ואז השתמשו ב-▲ / ▼ לשינוי הסדר';
+
+  @override
+  String get noApplicationsFound => 'לא נמצאו אפליקציות';
+
+  @override
+  String get lastUsed => 'שימוש אחרון';
+
+  @override
+  String get customName => 'שם מותאם אישית';
+
+  @override
+  String get customOption => 'מותאם אישית...';
+
+  @override
+  String homeButtonFixHint(String setting) {
+    return 'אם אתם משתמשים ב-Google TV, הפעילו את \"$setting\" כדי שכפתור הבית יפתח את המשגר הזה.';
+  }
+
+  @override
+  String get selectedAccent => 'הצבע שנבחר';
+
+  @override
+  String hideAllFrom(String name) {
+    return 'הסתרת הכול מ-$name';
+  }
+
+  @override
+  String get playResume => 'הפעלה / המשך';
+
+  @override
+  String get cardSize => 'גודל כרטיס';
+
+  @override
+  String get maximumItems => 'מספר פריטים מרבי';
+
+  @override
+  String get hideNearlyFinished => 'הסתרת פריטים שכמעט הסתיימו';
+
+  @override
+  String get playbackProgressBar => 'סרגל התקדמות';
+
+  @override
+  String get playbackPercentage => 'אחוז צפייה';
+
+  @override
+  String get episodeDetails => 'פרטי פרק וסרטון';
+
+  @override
+  String get continueWatchingApps => 'אפליקציות עם המשך צפייה';
+
+  @override
+  String blockedCount(int count) {
+    return '$count חסומות';
+  }
+
+  @override
+  String get manage => 'ניהול';
+
+  @override
+  String get restoreHiddenPrograms => 'שחזור תוכניות מוסתרות';
+
+  @override
+  String hiddenCount(int count) {
+    return '$count מוסתרות';
+  }
+
+  @override
+  String get hiddenProgramsRestored => 'כל התוכניות המוסתרות שוחזרו';
+
+  @override
+  String get unlimited => 'ללא הגבלה';
+
+  @override
+  String itemsCount(int count) {
+    return '$count פריטים';
+  }
+
+  @override
+  String get off => 'כבוי';
+
+  @override
+  String get watchNextAccess => 'גישה ל-Watch Next';
+
+  @override
+  String maxItemsDescription(int count) {
+    return 'הצגת עד $count פריטים אחרונים';
+  }
+
+  @override
+  String get unlimitedDescription => 'הצגת כל הפריטים הזמינים';
+
+  @override
+  String hideThresholdDescription(int percent) {
+    return 'הסתרת פריטים שנצפו מעבר ל-$percent%';
+  }
+
+  @override
+  String get hideThresholdOffDescription => 'הצגת כל הפריטים ללא קשר להתקדמות';
+
+  @override
+  String get blockedFromContinueWatching => 'חסומה בהמשך צפייה';
+
+  @override
+  String get allAppsAllowedDescription =>
+      'כל האפליקציות הנתמכות יכולות להציג פריטים בהמשך צפייה.';
+
+  @override
+  String get unblock => 'ביטול חסימה';
+
+  @override
+  String get activeAppsDescription =>
+      'אפליקציות שמספקות כעת פריטי המשך צפייה במסך הבית';
+
+  @override
+  String get noActiveApps =>
+      'אף אפליקציה לא מספקת כעת פריטי המשך צפייה. כשאפליקציות נתמכות יוסיפו פריטים, הם יופיעו כאן.';
+
+  @override
+  String get allInstalledApps => 'כל האפליקציות המותקנות';
+
+  @override
+  String get allInstalledAppsDescription =>
+      'כבו אפליקציה כדי למנוע ממנה להוסיף פריטים להמשך צפייה';
+
+  @override
+  String get blocked => 'חסומה';
+
+  @override
+  String get allowed => 'מותרת';
+
+  @override
+  String deleteSectionTitle(String name) {
+    return 'למחוק את \"$name\"?';
+  }
+
+  @override
+  String get deleteSectionDescription =>
+      'המקטע יוסר ממסך הבית. האפליקציות יישארו מותקנות.';
+
+  @override
+  String emptySectionHint(String action) {
+    return 'לחצו לחיצה ארוכה על OK באפליקציה ובחרו \"$action\" כדי להוסיף אותה לכאן.';
+  }
+
+  @override
+  String get colorPurple => 'סגול';
+
+  @override
+  String get colorTeal => 'ירקרק-כחול';
+
+  @override
+  String get colorBlue => 'כחול';
+
+  @override
+  String get colorOrange => 'כתום';
+
+  @override
+  String get colorPink => 'ורוד';
+
+  @override
+  String get colorGreen => 'ירוק';
+
+  @override
+  String get colorWhite => 'לבן';
+
+  @override
+  String get colorYellow => 'צהוב';
+
+  @override
+  String get colorRed => 'אדום';
+
+  @override
+  String get colorCyan => 'ציאן';
+
+  @override
+  String get colorIndigo => 'אינדיגו';
+
+  @override
+  String get colorLime => 'ליים';
+
+  @override
+  String get colorAmber => 'ענבר';
+
+  @override
+  String get colorRose => 'ורוד-אדום';
+
+  @override
+  String get colorIceBlue => 'כחול קרח';
 }

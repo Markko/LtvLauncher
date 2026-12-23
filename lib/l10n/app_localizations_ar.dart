@@ -513,4 +513,300 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get clockSize => 'حجم الساعة';
+
+  @override
+  String get addToFavorites => 'إضافة إلى المفضلة';
+
+  @override
+  String get removeFromFavorites => 'إزالة من المفضلة';
+
+  @override
+  String get setCustomBanner => 'تعيين صورة مخصصة';
+
+  @override
+  String get clearCustomBanner => 'إزالة الصورة المخصصة';
+
+  @override
+  String setBannerError(String error) {
+    return 'تعذر تعيين الصورة: $error';
+  }
+
+  @override
+  String clearBannerError(String error) {
+    return 'تعذرت إزالة الصورة: $error';
+  }
+
+  @override
+  String get grantUsagePermission => 'منح إذن الوصول إلى الاستخدام';
+
+  @override
+  String get daily => 'يومي';
+
+  @override
+  String get weekly => 'أسبوعي';
+
+  @override
+  String get monthly => 'شهري';
+
+  @override
+  String get optionDefault => 'الافتراضي';
+
+  @override
+  String get styleMinimal => 'بسيط';
+
+  @override
+  String get stylePremium => 'مميز';
+
+  @override
+  String get styleGlow => 'توهج';
+
+  @override
+  String get styleSquircle => 'مربع دائري';
+
+  @override
+  String get styleClassic => 'كلاسيكي';
+
+  @override
+  String get styleCapsule => 'كبسولة';
+
+  @override
+  String get styleBold => 'عريض';
+
+  @override
+  String get styleRetro => 'قديم';
+
+  @override
+  String get styleElegant => 'أنيق';
+
+  @override
+  String get styleNeon => 'نيون';
+
+  @override
+  String get stylePixel => 'بكسل';
+
+  @override
+  String get styleDigital => 'رقمي';
+
+  @override
+  String get clockMinimalDescription => 'خط رفيع وأنيق';
+
+  @override
+  String get clockBoldDescription => 'خط سميك وواضح جدًا';
+
+  @override
+  String get clockRetroDescription => 'خط ثابت العرض بنمط الطرفيات القديمة';
+
+  @override
+  String get clockElegantDescription => 'خط كلاسيكي مذيّل';
+
+  @override
+  String get clockNeonDescription => 'نمط متوهج فائق الرقة';
+
+  @override
+  String get clockPixelDescription => 'خط عريض ثابت العرض بطابع ألعاب الأركيد';
+
+  @override
+  String get clockDigitalDescription => 'عرض واضح ثابت العرض';
+
+  @override
+  String get clearAll => 'مسح الكل';
+
+  @override
+  String get allCaughtUp => 'لا توجد إشعارات جديدة!';
+
+  @override
+  String get noInputs => 'لم يتم اكتشاف أي مدخلات';
+
+  @override
+  String get sectionsReorderHint =>
+      'حدّد باستخدام ◄ / ► ثم استخدم ▲ / ▼ لإعادة الترتيب';
+
+  @override
+  String get noApplicationsFound => 'لم يتم العثور على تطبيقات';
+
+  @override
+  String get lastUsed => 'آخر استخدام';
+
+  @override
+  String get customName => 'اسم مخصص';
+
+  @override
+  String get customOption => 'مخصص...';
+
+  @override
+  String homeButtonFixHint(String setting) {
+    return 'إذا كنت تستخدم Google TV، ففعّل \"$setting\" ليفتح زر الصفحة الرئيسية هذا المشغّل.';
+  }
+
+  @override
+  String get selectedAccent => 'اللون المحدد';
+
+  @override
+  String hideAllFrom(String name) {
+    return 'إخفاء كل محتوى $name';
+  }
+
+  @override
+  String get playResume => 'تشغيل / استئناف';
+
+  @override
+  String get cardSize => 'حجم البطاقة';
+
+  @override
+  String get maximumItems => 'الحد الأقصى للعناصر';
+
+  @override
+  String get hideNearlyFinished => 'إخفاء ما أوشك على الانتهاء';
+
+  @override
+  String get playbackProgressBar => 'شريط التقدم';
+
+  @override
+  String get playbackPercentage => 'نسبة المشاهدة';
+
+  @override
+  String get episodeDetails => 'تفاصيل الحلقة والفيديو';
+
+  @override
+  String get continueWatchingApps => 'تطبيقات متابعة المشاهدة';
+
+  @override
+  String blockedCount(int count) {
+    return 'المحظورة: $count';
+  }
+
+  @override
+  String get manage => 'إدارة';
+
+  @override
+  String get restoreHiddenPrograms => 'استعادة البرامج المخفية';
+
+  @override
+  String hiddenCount(int count) {
+    return 'المخفية: $count';
+  }
+
+  @override
+  String get hiddenProgramsRestored => 'تمت استعادة جميع البرامج المخفية';
+
+  @override
+  String get unlimited => 'غير محدود';
+
+  @override
+  String itemsCount(int count) {
+    return 'العناصر: $count';
+  }
+
+  @override
+  String get off => 'إيقاف';
+
+  @override
+  String get watchNextAccess => 'الوصول إلى Watch Next';
+
+  @override
+  String maxItemsDescription(int count) {
+    return 'الحد الأقصى للعناصر الحديثة المعروضة: $count';
+  }
+
+  @override
+  String get unlimitedDescription => 'عرض جميع العناصر المتاحة';
+
+  @override
+  String hideThresholdDescription(int percent) {
+    return 'إخفاء العناصر التي شوهد منها أكثر من $percent%';
+  }
+
+  @override
+  String get hideThresholdOffDescription =>
+      'عرض جميع العناصر بغض النظر عن التقدم';
+
+  @override
+  String get blockedFromContinueWatching => 'محظور من متابعة المشاهدة';
+
+  @override
+  String get allAppsAllowedDescription =>
+      'يمكن لجميع التطبيقات المتوافقة عرض عناصر في متابعة المشاهدة.';
+
+  @override
+  String get unblock => 'إلغاء الحظر';
+
+  @override
+  String get activeAppsDescription =>
+      'التطبيقات التي توفر حاليًا عناصر متابعة المشاهدة على شاشتك الرئيسية';
+
+  @override
+  String get noActiveApps =>
+      'لا يوفر أي تطبيق عناصر متابعة المشاهدة حاليًا. ستظهر هنا عندما تضيفها التطبيقات المتوافقة.';
+
+  @override
+  String get allInstalledApps => 'جميع التطبيقات المثبتة';
+
+  @override
+  String get allInstalledAppsDescription =>
+      'أوقف تشغيل تطبيق لمنعه من إضافة عناصر إلى متابعة المشاهدة';
+
+  @override
+  String get blocked => 'محظور';
+
+  @override
+  String get allowed => 'مسموح';
+
+  @override
+  String deleteSectionTitle(String name) {
+    return 'هل تريد حذف \"$name\"؟';
+  }
+
+  @override
+  String get deleteSectionDescription =>
+      'ستتم إزالة القسم من الشاشة الرئيسية. ستبقى تطبيقاتك مثبتة.';
+
+  @override
+  String emptySectionHint(String action) {
+    return 'اضغط مطولاً على OK فوق تطبيق واختر \"$action\" لإضافته هنا.';
+  }
+
+  @override
+  String get colorPurple => 'أرجواني';
+
+  @override
+  String get colorTeal => 'أزرق مخضر';
+
+  @override
+  String get colorBlue => 'أزرق';
+
+  @override
+  String get colorOrange => 'برتقالي';
+
+  @override
+  String get colorPink => 'وردي';
+
+  @override
+  String get colorGreen => 'أخضر';
+
+  @override
+  String get colorWhite => 'أبيض';
+
+  @override
+  String get colorYellow => 'أصفر';
+
+  @override
+  String get colorRed => 'أحمر';
+
+  @override
+  String get colorCyan => 'سماوي';
+
+  @override
+  String get colorIndigo => 'نيلي';
+
+  @override
+  String get colorLime => 'ليموني';
+
+  @override
+  String get colorAmber => 'كهرماني';
+
+  @override
+  String get colorRose => 'وردي محمر';
+
+  @override
+  String get colorIceBlue => 'أزرق جليدي';
 }

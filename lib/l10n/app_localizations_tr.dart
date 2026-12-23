@@ -517,4 +517,300 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get clockSize => 'Saat boyutu';
+
+  @override
+  String get addToFavorites => 'Favorilere ekle';
+
+  @override
+  String get removeFromFavorites => 'Favorilerden kaldır';
+
+  @override
+  String get setCustomBanner => 'Özel banner ayarla';
+
+  @override
+  String get clearCustomBanner => 'Özel banner\'ı kaldır';
+
+  @override
+  String setBannerError(String error) {
+    return 'Banner ayarlanamadı: $error';
+  }
+
+  @override
+  String clearBannerError(String error) {
+    return 'Banner kaldırılamadı: $error';
+  }
+
+  @override
+  String get grantUsagePermission => 'Kullanım izni ver';
+
+  @override
+  String get daily => 'Günlük';
+
+  @override
+  String get weekly => 'Haftalık';
+
+  @override
+  String get monthly => 'Aylık';
+
+  @override
+  String get optionDefault => 'Varsayılan';
+
+  @override
+  String get styleMinimal => 'Minimal';
+
+  @override
+  String get stylePremium => 'Premium';
+
+  @override
+  String get styleGlow => 'Parıltı';
+
+  @override
+  String get styleSquircle => 'Süper elips';
+
+  @override
+  String get styleClassic => 'Klasik';
+
+  @override
+  String get styleCapsule => 'Kapsül';
+
+  @override
+  String get styleBold => 'Kalın';
+
+  @override
+  String get styleRetro => 'Retro';
+
+  @override
+  String get styleElegant => 'Zarif';
+
+  @override
+  String get styleNeon => 'Neon';
+
+  @override
+  String get stylePixel => 'Piksel';
+
+  @override
+  String get styleDigital => 'Dijital';
+
+  @override
+  String get clockMinimalDescription => 'İnce, zarif yazı tipi';
+
+  @override
+  String get clockBoldDescription => 'Kalın, kolay görünen yazı tipi';
+
+  @override
+  String get clockRetroDescription => 'Eş aralıklı, retro terminal tarzı';
+
+  @override
+  String get clockElegantDescription => 'Klasik serifli yazı tipi';
+
+  @override
+  String get clockNeonDescription => 'Çok ince, parlayan tarz';
+
+  @override
+  String get clockPixelDescription => 'Kalın eş aralıklı, atari havası';
+
+  @override
+  String get clockDigitalDescription => 'Sade eş aralıklı görünüm';
+
+  @override
+  String get clearAll => 'Tümünü temizle';
+
+  @override
+  String get allCaughtUp => 'Yeni bildirim yok!';
+
+  @override
+  String get noInputs => 'Giriş algılanmadı';
+
+  @override
+  String get sectionsReorderHint =>
+      '◄ / ► ile seçin, ardından ▲ / ▼ ile taşıyın';
+
+  @override
+  String get noApplicationsFound => 'Uygulama bulunamadı';
+
+  @override
+  String get lastUsed => 'Son kullanım';
+
+  @override
+  String get customName => 'Özel ad';
+
+  @override
+  String get customOption => 'Özel...';
+
+  @override
+  String homeButtonFixHint(String setting) {
+    return 'Google TV kullanıyorsanız Ana Sayfa düğmesinin bu başlatıcıyı açması için \"$setting\" ayarını etkinleştirin.';
+  }
+
+  @override
+  String get selectedAccent => 'Seçilen renk';
+
+  @override
+  String hideAllFrom(String name) {
+    return '$name içeriklerini gizle';
+  }
+
+  @override
+  String get playResume => 'Oynat / Devam et';
+
+  @override
+  String get cardSize => 'Kart boyutu';
+
+  @override
+  String get maximumItems => 'En fazla öğe';
+
+  @override
+  String get hideNearlyFinished => 'Bitmek üzere olanları gizle';
+
+  @override
+  String get playbackProgressBar => 'İlerleme çubuğu';
+
+  @override
+  String get playbackPercentage => 'İzlenme yüzdesi';
+
+  @override
+  String get episodeDetails => 'Bölüm ve video ayrıntıları';
+
+  @override
+  String get continueWatchingApps => 'İzlemeye Devam Et uygulamaları';
+
+  @override
+  String blockedCount(int count) {
+    return '$count engellendi';
+  }
+
+  @override
+  String get manage => 'Yönet';
+
+  @override
+  String get restoreHiddenPrograms => 'Gizlenen programları geri getir';
+
+  @override
+  String hiddenCount(int count) {
+    return '$count gizli';
+  }
+
+  @override
+  String get hiddenProgramsRestored => 'Gizlenen tüm programlar geri getirildi';
+
+  @override
+  String get unlimited => 'Sınırsız';
+
+  @override
+  String itemsCount(int count) {
+    return '$count öğe';
+  }
+
+  @override
+  String get off => 'Kapalı';
+
+  @override
+  String get watchNextAccess => 'Watch Next erişimi';
+
+  @override
+  String maxItemsDescription(int count) {
+    return 'En fazla $count yeni öğe göster';
+  }
+
+  @override
+  String get unlimitedDescription => 'Mevcut tüm öğeleri göster';
+
+  @override
+  String hideThresholdDescription(int percent) {
+    return '%$percent üzerinde izlenen öğeleri gizle';
+  }
+
+  @override
+  String get hideThresholdOffDescription =>
+      'İlerlemeye bakmadan tüm öğeleri göster';
+
+  @override
+  String get blockedFromContinueWatching => 'İzlemeye Devam Et için engellendi';
+
+  @override
+  String get allAppsAllowedDescription =>
+      'Desteklenen tüm uygulamalar İzlemeye Devam Et\'te öğe gösterebilir.';
+
+  @override
+  String get unblock => 'Engeli kaldır';
+
+  @override
+  String get activeAppsDescription =>
+      'Şu anda ana ekranınızda İzlemeye Devam Et öğeleri sağlayan uygulamalar';
+
+  @override
+  String get noActiveApps =>
+      'Şu anda hiçbir uygulama İzlemeye Devam Et öğesi sağlamıyor. Desteklenen uygulamalar öğe eklediğinde burada görünür.';
+
+  @override
+  String get allInstalledApps => 'Yüklü tüm uygulamalar';
+
+  @override
+  String get allInstalledAppsDescription =>
+      'İzlemeye Devam Et\'e öğe eklemesini engellemek için uygulamayı kapatın';
+
+  @override
+  String get blocked => 'Engellendi';
+
+  @override
+  String get allowed => 'İzin verildi';
+
+  @override
+  String deleteSectionTitle(String name) {
+    return '\"$name\" silinsin mi?';
+  }
+
+  @override
+  String get deleteSectionDescription =>
+      'Bölüm ana ekrandan kaldırılır. Uygulamalarınız yüklü kalır.';
+
+  @override
+  String emptySectionHint(String action) {
+    return 'Buraya eklemek için bir uygulamada OK tuşunu basılı tutup \"$action\" seçeneğini belirleyin.';
+  }
+
+  @override
+  String get colorPurple => 'Mor';
+
+  @override
+  String get colorTeal => 'Deniz mavisi';
+
+  @override
+  String get colorBlue => 'Mavi';
+
+  @override
+  String get colorOrange => 'Turuncu';
+
+  @override
+  String get colorPink => 'Pembe';
+
+  @override
+  String get colorGreen => 'Yeşil';
+
+  @override
+  String get colorWhite => 'Beyaz';
+
+  @override
+  String get colorYellow => 'Sarı';
+
+  @override
+  String get colorRed => 'Kırmızı';
+
+  @override
+  String get colorCyan => 'Camgöbeği';
+
+  @override
+  String get colorIndigo => 'Çivit mavisi';
+
+  @override
+  String get colorLime => 'Misket limonu';
+
+  @override
+  String get colorAmber => 'Kehribar';
+
+  @override
+  String get colorRose => 'Gül';
+
+  @override
+  String get colorIceBlue => 'Buz mavisi';
 }

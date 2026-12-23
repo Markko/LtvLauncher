@@ -517,4 +517,299 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get clockSize => 'Velikost ure';
+
+  @override
+  String get addToFavorites => 'Dodaj med priljubljene';
+
+  @override
+  String get removeFromFavorites => 'Odstrani iz priljubljenih';
+
+  @override
+  String get setCustomBanner => 'Nastavi pasico po meri';
+
+  @override
+  String get clearCustomBanner => 'Odstrani pasico po meri';
+
+  @override
+  String setBannerError(String error) {
+    return 'Pasice ni bilo mogoče nastaviti: $error';
+  }
+
+  @override
+  String clearBannerError(String error) {
+    return 'Pasice ni bilo mogoče odstraniti: $error';
+  }
+
+  @override
+  String get grantUsagePermission => 'Dovoli dostop do uporabe';
+
+  @override
+  String get daily => 'Dnevno';
+
+  @override
+  String get weekly => 'Tedensko';
+
+  @override
+  String get monthly => 'Mesečno';
+
+  @override
+  String get optionDefault => 'Privzeto';
+
+  @override
+  String get styleMinimal => 'Minimalno';
+
+  @override
+  String get stylePremium => 'Premium';
+
+  @override
+  String get styleGlow => 'Sij';
+
+  @override
+  String get styleSquircle => 'Superelipsa';
+
+  @override
+  String get styleClassic => 'Klasično';
+
+  @override
+  String get styleCapsule => 'Kapsula';
+
+  @override
+  String get styleBold => 'Krepko';
+
+  @override
+  String get styleRetro => 'Retro';
+
+  @override
+  String get styleElegant => 'Elegantno';
+
+  @override
+  String get styleNeon => 'Neon';
+
+  @override
+  String get stylePixel => 'Piksel';
+
+  @override
+  String get styleDigital => 'Digitalno';
+
+  @override
+  String get clockMinimalDescription => 'Tanka, elegantna pisava';
+
+  @override
+  String get clockBoldDescription => 'Debela, dobro vidna pisava';
+
+  @override
+  String get clockRetroDescription => 'Enakomerna širina, slog retro terminala';
+
+  @override
+  String get clockElegantDescription => 'Klasična pisava s serifi';
+
+  @override
+  String get clockNeonDescription => 'Izjemno tanek, žareč slog';
+
+  @override
+  String get clockPixelDescription => 'Krepka enakomerna širina, arkadni slog';
+
+  @override
+  String get clockDigitalDescription => 'Čist prikaz z enakomerno širino';
+
+  @override
+  String get clearAll => 'Počisti vse';
+
+  @override
+  String get allCaughtUp => 'Ni novih obvestil!';
+
+  @override
+  String get noInputs => 'Ni zaznanih vhodov';
+
+  @override
+  String get sectionsReorderHint => 'Izberite z ◄ / ►, nato premikajte z ▲ / ▼';
+
+  @override
+  String get noApplicationsFound => 'Ni najdenih aplikacij';
+
+  @override
+  String get lastUsed => 'Zadnja uporaba';
+
+  @override
+  String get customName => 'Ime po meri';
+
+  @override
+  String get customOption => 'Po meri...';
+
+  @override
+  String homeButtonFixHint(String setting) {
+    return 'Če uporabljate Google TV, vklopite »$setting«, da bo gumb Domov odprl ta zaganjalnik.';
+  }
+
+  @override
+  String get selectedAccent => 'Izbrana barva';
+
+  @override
+  String hideAllFrom(String name) {
+    return 'Skrij vse iz $name';
+  }
+
+  @override
+  String get playResume => 'Predvajaj / Nadaljuj';
+
+  @override
+  String get cardSize => 'Velikost kartic';
+
+  @override
+  String get maximumItems => 'Največ elementov';
+
+  @override
+  String get hideNearlyFinished => 'Skrij skoraj ogledano';
+
+  @override
+  String get playbackProgressBar => 'Vrstica napredka';
+
+  @override
+  String get playbackPercentage => 'Odstotek predvajanja';
+
+  @override
+  String get episodeDetails => 'Podrobnosti epizode in videa';
+
+  @override
+  String get continueWatchingApps => 'Aplikacije v »Nadaljuj z ogledom«';
+
+  @override
+  String blockedCount(int count) {
+    return 'Blokirano: $count';
+  }
+
+  @override
+  String get manage => 'Upravljaj';
+
+  @override
+  String get restoreHiddenPrograms => 'Obnovi skrite programe';
+
+  @override
+  String hiddenCount(int count) {
+    return 'Skrito: $count';
+  }
+
+  @override
+  String get hiddenProgramsRestored => 'Vsi skriti programi so obnovljeni';
+
+  @override
+  String get unlimited => 'Neomejeno';
+
+  @override
+  String itemsCount(int count) {
+    return 'Elementov: $count';
+  }
+
+  @override
+  String get off => 'Izklopljeno';
+
+  @override
+  String get watchNextAccess => 'Dostop do Watch Next';
+
+  @override
+  String maxItemsDescription(int count) {
+    return 'Prikaži nedavne elemente, največ: $count';
+  }
+
+  @override
+  String get unlimitedDescription => 'Prikaži vse razpoložljive elemente';
+
+  @override
+  String hideThresholdDescription(int percent) {
+    return 'Skrij elemente, ogledane več kot $percent%';
+  }
+
+  @override
+  String get hideThresholdOffDescription =>
+      'Prikaži vse elemente ne glede na napredek';
+
+  @override
+  String get blockedFromContinueWatching => 'Blokirano v »Nadaljuj z ogledom«';
+
+  @override
+  String get allAppsAllowedDescription =>
+      'Vse podprte aplikacije lahko prikazujejo elemente v »Nadaljuj z ogledom«.';
+
+  @override
+  String get unblock => 'Odblokiraj';
+
+  @override
+  String get activeAppsDescription =>
+      'Aplikacije, ki trenutno dodajajo elemente v »Nadaljuj z ogledom« na začetnem zaslonu';
+
+  @override
+  String get noActiveApps =>
+      'Trenutno nobena aplikacija ne dodaja elementov v »Nadaljuj z ogledom«. Ko jih podprte aplikacije dodajo, se prikažejo tukaj.';
+
+  @override
+  String get allInstalledApps => 'Vse nameščene aplikacije';
+
+  @override
+  String get allInstalledAppsDescription =>
+      'Izklopite aplikacijo, da ne bo dodajala elementov v »Nadaljuj z ogledom«';
+
+  @override
+  String get blocked => 'Blokirano';
+
+  @override
+  String get allowed => 'Dovoljeno';
+
+  @override
+  String deleteSectionTitle(String name) {
+    return 'Izbrišem »$name«?';
+  }
+
+  @override
+  String get deleteSectionDescription =>
+      'Razdelek bo odstranjen z začetnega zaslona. Aplikacije ostanejo nameščene.';
+
+  @override
+  String emptySectionHint(String action) {
+    return 'Pridržite OK na aplikaciji in izberite »$action«, da jo dodate sem.';
+  }
+
+  @override
+  String get colorPurple => 'Vijolična';
+
+  @override
+  String get colorTeal => 'Modrozelena';
+
+  @override
+  String get colorBlue => 'Modra';
+
+  @override
+  String get colorOrange => 'Oranžna';
+
+  @override
+  String get colorPink => 'Rožnata';
+
+  @override
+  String get colorGreen => 'Zelena';
+
+  @override
+  String get colorWhite => 'Bela';
+
+  @override
+  String get colorYellow => 'Rumena';
+
+  @override
+  String get colorRed => 'Rdeča';
+
+  @override
+  String get colorCyan => 'Cian';
+
+  @override
+  String get colorIndigo => 'Indigo';
+
+  @override
+  String get colorLime => 'Limeta';
+
+  @override
+  String get colorAmber => 'Jantarna';
+
+  @override
+  String get colorRose => 'Rožnato rdeča';
+
+  @override
+  String get colorIceBlue => 'Ledeno modra';
 }

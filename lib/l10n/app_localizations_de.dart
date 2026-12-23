@@ -518,4 +518,303 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get clockSize => 'Uhrgröße';
+
+  @override
+  String get addToFavorites => 'Zu Favoriten hinzufügen';
+
+  @override
+  String get removeFromFavorites => 'Aus Favoriten entfernen';
+
+  @override
+  String get setCustomBanner => 'Eigenes Banner festlegen';
+
+  @override
+  String get clearCustomBanner => 'Eigenes Banner entfernen';
+
+  @override
+  String setBannerError(String error) {
+    return 'Banner konnte nicht festgelegt werden: $error';
+  }
+
+  @override
+  String clearBannerError(String error) {
+    return 'Banner konnte nicht entfernt werden: $error';
+  }
+
+  @override
+  String get grantUsagePermission => 'Nutzungszugriff erlauben';
+
+  @override
+  String get daily => 'Täglich';
+
+  @override
+  String get weekly => 'Wöchentlich';
+
+  @override
+  String get monthly => 'Monatlich';
+
+  @override
+  String get optionDefault => 'Standard';
+
+  @override
+  String get styleMinimal => 'Minimal';
+
+  @override
+  String get stylePremium => 'Premium';
+
+  @override
+  String get styleGlow => 'Leuchten';
+
+  @override
+  String get styleSquircle => 'Superellipse';
+
+  @override
+  String get styleClassic => 'Klassisch';
+
+  @override
+  String get styleCapsule => 'Kapsel';
+
+  @override
+  String get styleBold => 'Fett';
+
+  @override
+  String get styleRetro => 'Retro';
+
+  @override
+  String get styleElegant => 'Elegant';
+
+  @override
+  String get styleNeon => 'Neon';
+
+  @override
+  String get stylePixel => 'Pixel';
+
+  @override
+  String get styleDigital => 'Digital';
+
+  @override
+  String get clockMinimalDescription => 'Dünne, elegante Schrift';
+
+  @override
+  String get clockBoldDescription => 'Dicke, gut sichtbare Schrift';
+
+  @override
+  String get clockRetroDescription =>
+      'Festbreitenschrift im Retro-Terminal-Stil';
+
+  @override
+  String get clockElegantDescription => 'Klassische Serifenschrift';
+
+  @override
+  String get clockNeonDescription => 'Hauchdünner, leuchtender Stil';
+
+  @override
+  String get clockPixelDescription => 'Fette Festbreitenschrift im Arcade-Stil';
+
+  @override
+  String get clockDigitalDescription => 'Klare Festbreitenanzeige';
+
+  @override
+  String get clearAll => 'Alle löschen';
+
+  @override
+  String get allCaughtUp => 'Alles erledigt!';
+
+  @override
+  String get noInputs => 'Keine Eingänge gefunden';
+
+  @override
+  String get sectionsReorderHint =>
+      'Mit ◄ / ► auswählen, dann mit ▲ / ▼ verschieben';
+
+  @override
+  String get noApplicationsFound => 'Keine Anwendungen gefunden';
+
+  @override
+  String get lastUsed => 'Zuletzt verwendet';
+
+  @override
+  String get customName => 'Eigener Name';
+
+  @override
+  String get customOption => 'Eigener...';
+
+  @override
+  String homeButtonFixHint(String setting) {
+    return 'Wenn du Google TV verwendest, aktiviere „$setting“, damit die Home-Taste diesen Launcher öffnet.';
+  }
+
+  @override
+  String get selectedAccent => 'Ausgewählter Akzent';
+
+  @override
+  String hideAllFrom(String name) {
+    return 'Alle von $name ausblenden';
+  }
+
+  @override
+  String get playResume => 'Abspielen / Fortsetzen';
+
+  @override
+  String get cardSize => 'Kartengröße';
+
+  @override
+  String get maximumItems => 'Maximale Anzahl';
+
+  @override
+  String get hideNearlyFinished => 'Fast beendete ausblenden';
+
+  @override
+  String get playbackProgressBar => 'Fortschrittsbalken';
+
+  @override
+  String get playbackPercentage => 'Fortschritt in Prozent';
+
+  @override
+  String get episodeDetails => 'Episoden- und Videodetails';
+
+  @override
+  String get continueWatchingApps => 'Apps mit „Weiterschauen“';
+
+  @override
+  String blockedCount(int count) {
+    return '$count blockiert';
+  }
+
+  @override
+  String get manage => 'Verwalten';
+
+  @override
+  String get restoreHiddenPrograms =>
+      'Ausgeblendete Sendungen wiederherstellen';
+
+  @override
+  String hiddenCount(int count) {
+    return '$count ausgeblendet';
+  }
+
+  @override
+  String get hiddenProgramsRestored =>
+      'Alle ausgeblendeten Sendungen wiederhergestellt';
+
+  @override
+  String get unlimited => 'Unbegrenzt';
+
+  @override
+  String itemsCount(int count) {
+    return '$count Einträge';
+  }
+
+  @override
+  String get off => 'Aus';
+
+  @override
+  String get watchNextAccess => '„Watch Next“-Zugriff';
+
+  @override
+  String maxItemsDescription(int count) {
+    return 'Bis zu $count aktuelle Einträge anzeigen';
+  }
+
+  @override
+  String get unlimitedDescription => 'Alle verfügbaren Einträge anzeigen';
+
+  @override
+  String hideThresholdDescription(int percent) {
+    return 'Einträge ausblenden, die über $percent% angesehen wurden';
+  }
+
+  @override
+  String get hideThresholdOffDescription =>
+      'Alle Einträge unabhängig vom Fortschritt anzeigen';
+
+  @override
+  String get blockedFromContinueWatching => 'Für „Weiterschauen“ blockiert';
+
+  @override
+  String get allAppsAllowedDescription =>
+      'Alle unterstützten Apps können Einträge in „Weiterschauen“ anzeigen.';
+
+  @override
+  String get unblock => 'Freigeben';
+
+  @override
+  String get activeAppsDescription =>
+      'Apps, die derzeit Einträge für „Weiterschauen“ auf dem Startbildschirm liefern';
+
+  @override
+  String get noActiveApps =>
+      'Derzeit liefert keine App Einträge für „Weiterschauen“. Sobald unterstützte Apps Einträge hinzufügen, erscheinen sie hier.';
+
+  @override
+  String get allInstalledApps => 'Alle installierten Apps';
+
+  @override
+  String get allInstalledAppsDescription =>
+      'Ausschalten, damit eine App keine Einträge zu „Weiterschauen“ hinzufügt';
+
+  @override
+  String get blocked => 'Blockiert';
+
+  @override
+  String get allowed => 'Erlaubt';
+
+  @override
+  String deleteSectionTitle(String name) {
+    return '„$name“ löschen?';
+  }
+
+  @override
+  String get deleteSectionDescription =>
+      'Der Abschnitt wird vom Startbildschirm entfernt. Deine Apps bleiben installiert.';
+
+  @override
+  String emptySectionHint(String action) {
+    return 'Halte OK auf einer App gedrückt und wähle „$action“, um sie hier hinzuzufügen.';
+  }
+
+  @override
+  String get colorPurple => 'Lila';
+
+  @override
+  String get colorTeal => 'Blaugrün';
+
+  @override
+  String get colorBlue => 'Blau';
+
+  @override
+  String get colorOrange => 'Orange';
+
+  @override
+  String get colorPink => 'Pink';
+
+  @override
+  String get colorGreen => 'Grün';
+
+  @override
+  String get colorWhite => 'Weiß';
+
+  @override
+  String get colorYellow => 'Gelb';
+
+  @override
+  String get colorRed => 'Rot';
+
+  @override
+  String get colorCyan => 'Cyan';
+
+  @override
+  String get colorIndigo => 'Indigo';
+
+  @override
+  String get colorLime => 'Limette';
+
+  @override
+  String get colorAmber => 'Bernstein';
+
+  @override
+  String get colorRose => 'Rosé';
+
+  @override
+  String get colorIceBlue => 'Eisblau';
 }

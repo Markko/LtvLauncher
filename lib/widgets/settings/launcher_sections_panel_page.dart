@@ -120,7 +120,7 @@ class _LauncherSectionsPanelPageState extends State<LauncherSectionsPanelPage> {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    'Select with ◄ / ► then use ▲ / ▼ to reorder',
+                    localizations.sectionsReorderHint,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: Colors.white70,
                     ),
@@ -164,6 +164,7 @@ class _LauncherSectionsPanelPageState extends State<LauncherSectionsPanelPage> {
       key: ObjectKey(section),
       padding: const EdgeInsets.only(bottom: 12),
       child: Focus(
+        autofocus: index == 0,
         focusNode: focusNode,
         onFocusChange: (focused) {
           if (focused && focusNode.context != null) {

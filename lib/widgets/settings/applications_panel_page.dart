@@ -281,7 +281,7 @@ class _AppList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (applications.isEmpty) {
-      return _EmptyListPlaceholder("No applications found", autofocus: autofocusFirst);
+      return _EmptyListPlaceholder(AppLocalizations.of(context)!.noApplicationsFound, autofocus: autofocusFirst);
     }
     return ListView.builder(
       itemCount: applications.length,

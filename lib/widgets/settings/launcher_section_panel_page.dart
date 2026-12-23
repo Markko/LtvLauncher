@@ -291,6 +291,7 @@ class LauncherSectionPanelPage extends StatelessWidget
                       padding: WidgetStatePropertyAll(EdgeInsets.symmetric(vertical: 12))
                     ),
                     onPressed: () async {
+                      if (!await _confirmDelete(context, launcherSection!)) return;
                       state.setDeleted();
                       await context.read<AppsService>().deleteSection(sectionIndex!);
                       Navigator.of(context).pop();
@@ -305,6 +306,30 @@ class LauncherSectionPanelPage extends StatelessWidget
       )
     );
   }
+}
+
+/// Asks first: a deleted section, with its layout and app order, cannot be brought back.
+Future<bool> _confirmDelete(BuildContext context, LauncherSection section) async {
+  final localizations = AppLocalizations.of(context)!;
+  final confirmed = await showDialog<bool>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      title: Text(localizations.deleteSectionTitle(section is Category ? section.name : localizations.spacer)),
+      content: section is Category ? Text(localizations.deleteSectionDescription) : null,
+      actions: [
+        TextButton(
+          autofocus: true,
+          onPressed: () => Navigator.of(dialogContext).pop(false),
+          child: Text(MaterialLocalizations.of(dialogContext).cancelButtonLabel),
+        ),
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(true),
+          child: Text(localizations.delete, style: const TextStyle(color: Color(0xFFEF4444))),
+        ),
+      ],
+    ),
+  );
+  return confirmed == true && context.mounted;
 }
 
 class _CategorySettings extends StatefulWidget
@@ -431,11 +456,10 @@ class _CategorySettingsState extends State<_CategorySettings>
                   focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: Colors.white, width: 2)),
                   contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               ),
-              autofocus: _creating,
+              autofocus: true,
               isDense: true,
               isExpanded: true,
               value: sectionNamePresets.contains(_name) ? _name : 'Custom...',
-              hint: Text(_name.isEmpty ? 'Select a name' : _name, style: Theme.of(context).textTheme.bodySmall),
               onChanged: (value) {
                 setState(() {
                   if (value == 'Custom...') {
@@ -450,7 +474,7 @@ class _CategorySettingsState extends State<_CategorySettings>
               },
               items: sectionNamePresets.map((name) => DropdownMenuItem(
                 value: name,
-                child: Text(name, style: Theme.of(context).textTheme.bodySmall),
+                child: Text(name == 'Custom...' ? localizations.customOption : name, style: Theme.of(context).textTheme.bodySmall),
               )).toList(),
             )
           )
@@ -458,7 +482,7 @@ class _CategorySettingsState extends State<_CategorySettings>
         if (!sectionNamePresets.contains(_name) || _name.isEmpty)
           _listTile(
             context,
-            Text('Custom Name'),
+            Text(localizations.customName),
             Padding(
               padding: EdgeInsets.only(top: 4),
               child: TextFormField(
@@ -507,7 +531,7 @@ class _CategorySettingsState extends State<_CategorySettings>
                 ),
                 DropdownMenuItem(
                   value: CategorySort.lastUsed,
-                  child: Text('Last Used', style: Theme.of(context).textTheme.bodySmall),
+                  child: Text(localizations.lastUsed, style: Theme.of(context).textTheme.bodySmall),
                 )
               ]
             )
@@ -726,6 +750,7 @@ class _LauncherSpacerSettingsState extends State<_LauncherSpacerSettings>
       Padding(
         padding: EdgeInsets.only(top: 4),
         child: DropdownButtonFormField<int>(
+          autofocus: true,
           decoration: InputDecoration(
             border: OutlineInputBorder(),
             focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: Colors.white, width: 2)),

@@ -512,4 +512,300 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get clockSize => 'घड़ी का आकार';
+
+  @override
+  String get addToFavorites => 'पसंदीदा में जोड़ें';
+
+  @override
+  String get removeFromFavorites => 'पसंदीदा से हटाएं';
+
+  @override
+  String get setCustomBanner => 'कस्टम बैनर सेट करें';
+
+  @override
+  String get clearCustomBanner => 'कस्टम बैनर हटाएं';
+
+  @override
+  String setBannerError(String error) {
+    return 'बैनर सेट नहीं हो सका: $error';
+  }
+
+  @override
+  String clearBannerError(String error) {
+    return 'बैनर हटाया नहीं जा सका: $error';
+  }
+
+  @override
+  String get grantUsagePermission => 'उपयोग की अनुमति दें';
+
+  @override
+  String get daily => 'दैनिक';
+
+  @override
+  String get weekly => 'साप्ताहिक';
+
+  @override
+  String get monthly => 'मासिक';
+
+  @override
+  String get optionDefault => 'डिफ़ॉल्ट';
+
+  @override
+  String get styleMinimal => 'मिनिमल';
+
+  @override
+  String get stylePremium => 'प्रीमियम';
+
+  @override
+  String get styleGlow => 'चमक';
+
+  @override
+  String get styleSquircle => 'स्क्वर्कल';
+
+  @override
+  String get styleClassic => 'क्लासिक';
+
+  @override
+  String get styleCapsule => 'कैप्सूल';
+
+  @override
+  String get styleBold => 'बोल्ड';
+
+  @override
+  String get styleRetro => 'रेट्रो';
+
+  @override
+  String get styleElegant => 'सुरुचिपूर्ण';
+
+  @override
+  String get styleNeon => 'नियॉन';
+
+  @override
+  String get stylePixel => 'पिक्सेल';
+
+  @override
+  String get styleDigital => 'डिजिटल';
+
+  @override
+  String get clockMinimalDescription => 'पतला, सुरुचिपूर्ण फ़ॉन्ट';
+
+  @override
+  String get clockBoldDescription => 'मोटा, साफ़ दिखने वाला फ़ॉन्ट';
+
+  @override
+  String get clockRetroDescription => 'मोनोस्पेस, रेट्रो टर्मिनल शैली';
+
+  @override
+  String get clockElegantDescription => 'क्लासिक सेरिफ़ फ़ॉन्ट';
+
+  @override
+  String get clockNeonDescription => 'बेहद पतली, चमकदार शैली';
+
+  @override
+  String get clockPixelDescription => 'बोल्ड मोनोस्पेस, आर्केड जैसा';
+
+  @override
+  String get clockDigitalDescription => 'साफ़ मोनोस्पेस डिस्प्ले';
+
+  @override
+  String get clearAll => 'सभी साफ़ करें';
+
+  @override
+  String get allCaughtUp => 'कोई नई सूचना नहीं!';
+
+  @override
+  String get noInputs => 'कोई इनपुट नहीं मिला';
+
+  @override
+  String get sectionsReorderHint =>
+      '◄ / ► से चुनें, फिर क्रम बदलने के लिए ▲ / ▼ का उपयोग करें';
+
+  @override
+  String get noApplicationsFound => 'कोई एप्लिकेशन नहीं मिला';
+
+  @override
+  String get lastUsed => 'पिछला उपयोग';
+
+  @override
+  String get customName => 'कस्टम नाम';
+
+  @override
+  String get customOption => 'कस्टम...';
+
+  @override
+  String homeButtonFixHint(String setting) {
+    return 'यदि आप Google TV का उपयोग कर रहे हैं, तो होम बटन से यह लॉन्चर खोलने के लिए \"$setting\" चालू करें।';
+  }
+
+  @override
+  String get selectedAccent => 'चुना गया रंग';
+
+  @override
+  String hideAllFrom(String name) {
+    return '$name के सभी आइटम छिपाएं';
+  }
+
+  @override
+  String get playResume => 'चलाएं / फिर शुरू करें';
+
+  @override
+  String get cardSize => 'कार्ड का आकार';
+
+  @override
+  String get maximumItems => 'अधिकतम आइटम';
+
+  @override
+  String get hideNearlyFinished => 'लगभग पूरे देखे गए छिपाएं';
+
+  @override
+  String get playbackProgressBar => 'प्रगति पट्टी';
+
+  @override
+  String get playbackPercentage => 'देखने का प्रतिशत';
+
+  @override
+  String get episodeDetails => 'एपिसोड और वीडियो विवरण';
+
+  @override
+  String get continueWatchingApps => 'देखना जारी रखें वाले ऐप्स';
+
+  @override
+  String blockedCount(int count) {
+    return '$count अवरुद्ध';
+  }
+
+  @override
+  String get manage => 'प्रबंधित करें';
+
+  @override
+  String get restoreHiddenPrograms => 'छिपे हुए कार्यक्रम वापस लाएं';
+
+  @override
+  String hiddenCount(int count) {
+    return '$count छिपे हुए';
+  }
+
+  @override
+  String get hiddenProgramsRestored => 'सभी छिपे हुए कार्यक्रम वापस लाए गए';
+
+  @override
+  String get unlimited => 'असीमित';
+
+  @override
+  String itemsCount(int count) {
+    return '$count आइटम';
+  }
+
+  @override
+  String get off => 'बंद';
+
+  @override
+  String get watchNextAccess => 'Watch Next पहुंच';
+
+  @override
+  String maxItemsDescription(int count) {
+    return 'अधिकतम $count हालिया आइटम दिखाएं';
+  }
+
+  @override
+  String get unlimitedDescription => 'सभी उपलब्ध आइटम दिखाएं';
+
+  @override
+  String hideThresholdDescription(int percent) {
+    return '$percent% से अधिक देखे गए आइटम छिपाएं';
+  }
+
+  @override
+  String get hideThresholdOffDescription =>
+      'प्रगति की परवाह किए बिना सभी आइटम दिखाएं';
+
+  @override
+  String get blockedFromContinueWatching => 'देखना जारी रखें से अवरुद्ध';
+
+  @override
+  String get allAppsAllowedDescription =>
+      'सभी समर्थित ऐप्स देखना जारी रखें में आइटम दिखा सकते हैं।';
+
+  @override
+  String get unblock => 'अनब्लॉक करें';
+
+  @override
+  String get activeAppsDescription =>
+      'वे ऐप्स जो अभी आपकी होम स्क्रीन पर देखना जारी रखें के आइटम दे रहे हैं';
+
+  @override
+  String get noActiveApps =>
+      'अभी कोई ऐप देखना जारी रखें के आइटम नहीं दे रहा है। समर्थित ऐप्स के आइटम जोड़ने पर वे यहां दिखेंगे।';
+
+  @override
+  String get allInstalledApps => 'सभी इंस्टॉल किए गए ऐप्स';
+
+  @override
+  String get allInstalledAppsDescription =>
+      'किसी ऐप को देखना जारी रखें में आइटम जोड़ने से रोकने के लिए उसे बंद करें';
+
+  @override
+  String get blocked => 'अवरुद्ध';
+
+  @override
+  String get allowed => 'अनुमति है';
+
+  @override
+  String deleteSectionTitle(String name) {
+    return '\"$name\" हटाएं?';
+  }
+
+  @override
+  String get deleteSectionDescription =>
+      'यह अनुभाग होम स्क्रीन से हट जाएगा। आपके ऐप्स इंस्टॉल रहेंगे।';
+
+  @override
+  String emptySectionHint(String action) {
+    return 'किसी ऐप को यहां जोड़ने के लिए उस पर OK दबाए रखें और \"$action\" चुनें।';
+  }
+
+  @override
+  String get colorPurple => 'बैंगनी';
+
+  @override
+  String get colorTeal => 'टील';
+
+  @override
+  String get colorBlue => 'नीला';
+
+  @override
+  String get colorOrange => 'नारंगी';
+
+  @override
+  String get colorPink => 'गुलाबी';
+
+  @override
+  String get colorGreen => 'हरा';
+
+  @override
+  String get colorWhite => 'सफ़ेद';
+
+  @override
+  String get colorYellow => 'पीला';
+
+  @override
+  String get colorRed => 'लाल';
+
+  @override
+  String get colorCyan => 'सियान';
+
+  @override
+  String get colorIndigo => 'इंडिगो';
+
+  @override
+  String get colorLime => 'लाइम';
+
+  @override
+  String get colorAmber => 'एम्बर';
+
+  @override
+  String get colorRose => 'गुलाब';
+
+  @override
+  String get colorIceBlue => 'बर्फ़ीला नीला';
 }

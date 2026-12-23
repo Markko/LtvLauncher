@@ -18,6 +18,7 @@
 
 import 'dart:typed_data';
 
+import 'package:flauncher/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -35,6 +36,7 @@ class ContinueWatchingAppsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final settingsService = context.watch<SettingsService>();
     final watchNextService = context.watch<WatchNextService>();
@@ -61,7 +63,7 @@ class ContinueWatchingAppsPage extends StatelessWidget {
           child: Row(
             children: [
               Text(
-                'Continue Watching Apps',
+                localizations.continueWatchingApps,
                 style: theme.textTheme.titleLarge,
               ),
             ],
@@ -76,7 +78,7 @@ class ContinueWatchingAppsPage extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.fromLTRB(8, 8, 8, 4),
                 child: Text(
-                  'Blocked from Continue Watching (${blockedPackages.length})',
+                  '${localizations.blockedFromContinueWatching} (${blockedPackages.length})',
                   style: theme.textTheme.titleSmall?.copyWith(
                     color: theme.colorScheme.primary,
                     fontWeight: FontWeight.bold,
@@ -102,12 +104,12 @@ class ContinueWatchingAppsPage extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'No Blocked Apps',
+                                localizations.noBlockedApps,
                                 style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),
                               ),
                               const SizedBox(height: 2),
                               Text(
-                                'All supported apps can show items in Continue Watching.',
+                                localizations.allAppsAllowedDescription,
                                 style: theme.textTheme.bodySmall?.copyWith(color: Colors.white54),
                               ),
                             ],
@@ -119,6 +121,7 @@ class ContinueWatchingAppsPage extends StatelessWidget {
                 )
               else ...[
                 ...knownBlockedApps.map((app) => FocusableSettingsTile(
+                      autofocus: app == knownBlockedApps.first,
                       leading: FutureBuilder<Uint8List>(
                         future: appsService.getAppIcon(app.packageName),
                         builder: (context, snapshot) {
@@ -142,9 +145,9 @@ class ContinueWatchingAppsPage extends StatelessWidget {
                         children: [
                           Text(app.name, style: theme.textTheme.bodyMedium),
                           const SizedBox(height: 2),
-                          const Text(
-                            'Blocked from Continue Watching',
-                            style: TextStyle(color: Colors.redAccent, fontSize: 11),
+                          Text(
+                            localizations.blockedFromContinueWatching,
+                            style: const TextStyle(color: Colors.redAccent, fontSize: 11),
                           ),
                         ],
                       ),
@@ -155,14 +158,14 @@ class ContinueWatchingAppsPage extends StatelessWidget {
                           borderRadius: BorderRadius.circular(8),
                           border: Border.all(color: Colors.redAccent.withOpacity(0.5)),
                         ),
-                        child: const Row(
+                        child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(Icons.lock_open, size: 14, color: Colors.redAccent),
-                            SizedBox(width: 4),
+                            const Icon(Icons.lock_open, size: 14, color: Colors.redAccent),
+                            const SizedBox(width: 4),
                             Text(
-                              'Unblock',
-                              style: TextStyle(
+                              localizations.unblock,
+                              style: const TextStyle(
                                 color: Colors.redAccent,
                                 fontSize: 11,
                                 fontWeight: FontWeight.bold,
@@ -177,6 +180,7 @@ class ContinueWatchingAppsPage extends StatelessWidget {
                       },
                     )),
                 ...unknownBlockedPkg.map((pkg) => FocusableSettingsTile(
+                      autofocus: knownBlockedApps.isEmpty && pkg == unknownBlockedPkg.first,
                       leading: const Icon(Icons.tv, size: 32),
                       title: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -184,9 +188,9 @@ class ContinueWatchingAppsPage extends StatelessWidget {
                         children: [
                           Text(pkg, style: theme.textTheme.bodyMedium),
                           const SizedBox(height: 2),
-                          const Text(
-                            'Blocked from Continue Watching',
-                            style: TextStyle(color: Colors.redAccent, fontSize: 11),
+                          Text(
+                            localizations.blockedFromContinueWatching,
+                            style: const TextStyle(color: Colors.redAccent, fontSize: 11),
                           ),
                         ],
                       ),
@@ -197,14 +201,14 @@ class ContinueWatchingAppsPage extends StatelessWidget {
                           borderRadius: BorderRadius.circular(8),
                           border: Border.all(color: Colors.redAccent.withOpacity(0.5)),
                         ),
-                        child: const Row(
+                        child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(Icons.lock_open, size: 14, color: Colors.redAccent),
-                            SizedBox(width: 4),
+                            const Icon(Icons.lock_open, size: 14, color: Colors.redAccent),
+                            const SizedBox(width: 4),
                             Text(
-                              'Unblock',
-                              style: TextStyle(
+                              localizations.unblock,
+                              style: const TextStyle(
                                 color: Colors.redAccent,
                                 fontSize: 11,
                                 fontWeight: FontWeight.bold,
@@ -221,7 +225,7 @@ class ContinueWatchingAppsPage extends StatelessWidget {
                 FocusableSettingsTile(
                   leading: const Icon(Icons.clear_all, color: Colors.orange),
                   title: Text(
-                    'Unblock All Apps',
+                    localizations.unblockAll,
                     style: theme.textTheme.bodyMedium?.copyWith(color: Colors.orange),
                   ),
                   onPressed: () {
@@ -243,16 +247,16 @@ class ContinueWatchingAppsPage extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Apps with Continue Watching',
+                      localizations.continueWatchingApps,
                       style: theme.textTheme.titleSmall?.copyWith(
                         color: theme.colorScheme.primary,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     const SizedBox(height: 2),
-                    const Text(
-                      'Apps currently providing Watch Next items on your home screen',
-                      style: TextStyle(color: Colors.white54, fontSize: 11),
+                    Text(
+                      localizations.activeAppsDescription,
+                      style: const TextStyle(color: Colors.white54, fontSize: 11),
                     ),
                   ],
                 ),
@@ -274,7 +278,7 @@ class ContinueWatchingAppsPage extends StatelessWidget {
                         const SizedBox(width: 12),
                         Expanded(
                           child: Text(
-                            'No apps are currently providing Continue Watching items.\nWhen supported apps (such as SmartTube or streaming services) add items, they will appear here.',
+                            localizations.noActiveApps,
                             style: theme.textTheme.bodySmall?.copyWith(color: Colors.white60, height: 1.3),
                           ),
                         ),
@@ -290,6 +294,7 @@ class ContinueWatchingAppsPage extends StatelessWidget {
                   final count = watchNextService.programs.where((p) => p.packageName == pkg).length;
 
                   return RoundedSwitchListTile(
+                    autofocus: blockedPackages.isEmpty && pkg == activePackages.first,
                     value: !isBlocked,
                     onChanged: (allowed) {
                       if (allowed) {
@@ -307,8 +312,8 @@ class ContinueWatchingAppsPage extends StatelessWidget {
                         const SizedBox(height: 2),
                         Text(
                           isBlocked
-                              ? 'Blocked from Continue Watching'
-                              : '$count active item(s)',
+                              ? localizations.blockedFromContinueWatching
+                              : localizations.itemsCount(count),
                           style: TextStyle(
                             fontSize: 11,
                             color: isBlocked ? Colors.redAccent : Colors.white54,
@@ -348,16 +353,16 @@ class ContinueWatchingAppsPage extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'All Installed Apps',
+                      localizations.allInstalledApps,
                       style: theme.textTheme.titleSmall?.copyWith(
                         color: theme.colorScheme.primary,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     const SizedBox(height: 2),
-                    const Text(
-                      'Toggle off to block any app from adding items to Continue Watching',
-                      style: TextStyle(color: Colors.white54, fontSize: 11),
+                    Text(
+                      localizations.allInstalledAppsDescription,
+                      style: const TextStyle(color: Colors.white54, fontSize: 11),
                     ),
                   ],
                 ),
@@ -367,6 +372,7 @@ class ContinueWatchingAppsPage extends StatelessWidget {
                 final isBlocked = blockedPackages.contains(app.packageName);
 
                 return RoundedSwitchListTile(
+                  autofocus: blockedPackages.isEmpty && activePackages.isEmpty && app == allApps.first,
                   value: !isBlocked,
                   onChanged: (allowed) {
                     if (allowed) {
@@ -383,7 +389,7 @@ class ContinueWatchingAppsPage extends StatelessWidget {
                       Text(app.name, style: theme.textTheme.bodyMedium),
                       const SizedBox(height: 2),
                       Text(
-                        isBlocked ? 'Blocked' : 'Allowed',
+                        isBlocked ? localizations.blocked : localizations.allowed,
                         style: TextStyle(
                           fontSize: 11,
                           color: isBlocked ? Colors.redAccent : Colors.white54,

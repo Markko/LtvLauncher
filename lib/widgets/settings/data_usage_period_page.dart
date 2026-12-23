@@ -22,9 +22,9 @@ class DataUsagePeriodPage extends StatelessWidget {
               Expanded(
                 child: ListView(
                   children: [
-                    _radioTile(context, service, 'Daily', DATA_USAGE_DAILY),
-                    _radioTile(context, service, 'Weekly', DATA_USAGE_WEEKLY),
-                    _radioTile(context, service, 'Monthly', DATA_USAGE_MONTHLY),
+                    _radioTile(context, service, localizations.daily, DATA_USAGE_DAILY),
+                    _radioTile(context, service, localizations.weekly, DATA_USAGE_WEEKLY),
+                    _radioTile(context, service, localizations.monthly, DATA_USAGE_MONTHLY),
                   ],
                 ),
               ),

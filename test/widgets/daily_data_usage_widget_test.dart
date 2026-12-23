@@ -1,3 +1,4 @@
+import 'package:flauncher/l10n/app_localizations.dart';
 import 'package:flauncher/providers/network_service.dart';
 import 'package:flauncher/providers/settings_service.dart';
 import 'package:flauncher/widgets/daily_data_usage_widget.dart';
@@ -26,6 +27,7 @@ void main() {
         ChangeNotifierProvider<SettingsService>.value(value: mockSettingsService),
       ],
       child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
         home: Directionality(
           textDirection: TextDirection.ltr,
           child: Scaffold(
@@ -36,12 +38,12 @@ void main() {
     );
   }
 
-  testWidgets('shows Grant Usage Permission button when permission is missing', (WidgetTester tester) async {
+  testWidgets('shows Grant usage permission button when permission is missing', (WidgetTester tester) async {
     when(mockNetworkService.hasUsageStatsPermission).thenReturn(false);
 
     await tester.pumpWidget(createWidgetUnderTest());
 
-    expect(find.text('Grant Usage Permission'), findsOneWidget);
+    expect(find.text('Grant usage permission'), findsOneWidget);
     expect(find.byWidgetPredicate((w) => w is TextButton), findsOneWidget);
     expect(find.byIcon(Icons.data_usage), findsOneWidget);
   });
@@ -52,7 +54,7 @@ void main() {
 
     await tester.pumpWidget(createWidgetUnderTest());
 
-    await tester.tap(find.text('Grant Usage Permission'));
+    await tester.tap(find.text('Grant usage permission'));
     await tester.pumpAndSettle();
 
     verify(mockNetworkService.requestPermission()).called(1);

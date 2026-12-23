@@ -27,6 +27,7 @@ import 'package:flauncher/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/mockito.dart';
 import 'package:provider/provider.dart';
+import 'package:transparent_image/transparent_image.dart';
 
 import '../mocks.dart';
 import '../mocks.mocks.dart';
@@ -55,6 +56,19 @@ void main() {
     await tester.tap(finder);
     await tester.pumpAndSettle();
     verify(appsService.launchApp(app));
+  });
+
+  testWidgets("shows the app's icon", (tester) async {
+    final app = fakeApp(packageName: "me.efesser.flauncher", name: "FLauncher", version: "1.0.0");
+
+    await _pumpWidgetWithProviders(tester, MockAppsService(), null, app, icon: kTransparentImage);
+    expect(find.byType(Image), findsOneWidget);
+    expect(find.byIcon(Icons.android), findsNothing);
+
+    await tester.pumpWidget(const SizedBox());
+    await _pumpWidgetWithProviders(tester, MockAppsService(), null, app);
+    expect(find.byType(Image), findsNothing);
+    expect(find.byIcon(Icons.android), findsOneWidget);
   });
 
   testWidgets("'Hide' calls AppsService", (tester) async {
@@ -142,11 +156,12 @@ Future<void> _pumpWidgetWithProviders(
   WidgetTester tester,
   AppsService appsService,
   Category? category,
-  App application,
-) async {
+  App application, {
+  Uint8List? icon,
+}) async {
   when(appsService.isAppInFavorites(application)).thenReturn(false);
   when(appsService.hasCustomBanner(application.packageName)).thenAnswer((_) async => false);
-  when(appsService.getAppIcon(application.packageName)).thenAnswer((_) async => Uint8List(0));
+  when(appsService.getAppIcon(application.packageName)).thenAnswer((_) async => icon ?? Uint8List(0));
   when(appsService.getAppBanner(application.packageName)).thenAnswer((_) async => Uint8List(0));
 
   await tester.pumpWidget(

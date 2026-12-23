@@ -25,23 +25,39 @@ import '../../providers/settings_service.dart';
 class AccentColorPage extends StatelessWidget {
   static const String routeName = "accent_color_panel";
 
+  static String _purple(AppLocalizations l) => l.colorPurple;
+  static String _teal(AppLocalizations l) => l.colorTeal;
+  static String _blue(AppLocalizations l) => l.colorBlue;
+  static String _orange(AppLocalizations l) => l.colorOrange;
+  static String _pink(AppLocalizations l) => l.colorPink;
+  static String _green(AppLocalizations l) => l.colorGreen;
+  static String _white(AppLocalizations l) => l.colorWhite;
+  static String _yellow(AppLocalizations l) => l.colorYellow;
+  static String _red(AppLocalizations l) => l.colorRed;
+  static String _cyan(AppLocalizations l) => l.colorCyan;
+  static String _indigo(AppLocalizations l) => l.colorIndigo;
+  static String _lime(AppLocalizations l) => l.colorLime;
+  static String _amber(AppLocalizations l) => l.colorAmber;
+  static String _rose(AppLocalizations l) => l.colorRose;
+  static String _iceBlue(AppLocalizations l) => l.colorIceBlue;
+
   // Define accent color presets with names
-  static const List<(String hex, String name)> colorPresets = [
-    (ACCENT_COLOR_PURPLE, 'Purple'),
-    (ACCENT_COLOR_TEAL, 'Teal'),
-    (ACCENT_COLOR_BLUE, 'Blue'),
-    (ACCENT_COLOR_ORANGE, 'Orange'),
-    (ACCENT_COLOR_PINK, 'Pink'),
-    (ACCENT_COLOR_GREEN, 'Green'),
-    (ACCENT_COLOR_WHITE, 'White'),
-    (ACCENT_COLOR_YELLOW, 'Yellow'),
-    (ACCENT_COLOR_RED, 'Red'),
-    (ACCENT_COLOR_CYAN, 'Cyan'),
-    (ACCENT_COLOR_INDIGO, 'Indigo'),
-    (ACCENT_COLOR_LIME, 'Lime'),
-    (ACCENT_COLOR_AMBER, 'Amber'),
-    (ACCENT_COLOR_ROSE, 'Rose'),
-    (ACCENT_COLOR_ICE_BLUE, 'Ice Blue'),
+  static const List<(String hex, String Function(AppLocalizations) name)> colorPresets = [
+    (ACCENT_COLOR_PURPLE, _purple),
+    (ACCENT_COLOR_TEAL, _teal),
+    (ACCENT_COLOR_BLUE, _blue),
+    (ACCENT_COLOR_ORANGE, _orange),
+    (ACCENT_COLOR_PINK, _pink),
+    (ACCENT_COLOR_GREEN, _green),
+    (ACCENT_COLOR_WHITE, _white),
+    (ACCENT_COLOR_YELLOW, _yellow),
+    (ACCENT_COLOR_RED, _red),
+    (ACCENT_COLOR_CYAN, _cyan),
+    (ACCENT_COLOR_INDIGO, _indigo),
+    (ACCENT_COLOR_LIME, _lime),
+    (ACCENT_COLOR_AMBER, _amber),
+    (ACCENT_COLOR_ROSE, _rose),
+    (ACCENT_COLOR_ICE_BLUE, _iceBlue),
   ];
 
   const AccentColorPage({super.key});
@@ -78,7 +94,7 @@ class AccentColorPage extends StatelessWidget {
 
                   return _ColorTile(
                     color: _hexToColor(hex),
-                    name: name,
+                    name: name(localizations),
                     isSelected: isSelected,
                     autofocus: index == 0,
                     onTap: () => settingsService.setAccentColor(hex),
@@ -111,9 +127,9 @@ class AccentColorPage extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    const Text(
-                      'Selected Accent',
-                      style: TextStyle(
+                    Text(
+                      localizations.selectedAccent,
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 13,
                         fontWeight: FontWeight.w500,

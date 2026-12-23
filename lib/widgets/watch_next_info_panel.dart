@@ -23,6 +23,7 @@ import 'package:flauncher/providers/apps_service.dart';
 import 'package:flauncher/providers/settings_service.dart';
 import 'package:flauncher/providers/watch_next_service.dart';
 import 'package:flauncher/widgets/side_panel_dialog.dart';
+import 'package:flauncher/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -62,6 +63,7 @@ class _WatchNextInfoPanelState extends State<WatchNextInfoPanel> {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final app = widget.appsService.getApp(widget.program.packageName);
     final appName = (app != null && app.name.isNotEmpty) ? app.name : widget.program.packageName;
@@ -154,7 +156,7 @@ class _WatchNextInfoPanelState extends State<WatchNextInfoPanel> {
                           Container(width: 8),
                           Expanded(
                             child: Text(
-                              'Remove from Continue Watching',
+                              localizations.removeFrom(localizations.continueWatching),
                               style: theme.textTheme.bodyMedium,
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -177,7 +179,7 @@ class _WatchNextInfoPanelState extends State<WatchNextInfoPanel> {
                           Container(width: 8),
                           Expanded(
                             child: Text(
-                              'Hide all from $appName',
+                              localizations.hideAllFrom(appName),
                               style: theme.textTheme.bodyMedium,
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -196,7 +198,7 @@ class _WatchNextInfoPanelState extends State<WatchNextInfoPanel> {
                       children: [
                         const Icon(Icons.play_arrow_rounded),
                         Container(width: 8),
-                        Text('Play / Resume', style: theme.textTheme.bodyMedium),
+                        Text(localizations.playResume, style: theme.textTheme.bodyMedium),
                       ],
                     ),
                   ),
@@ -216,7 +218,7 @@ class _WatchNextInfoPanelState extends State<WatchNextInfoPanel> {
                         Container(width: 8),
                         Expanded(
                           child: Text(
-                            'Open $appName',
+                            '${localizations.openApp} $appName',
                             style: theme.textTheme.bodyMedium,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -236,7 +238,7 @@ class _WatchNextInfoPanelState extends State<WatchNextInfoPanel> {
                       children: [
                         const Icon(Icons.info_outline_rounded),
                         Container(width: 8),
-                        Text('App Info', style: theme.textTheme.bodyMedium),
+                        Text(localizations.appInfo, style: theme.textTheme.bodyMedium),
                       ],
                     ),
                   ),

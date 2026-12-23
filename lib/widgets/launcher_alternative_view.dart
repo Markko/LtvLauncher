@@ -186,8 +186,7 @@ class _BouncingDvdClockState extends State<_BouncingDvdClock> with SingleTickerP
   ];
 
   late Ticker _ticker;
-  double _x = 60.0;
-  double _y = 60.0;
+  final ValueNotifier<Offset> _position = ValueNotifier(const Offset(60, 60));
   double _vx = 1.0;
   double _vy = 0.75;
   int _colorIndex = 0;
@@ -220,8 +219,8 @@ class _BouncingDvdClockState extends State<_BouncingDvdClock> with SingleTickerP
     final maxWidth = mediaQuery.width;
     final maxHeight = mediaQuery.height;
 
-    double newX = _x + _vx * 60.0 * dt;
-    double newY = _y + _vy * 60.0 * dt;
+    double newX = _position.value.dx + _vx * 60.0 * dt;
+    double newY = _position.value.dy + _vy * 60.0 * dt;
     bool bounced = false;
 
     if (newX <= 0) {
@@ -244,18 +243,17 @@ class _BouncingDvdClockState extends State<_BouncingDvdClock> with SingleTickerP
       bounced = true;
     }
 
-    setState(() {
-      _x = newX;
-      _y = newY;
-      if (bounced) {
-        _colorIndex = (_colorIndex + 1) % _dvdColors.length;
-      }
-    });
+    // Only moves the clock's layer. The text is built again just for a new color.
+    _position.value = Offset(newX, newY);
+    if (bounced) {
+      setState(() => _colorIndex = (_colorIndex + 1) % _dvdColors.length);
+    }
   }
 
   @override
   void dispose() {
     _ticker.dispose();
+    _position.dispose();
     super.dispose();
   }
 
@@ -267,31 +265,35 @@ class _BouncingDvdClockState extends State<_BouncingDvdClock> with SingleTickerP
       fit: StackFit.expand,
       children: [
         Positioned(
-          left: _x,
-          top: _y,
-          child: Container(
-            key: _contentKey,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AlternativeLauncherView.buildClock(
-                  context,
-                  widget.timeFormat,
-                  widget.clockStyle,
-                  textColor: currentColor,
-                ),
-                const SizedBox(height: 12),
-                DateTimeWidget(
-                  widget.dateFormat,
-                  textStyle: Theme.of(context).textTheme.headlineLarge!.copyWith(
-                    fontSize: 48,
-                    fontWeight: FontWeight.w300,
-                    color: currentColor.withOpacity(0.85),
-                    shadows: const [Shadow(color: Colors.black54, offset: Offset(1, 1), blurRadius: 12)],
+          left: 0,
+          top: 0,
+          child: ValueListenableBuilder<Offset>(
+            valueListenable: _position,
+            builder: (_, position, child) => Transform.translate(offset: position, child: child),
+            child: RepaintBoundary(
+              key: _contentKey,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AlternativeLauncherView.buildClock(
+                    context,
+                    widget.timeFormat,
+                    widget.clockStyle,
+                    textColor: currentColor,
                   ),
-                ),
-              ],
+                  const SizedBox(height: 12),
+                  DateTimeWidget(
+                    widget.dateFormat,
+                    textStyle: Theme.of(context).textTheme.headlineLarge!.copyWith(
+                      fontSize: 48,
+                      fontWeight: FontWeight.w300,
+                      color: currentColor.withOpacity(0.85),
+                      shadows: const [Shadow(color: Colors.black54, offset: Offset(1, 1), blurRadius: 12)],
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

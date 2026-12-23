@@ -26,6 +26,7 @@ import 'package:flauncher/providers/settings_service.dart';
 import 'package:flauncher/widgets/application_info_panel.dart';
 import 'package:flauncher/widgets/focus_keyboard_listener.dart';
 import 'package:flauncher/widgets/app_card_keys.dart';
+import 'package:flauncher/widgets/smooth_scroll.dart';
 import 'package:flauncher/providers/launcher_state.dart';
 import 'package:flauncher/providers/notifications_service.dart';
 import 'package:flutter/material.dart';
@@ -66,19 +67,14 @@ class AppCard extends StatefulWidget
   State<AppCard> createState() => _AppCardState();
 }
 
-class _AppCardState extends State<AppCard> with TickerProviderStateMixin {
+class _AppCardState extends State<AppCard> with SingleTickerProviderStateMixin {
   bool _moving = false;
   bool _clicked = false;
   late FocusNode _focusNode;
 
   late Future<(AppImageType, ImageProvider)> _appImageLoadFuture;
-  late final AnimationController _animation = AnimationController(
-    vsync: this,
-    duration: const Duration(
-      milliseconds: 1200,
-    ),
-  );
-  
+  late int _loadedImageRevision;
+
   double _bumpDirection = 0;
   late final AnimationController _bumpController = AnimationController(
     vsync: this,
@@ -89,18 +85,13 @@ class _AppCardState extends State<AppCard> with TickerProviderStateMixin {
     TweenSequenceItem(tween: Tween(begin: 8.0, end: 0.0).chain(CurveTween(curve: Curves.easeIn)), weight: 1),
   ]).animate(_bumpController);
 
-  AppsService? _appsService;
-
   @override
   void initState() {
     super.initState();
     _focusNode = FocusNode();
 
-    _appsService = Provider.of<AppsService>(context, listen: false);
-    _appsService!.addListener(_onAppsServiceChanged);
-
     FocusManager.instance.addHighlightModeListener(_focusHighlightModeChanged);
-    _appImageLoadFuture = _loadAppBannerOrIcon(_appsService!);
+    _loadImage();
 
     // Check if we need to restore focus/reorder mode after a move
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -125,7 +116,13 @@ class _AppCardState extends State<AppCard> with TickerProviderStateMixin {
   @override
   void didUpdateWidget(AppCard oldWidget) {
     super.didUpdateWidget(oldWidget);
-    
+
+    // An updated app arrives as a new object, a new custom banner as a new revision.
+    if (!identical(oldWidget.application, widget.application) ||
+        _loadedImageRevision != widget.application.imageRevision) {
+      _loadImage();
+    }
+
     // Check for pending focus on update as well
     WidgetsBinding.instance.addPostFrameCallback((_) {
        if (!mounted) return;
@@ -148,23 +145,16 @@ class _AppCardState extends State<AppCard> with TickerProviderStateMixin {
 
   @override
   void dispose() {
-    if (_appsService != null) {
-      _appsService!.removeListener(_onAppsServiceChanged);
-    }
     FocusManager.instance.removeHighlightModeListener(_focusHighlightModeChanged);
-    _animation.dispose();
     _bumpController.dispose();
     _focusNode.dispose();
 
     super.dispose();
   }
 
-  void _onAppsServiceChanged() {
-    // Reload the app image when the AppsService notifies of changes
-    // (e.g., after setting a custom banner)
-    setState(() {
-      _appImageLoadFuture = _loadAppBannerOrIcon(_appsService!);
-    });
+  void _loadImage() {
+    _loadedImageRevision = widget.application.imageRevision;
+    _appImageLoadFuture = _loadAppBannerOrIcon(context.read<AppsService>());
   }
 
   @override
@@ -280,12 +270,7 @@ class _AppCardState extends State<AppCard> with TickerProviderStateMixin {
                                   onLongPress: () => _onLongPress(context, LogicalKeyboardKey.enter),
                                   onFocusChange: (focused) {
                                     if (!focused) return;
-                                    Scrollable.ensureVisible(
-                                      context,
-                                      alignment: 0.5,
-                                      curve: Curves.easeOutCubic,
-                                      duration: const Duration(milliseconds: 150),
-                                    );
+                                    smoothEnsureVisible(context);
                                   },
                                 ),
                               ),
@@ -304,12 +289,11 @@ class _AppCardState extends State<AppCard> with TickerProviderStateMixin {
                                   final (animationEnabled, accentColorHex) = settings;
                                   final accentColor = Color(int.parse('FF$accentColorHex', radix: 16));
 
-                                  return cardFocusOutline(
+                                  return CardFocusOutline(
                                     visible: shouldHighlight && !hideHighlightOutlineOnHomescreen,
                                     theme: themes,
                                     accentColor: accentColor,
-                                    animationEnabled: animationEnabled,
-                                    animation: _animation,
+                                    pulse: animationEnabled,
                                     borderRadius: borderRadius,
                                     innerBorderRadius: innerBorderRadius,
                                   );
@@ -420,20 +404,8 @@ class _AppCardState extends State<AppCard> with TickerProviderStateMixin {
           );
         }
         else {
-          return const Padding(
-            padding: EdgeInsets.all(8),
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  CircularProgressIndicator(),
-                  SizedBox(height: 0, width: 16),
-                  Text("Loading")
-                ],
-              ),
-            ),
-          );
+          // A plain tile: a spinner per tile would animate the whole screen during startup.
+          return const SizedBox();
         }
       }
     );
@@ -441,7 +413,8 @@ class _AppCardState extends State<AppCard> with TickerProviderStateMixin {
 
   void _focusHighlightModeChanged(FocusHighlightMode mode)
   {
-    setState(() { });
+    // Only the focused tile looks different, and every tile listens.
+    if (_focusNode.hasFocus) setState(() { });
   }
 
   bool _shouldHighlight(BuildContext context)
@@ -552,15 +525,13 @@ class _AppCardState extends State<AppCard> with TickerProviderStateMixin {
     } else if (key == null || AppCardKeys.validationKeys.contains(key)) {
       if (!_clicked) {
         setState(() => _clicked = true);
-        Future.delayed(const Duration(milliseconds: 150), () {
-          if (!mounted) return;
-          context.read<AppsService>().launchApp(widget.application);
-          // Reset after a short delay so it looks normal when user returns
-          Future.delayed(const Duration(milliseconds: 500), () {
-            if (mounted) {
-              setState(() => _clicked = false);
-            }
-          });
+        // Launch right away; the press animation plays while Android opens the app.
+        context.read<AppsService>().launchApp(widget.application);
+        // Reset after a short delay so it looks normal when user returns
+        Future.delayed(const Duration(milliseconds: 650), () {
+          if (mounted) {
+            setState(() => _clicked = false);
+          }
         });
       }
       return KeyEventResult.handled;

@@ -35,50 +35,134 @@ double cardFocusElevation(String theme) => switch (theme) {
       _ => 16,
     };
 
-/// The outline of a card, to be laid over it. Starts or stops [animation] as needed.
-Widget cardFocusOutline({
-  required bool visible,
-  required String theme,
-  required Color accentColor,
-  required bool animationEnabled,
-  required AnimationController animation,
-  required BorderRadius borderRadius,
-  required BorderRadius innerBorderRadius,
-}) {
-  Widget border(BorderRadius radius, Color color, double width) => Container(
-        decoration: BoxDecoration(borderRadius: radius, border: Border.all(color: color, width: width)),
-      );
+/// The outline of a focused card, to be laid over it.
+///
+/// With [pulse], themes with a double outline fade it in and out for a few seconds after it
+/// appears and then hold it steady, so that an idle home screen stops drawing.
+class CardFocusOutline extends StatefulWidget {
+  final bool visible;
+  final String theme;
+  final Color accentColor;
+  final bool pulse;
+  final BorderRadius borderRadius;
+  final BorderRadius innerBorderRadius;
 
-  Widget doubleBorder(double opacity) => IgnorePointer(
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            border(borderRadius, accentColor.withOpacity(opacity), 2),
-            Padding(
-              padding: const EdgeInsets.all(2),
-              child: border(innerBorderRadius, Colors.black.withOpacity(opacity), 2),
-            ),
-          ],
-        ),
-      );
+  const CardFocusOutline({
+    super.key,
+    required this.visible,
+    required this.theme,
+    required this.accentColor,
+    required this.pulse,
+    required this.borderRadius,
+    required this.innerBorderRadius,
+  });
 
-  final double? singleWidth = switch (theme) {
-    'classic' => 4,
-    'glow' => 3,
-    'minimal' => 2,
-    _ => null,
-  };
+  @override
+  State<CardFocusOutline> createState() => _CardFocusOutlineState();
+}
 
-  if (!visible || theme == 'premium' || singleWidth != null || !animationEnabled) {
-    animation.stop();
-    if (!visible || theme == 'premium') return const SizedBox();
-    if (singleWidth != null) return IgnorePointer(child: border(borderRadius, accentColor, singleWidth));
-    return doubleBorder(1);
+class _CardFocusOutlineState extends State<CardFocusOutline> with SingleTickerProviderStateMixin {
+  /// Fades (in or out) of 1.2 s each. Odd, so that the last one ends fully visible.
+  static const int _fadeCount = 5;
+
+  late final AnimationController _controller =
+      AnimationController(vsync: this, duration: const Duration(milliseconds: 1200), value: 1);
+
+  bool get _pulses => widget.visible && widget.pulse && widget.theme != 'premium' && _singleWidth == null;
+
+  double? get _singleWidth => switch (widget.theme) {
+        'classic' => 4,
+        'glow' => 3,
+        'minimal' => 2,
+        _ => null,
+      };
+
+  @override
+  void initState() {
+    super.initState();
+    if (_pulses) _startPulse();
   }
 
-  if (!animation.isAnimating) animation.repeat(reverse: true);
-  return AnimatedBuilder(
-    animation: animation,
-    builder: (context, child) => doubleBorder(0.4 + (animation.value * 0.6)),
-  );
+  @override
+  void didUpdateWidget(CardFocusOutline oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final bool appeared = widget.visible && !oldWidget.visible;
+    if (!_pulses) {
+      _controller.value = 1;
+    } else if (appeared || widget.pulse != oldWidget.pulse || widget.theme != oldWidget.theme) {
+      _startPulse();
+    }
+  }
+
+  void _startPulse() {
+    _controller.value = 0;
+    _controller.repeat(reverse: true, count: _fadeCount);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!widget.visible || widget.theme == 'premium') return const SizedBox();
+
+    final double? singleWidth = _singleWidth;
+    if (singleWidth != null) {
+      return IgnorePointer(
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: widget.borderRadius,
+            border: Border.all(color: widget.accentColor, width: singleWidth),
+          ),
+        ),
+      );
+    }
+
+    // Its own layer, so that the pulse does not record the card's image and shadow again.
+    return IgnorePointer(
+      child: RepaintBoundary(
+        child: CustomPaint(
+          painter: _DoubleOutlinePainter(
+            animation: _controller,
+            accentColor: widget.accentColor,
+            borderRadius: widget.borderRadius,
+            innerBorderRadius: widget.innerBorderRadius,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _DoubleOutlinePainter extends CustomPainter {
+  final Animation<double> animation;
+  final Color accentColor;
+  final BorderRadius borderRadius;
+  final BorderRadius innerBorderRadius;
+
+  _DoubleOutlinePainter({
+    required this.animation,
+    required this.accentColor,
+    required this.borderRadius,
+    required this.innerBorderRadius,
+  }) : super(repaint: animation);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double opacity = 0.4 + animation.value * 0.6;
+    final Rect rect = Offset.zero & size;
+    Border.all(color: accentColor.withValues(alpha: opacity), width: 2)
+        .paint(canvas, rect, borderRadius: borderRadius);
+    Border.all(color: Colors.black.withValues(alpha: opacity), width: 2)
+        .paint(canvas, rect.deflate(2), borderRadius: innerBorderRadius);
+  }
+
+  @override
+  bool shouldRepaint(_DoubleOutlinePainter oldDelegate) =>
+      accentColor != oldDelegate.accentColor ||
+      borderRadius != oldDelegate.borderRadius ||
+      innerBorderRadius != oldDelegate.innerBorderRadius;
 }

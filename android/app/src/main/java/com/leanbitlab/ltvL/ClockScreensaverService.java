@@ -51,6 +51,9 @@ public class ClockScreensaverService extends DreamService {
     private float speedX = 60f;  // px / sec
     private float speedY = 45f;  // px / sec
     private long lastFrameTimeNanos = 0;
+    // Measured when the text changes, not on every frame.
+    private float clockWidth;
+    private float clockHeight;
 
     private static final int[] DVD_COLORS = {
         Color.WHITE,
@@ -78,13 +81,13 @@ public class ClockScreensaverService extends DreamService {
                 float dt = (frameTimeNanos - lastFrameTimeNanos) / 1_000_000_000f;
                 if (dt > 0.05f) dt = 0.016f;
 
+                float previousCenterX = currentCenterX;
+                float previousCenterY = currentCenterY;
                 currentCenterX += speedX * dt;
                 currentCenterY += speedY * dt;
 
-                float totalWidth = getClockTotalWidth();
-                float totalHeight = getClockTotalHeight();
-                float halfWidth = totalWidth / 2f;
-                float halfHeight = totalHeight / 2f;
+                float halfWidth = clockWidth / 2f;
+                float halfHeight = clockHeight / 2f;
                 boolean bounced = false;
 
                 if (currentCenterX - halfWidth <= 0) {
@@ -111,7 +114,7 @@ public class ClockScreensaverService extends DreamService {
                     cycleDvdColor();
                 }
 
-                positionCharacters(currentCenterX, currentCenterY, false);
+                moveCharacters(currentCenterX - previousCenterX, currentCenterY - previousCenterY);
             }
             lastFrameTimeNanos = frameTimeNanos;
             Choreographer.getInstance().postFrameCallback(this);
@@ -171,8 +174,29 @@ public class ClockScreensaverService extends DreamService {
         handler.post(updateTimeRunnable);
     }
 
+    /** Places the characters after a text change and measures the clock for the bounces. */
+    private void layoutBouncingClock() {
+        clockWidth = getClockTotalWidth();
+        clockHeight = getClockTotalHeight();
+        positionCharacters(currentCenterX, currentCenterY, false);
+    }
+
+    private void moveCharacters(float dx, float dy) {
+        moveCharacters(timeCharViews, dx, dy);
+        moveCharacters(amPmCharViews, dx, dy);
+        moveCharacters(dateCharViews, dx, dy);
+    }
+
+    private static void moveCharacters(List<TextView> views, float dx, float dy) {
+        for (TextView tv : views) {
+            tv.setTranslationX(tv.getTranslationX() + dx);
+            tv.setTranslationY(tv.getTranslationY() + dy);
+        }
+    }
+
     private void startDvdBounce() {
         isBounceRunning = true;
+        layoutBouncingClock();
         lastFrameTimeNanos = 0;
         Choreographer.getInstance().postFrameCallback(bounceFrameCallback);
     }
@@ -447,6 +471,10 @@ public class ClockScreensaverService extends DreamService {
             for (int i = 0; i < dateCharViews.size() && i < dateStr.length(); i++) {
                 dateCharViews.get(i).setText(String.valueOf(dateStr.charAt(i)));
             }
+        }
+
+        if (isBounceRunning) {
+            layoutBouncingClock();
         }
     }
 

@@ -18,6 +18,8 @@
 
 import 'package:flutter/material.dart';
 
+import 'smooth_scroll.dart';
+
 class EnsureVisible extends StatelessWidget {
   final Widget child;
   final double alignment;
@@ -33,13 +35,7 @@ class EnsureVisible extends StatelessWidget {
         canRequestFocus: false,
         onFocusChange: (focused) {
           if (focused) {
-            Scrollable.ensureVisible(
-              context,
-              alignment: alignment,
-              alignmentPolicy: ScrollPositionAlignmentPolicy.explicit,
-              curve: Curves.easeOut,
-              duration: Duration(milliseconds: 50)
-            );
+            smoothEnsureVisible(context, alignment: alignment);
           }
         },
         child: child,

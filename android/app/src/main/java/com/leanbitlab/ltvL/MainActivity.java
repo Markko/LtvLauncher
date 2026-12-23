@@ -23,6 +23,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.*;
+import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.drawable.BitmapDrawable;
@@ -43,6 +44,11 @@ import android.os.Looper;
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
 
+import java.io.DataInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -495,38 +501,94 @@ public class MainActivity extends FlutterActivity {
         return map;
     }
 
-    private byte[] getApplicationBanner(String packageName) {
-        byte[] imageBytes = new byte[0];
+    private interface AppImageRenderer {
+        /** Null means that the app has no such image; empty that it could not be drawn. */
+        byte[] render(ApplicationInfo info, PackageManager packageManager);
+    }
 
+    /**
+     * The image from the cache folder, or else rendered and saved there. Rendering loads the app's
+     * resources and compresses a PNG, which adds up over all apps at every start.
+     * An empty file means that the app has no such image. Android clears the folder when space is low.
+     */
+    private byte[] getCachedAppImage(String packageName, String kind, AppImageRenderer renderer) {
         PackageManager packageManager = getPackageManager();
+        PackageInfo packageInfo;
+        long launcherUpdateTime;
         try {
-            ApplicationInfo info = packageManager.getApplicationInfo(packageName, 0);
-            Drawable drawable = info.loadBanner(packageManager);
-
-            if (drawable != null) {
-                imageBytes = drawableToByteArray(drawable, 320, 180);
-            }
-        } catch (PackageManager.NameNotFoundException ignored) {
+            packageInfo = packageManager.getPackageInfo(packageName, 0);
+            launcherUpdateTime = packageManager.getPackageInfo(getPackageName(), 0).lastUpdateTime;
+        } catch (PackageManager.NameNotFoundException e) {
+            return new byte[0];
         }
 
+        // Whatever can change the picture: the app, this launcher, the system, the screen and the language.
+        Configuration configuration = getResources().getConfiguration();
+        String state = packageInfo.lastUpdateTime + "|" + launcherUpdateTime + "|" + Build.FINGERPRINT + "|"
+                + configuration.densityDpi + "|" + configuration.uiMode + "|" + configuration.getLocales();
+        File directory = new File(getCacheDir(), "app_images");
+        String prefix = packageName + "-" + kind + "-";
+        File file = new File(directory, prefix + Integer.toHexString(state.hashCode()));
+
+        if (file.exists()) {
+            try (DataInputStream input = new DataInputStream(new FileInputStream(file))) {
+                byte[] imageBytes = new byte[(int) file.length()];
+                input.readFully(imageBytes);
+                return imageBytes;
+            } catch (IOException e) {
+                Log.w("MainActivity", "Reading a cached app image failed", e);
+            }
+        }
+
+        byte[] imageBytes = renderer.render(packageInfo.applicationInfo, packageManager);
+        if (imageBytes == null) {
+            imageBytes = new byte[0];
+        } else if (imageBytes.length == 0) {
+            return imageBytes; // Not saved, so that it is tried again.
+        }
+        saveAppImage(directory, prefix, file, imageBytes);
         return imageBytes;
     }
 
-    private byte[] getApplicationIcon(String packageName) {
-        byte[] imageBytes = new byte[0];
-
-        PackageManager packageManager = getPackageManager();
-        try {
-            ApplicationInfo info = packageManager.getApplicationInfo(packageName, 0);
-            Drawable drawable = info.loadIcon(packageManager);
-
-            if (drawable != null) {
-                imageBytes = drawableToByteArray(drawable, 192, 192);
+    private static void saveAppImage(File directory, String prefix, File file, byte[] imageBytes) {
+        directory.mkdirs();
+        File[] outdated = directory.listFiles((dir, name) -> name.startsWith(prefix));
+        if (outdated != null) {
+            for (File old : outdated) {
+                old.delete();
             }
-        } catch (PackageManager.NameNotFoundException ignored) {
         }
 
-        return imageBytes;
+        // Written under another name first, so that a half-written image is never read.
+        File temporary = null;
+        try {
+            temporary = File.createTempFile("new", null, directory);
+            try (FileOutputStream output = new FileOutputStream(temporary)) {
+                output.write(imageBytes);
+            }
+            if (!temporary.renameTo(file)) {
+                temporary.delete();
+            }
+        } catch (IOException e) {
+            Log.w("MainActivity", "Saving an app image failed", e);
+            if (temporary != null) {
+                temporary.delete();
+            }
+        }
+    }
+
+    private byte[] getApplicationBanner(String packageName) {
+        return getCachedAppImage(packageName, "banner", (info, packageManager) -> {
+            Drawable drawable = info.loadBanner(packageManager);
+            return drawable == null ? null : drawableToByteArray(drawable, 320, 180);
+        });
+    }
+
+    private byte[] getApplicationIcon(String packageName) {
+        return getCachedAppImage(packageName, "icon", (info, packageManager) -> {
+            Drawable drawable = info.loadIcon(packageManager);
+            return drawable == null ? null : drawableToByteArray(drawable, 192, 192);
+        });
     }
 
     private List<ResolveInfo> queryIntentActivities(boolean sideloaded) {

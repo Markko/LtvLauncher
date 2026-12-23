@@ -54,6 +54,17 @@ class AppsService extends ChangeNotifier {
   Map<String, Uint8List> _iconCache = Map();
   Map<String, Uint8List> _bannerCache = Map();
 
+  /// Image requests in progress, so that a tile and the preloader share one.
+  final Map<String, Future<Uint8List>> _iconRequests = {};
+  final Map<String, Future<Uint8List>> _bannerRequests = {};
+
+  /// Completes once the apps reported by Android have been merged into the saved ones.
+  final Completer<void> _systemAppsLoaded = Completer();
+
+  /// Saved apps that were not available in the last session, such as disabled ones. They are
+  /// left out until Android reports them, so they do not flash up at every start.
+  static const String _unavailableAppsKey = 'unavailable_apps';
+
   Map<int, Category> _categoriesById = Map();
   Map<String, Category>? _categoriesByNameCache;
   Category? _fallbackCategoryCache;
@@ -105,7 +116,18 @@ class AppsService extends ChangeNotifier {
   }
 
   Future<void> _init() async {
-    await _refreshState(shouldNotifyListeners: false);
+    // Asked first, because it is the slow part: the saved home screen is shown meanwhile.
+    final Future<List<Map<dynamic, dynamic>>> systemApps =
+        _fLauncherChannel.getApplications();
+    try {
+      final List<App> savedApps = await _showSavedState();
+      await _refreshState(
+          systemApps: systemApps,
+          savedApps: savedApps,
+          shouldNotifyListeners: false);
+    } finally {
+      _systemAppsLoaded.complete();
+    }
     if (_database.wasCreated) {
       await _initDefaultCategories();
     } else {
@@ -121,8 +143,7 @@ class AppsService extends ChangeNotifier {
       }
 
       if (changedPackageName != null) {
-        _iconCache.remove(changedPackageName);
-        _bannerCache.remove(changedPackageName);
+        _forgetImages(changedPackageName);
       }
 
       switch (event["action"]) {
@@ -168,8 +189,7 @@ class AppsService extends ChangeNotifier {
             } else {
               _applications[newApp.packageName] = newApp;
             }
-            _iconCache.remove(newApp.packageName);
-            _bannerCache.remove(newApp.packageName);
+            _forgetImages(newApp.packageName);
           }
           categoriesToSort.forEach(sortCategory);
           break;
@@ -179,6 +199,8 @@ class AppsService extends ChangeNotifier {
           final App? disabled = _applications[event['packageName']];
           if (disabled == null || disabled.action != null) return;
           _applications.remove(disabled.packageName);
+          _saveUnavailableApps(
+              {...await _loadUnavailableApps(), disabled.packageName});
           for (int categoryId in disabled.categoryOrders.keys) {
             _categoriesById[categoryId]
                 ?.applications
@@ -190,8 +212,7 @@ class AppsService extends ChangeNotifier {
           await _database.deleteApps([packageName]);
 
           // Clear icon cache for removed app
-          _iconCache.remove(packageName);
-          _bannerCache.remove(packageName);
+          _forgetImages(packageName);
 
           App? application = _applications.remove(packageName);
 
@@ -266,16 +287,21 @@ class AppsService extends ChangeNotifier {
     return saved;
   }
 
+  /// Loads the tile images of the apps on the home screen, in the order they are shown.
   Future<void> _preCacheIcons() async {
-    // Only cache apps that are not hidden
-    final visibleApps =
-        _applications.values.where((app) => !app.hidden).toList();
+    final Set<String> packageNames = {
+      for (final section in _launcherSections)
+        if (section is Category)
+          for (final app in section.applications) app.packageName
+    };
     final pool = Pool(10);
-    for (var app in visibleApps) {
+    for (final packageName in packageNames) {
       // Don't await, let it run in background with concurrency limit
-      pool.withResource(() => getAppIcon(app.packageName));
-      // Also cache banner if it's likely to be needed soon
-      pool.withResource(() => getAppBanner(app.packageName));
+      pool.withResource(() async {
+        // A tile shows the icon only when there is no banner.
+        final banner = await getAppBanner(packageName);
+        if (banner.isEmpty) await getAppIcon(packageName);
+      });
     }
   }
 
@@ -394,14 +420,70 @@ class AppsService extends ChangeNotifier {
 
   Future<void> refreshState() => _refreshState(shouldNotifyListeners: true);
 
-  Future<void> _refreshState({bool shouldNotifyListeners = true}) async {
-    Future<List<App>> appsFromDatabaseFuture = _database.getApplications();
-    Future<List<AppCategory>> appsCategoriesFuture =
-        _database.getAppsCategories();
-    Future<List<Category>> categoriesFuture = _database.getCategories();
-    Future<List<LauncherSpacer>> spacersFuture = _database.getLauncherSpacers();
-    List<Map<dynamic, dynamic>> appsFromSystem =
-        await _fLauncherChannel.getApplications();
+  /// Shows the home screen as it was saved, without waiting for Android to list the apps.
+  /// [_refreshState] corrects it afterwards. Returns the saved apps.
+  Future<List<App>> _showSavedState() async {
+    final List<App> apps = await _database.getApplications();
+    if (_database.wasCreated || apps.isEmpty) return apps;
+
+    final Set<String> unavailable = await _loadUnavailableApps();
+    await _loadSections(
+        apps.where((app) => !unavailable.contains(app.packageName)));
+    for (final Category category in _categoriesById.values) {
+      sortCategory(category);
+    }
+    _initialized = true;
+    notifyListeners();
+    return apps;
+  }
+
+  Future<Set<String>> _loadUnavailableApps() async =>
+      ((await _prefsAsync).getStringList(_unavailableAppsKey) ?? const [])
+          .toSet();
+
+  Future<void> _saveUnavailableApps(Set<String> packageNames) async {
+    if (setEquals(packageNames, await _loadUnavailableApps())) return;
+    await (await _prefsAsync)
+        .setStringList(_unavailableAppsKey, packageNames.toList());
+  }
+
+  /// Replaces the sections and apps in memory with the saved ones, limited to [apps].
+  /// Returns the packages that have a saved section.
+  Future<Set<String>> _loadSections(Iterable<App> apps) async {
+    final (appsCategories, categories, spacers) = await (
+      _database.getAppsCategories(),
+      _database.getCategories(),
+      _database.getLauncherSpacers(),
+    ).wait;
+
+    _applications = {for (final app in apps) app.packageName: app};
+    _categoriesById = {
+      for (final category in categories)
+        category.id: category..applications.clear()
+    };
+    _invalidateCategoryCache();
+
+    _launcherSections = [...categories, ...spacers]
+      ..sort((ls0, ls1) => ls0.order.compareTo(ls1.order));
+
+    for (final AppCategory appCategory in appsCategories) {
+      final App? app = _applications[appCategory.appPackageName];
+      final Category? category = _categoriesById[appCategory.categoryId];
+      if (app == null || category == null) continue;
+      app.categoryOrders[category.id] = appCategory.order;
+      if (!app.hidden) category.applications.add(app);
+    }
+    return {for (final entry in appsCategories) entry.appPackageName};
+  }
+
+  Future<void> _refreshState({
+    Future<List<Map<dynamic, dynamic>>>? systemApps,
+    List<App>? savedApps,
+    bool shouldNotifyListeners = true,
+  }) async {
+    // Read the database only afterwards: the user can change it during this wait.
+    final List<Map<dynamic, dynamic>> appsFromSystem =
+        await (systemApps ?? _fLauncherChannel.getApplications());
     Iterable<MapEntry<String, (Map, AppsCompanion)>> appEntries =
         appsFromSystem.map((appFromSystem) => new MapEntry(
             appFromSystem['packageName'],
@@ -409,7 +491,8 @@ class AppsService extends ChangeNotifier {
     Map<String, (Map, AppsCompanion)> appsFromSystemByPackageName =
         Map.fromEntries(appEntries);
 
-    List<App> appsFromDatabaseBefore = await appsFromDatabaseFuture;
+    List<App> appsFromDatabaseBefore =
+        savedApps ?? await _database.getApplications();
     final Set<String> knownPackageNames =
         appsFromDatabaseBefore.map((a) => a.packageName).toSet();
 
@@ -428,78 +511,35 @@ class AppsService extends ChangeNotifier {
           appsFromSystemByPackageName.values.map((record) => record.$2));
     });
 
-    appsFromDatabaseFuture = _database.getApplications();
-
-    await Future.wait([
-      appsFromDatabaseFuture,
-      appsCategoriesFuture,
-      categoriesFuture,
-      spacersFuture
-    ]);
-
-    List<App> appsFromDatabase = await appsFromDatabaseFuture;
-    List<AppCategory> appsCategories = await appsCategoriesFuture;
-    List<Category> categories = await categoriesFuture;
-    List<LauncherSpacer> spacers = await spacersFuture;
-
-    _categoriesById = Map.fromEntries(
-        categories.map((category) => MapEntry(category.id, category)));
-    _invalidateCategoryCache();
-    _applications = Map.fromEntries(appsFromDatabase
-        .where((application) =>
-            appsFromSystemByPackageName.containsKey(application.packageName))
-        .map((application) => MapEntry(application.packageName, application)));
-
-    _launcherSections.clear();
-    _launcherSections.addAll(categories);
-    _launcherSections.addAll(spacers);
-    _launcherSections.sort((ls0, ls1) => ls0.order.compareTo(ls1.order));
-
-    Map<String, List<AppCategory>> appsCategoriesByPackage = {};
-    if (appsCategories.isNotEmpty) {
-      for (AppCategory appCategory in appsCategories) {
-        (appsCategoriesByPackage[appCategory.appPackageName] ??= [])
-            .add(appCategory);
-      }
+    // An empty list means the query failed, which says nothing about single apps.
+    if (appsFromSystem.isNotEmpty) {
+      await _saveUnavailableApps(_missingPackageNames);
     }
+
+    final List<App> appsFromDatabase = await _database.getApplications();
+    final Set<String> packagesWithSection = await _loadSections(
+        appsFromDatabase.where((application) => appsFromSystemByPackageName
+            .containsKey(application.packageName)));
 
     final List<App> newAppsToCategorize = [];
 
     for (App application in _applications.values) {
-      Map? applicationFromSystem =
-          appsFromSystemByPackageName[application.packageName]?.$1;
-
-      if (applicationFromSystem != null) {
-        if (applicationFromSystem.containsKey('action')) {
-          application.action = applicationFromSystem['action'];
-        }
-        if (applicationFromSystem.containsKey('sideloaded')) {
-          application.sideloaded = applicationFromSystem['sideloaded'];
-        }
+      final Map applicationFromSystem =
+          appsFromSystemByPackageName[application.packageName]!.$1;
+      if (applicationFromSystem.containsKey('action')) {
+        application.action = applicationFromSystem['action'];
+      }
+      if (applicationFromSystem.containsKey('sideloaded')) {
+        application.sideloaded = applicationFromSystem['sideloaded'];
       }
 
-      if (_categoriesById.isNotEmpty) {
-        List<AppCategory>? currentApplicationCategories =
-            appsCategoriesByPackage[application.packageName];
-
-        if (currentApplicationCategories != null) {
-          for (AppCategory appCategory in currentApplicationCategories) {
-            final category = _categoriesById[appCategory.categoryId];
-            if (category != null) {
-              application.categoryOrders[category.id] = appCategory.order;
-              if (!application.hidden) {
-                category.applications.add(application);
-              }
-            }
-          }
-        } else if (!knownPackageNames.contains(application.packageName)) {
-          // This app was newly installed while the launcher was offline or rebooting.
-          // Existing apps with zero categories were intentionally removed by the user.
-          final shouldAutoAdd = _settingsService?.autoAddNewApps ?? true;
-          if (shouldAutoAdd) {
-            newAppsToCategorize.add(application);
-          }
-        }
+      // This app was newly installed while the launcher was offline or rebooting.
+      // Existing apps with zero categories were intentionally removed by the user.
+      if (_categoriesById.isNotEmpty &&
+          !packagesWithSection.contains(application.packageName) &&
+          !knownPackageNames.contains(application.packageName) &&
+          (_settingsService?.autoAddNewApps ?? true)) {
+        newAppsToCategorize.add(application);
       }
     }
 
@@ -606,20 +646,54 @@ class AppsService extends ChangeNotifier {
     return _categoriesByNameCache![targetName] ?? _fallbackCategoryCache;
   }
 
-  Future<Uint8List> getAppBanner(String packageName) async {
-    if (_bannerCache.containsKey(packageName)) {
-      return _bannerCache[packageName]!;
-    }
+  /// The image from [cache], or else from [load], which runs once for simultaneous callers.
+  Future<Uint8List> _cachedImage(
+    String packageName,
+    Map<String, Uint8List> cache,
+    Map<String, Future<Uint8List>> requests,
+    Future<Uint8List> Function(String packageName) load, {
+    required bool cacheEmpty,
+  }) async {
+    final Uint8List? cached = cache[packageName];
+    if (cached != null) return cached;
 
+    final Future<Uint8List> request = requests[packageName] ??= load(packageName);
+    try {
+      final Uint8List bytes = await request;
+      // Not when the image was forgotten in the meantime: these bytes are out of date.
+      if (identical(requests[packageName], request) &&
+          (cacheEmpty || bytes.isNotEmpty)) {
+        cache[packageName] = bytes;
+      }
+      return bytes;
+    } finally {
+      if (identical(requests[packageName], request)) {
+        requests.remove(packageName);
+      }
+    }
+  }
+
+  void _forgetImages(String packageName) {
+    _iconCache.remove(packageName);
+    _iconRequests.remove(packageName);
+    _bannerCache.remove(packageName);
+    _bannerRequests.remove(packageName);
+  }
+
+  /// Empty is cached too (most apps without a banner never get one); package
+  /// events clear the entry.
+  Future<Uint8List> getAppBanner(String packageName) => _cachedImage(
+      packageName, _bannerCache, _bannerRequests, _loadAppBanner,
+      cacheEmpty: true);
+
+  Future<Uint8List> _loadAppBanner(String packageName) async {
     try {
       final prefs = await _prefsAsync;
       final customBannerPath = prefs.getString('custom_banner_$packageName');
       if (customBannerPath != null) {
         final file = File(customBannerPath);
         if (await file.exists()) {
-          final bytes = await file.readAsBytes();
-          _bannerCache[packageName] = bytes;
-          return bytes;
+          return await file.readAsBytes();
         }
       }
     } on FileSystemException {
@@ -630,18 +704,20 @@ class AppsService extends ChangeNotifier {
       // Ignore other errors reading custom banner
     }
 
-    final bytes = await _fLauncherChannel.getApplicationBanner(packageName);
-    // Empty is cached too (most apps without a banner never get one); package
-    // events clear the entry.
-    _bannerCache[packageName] = bytes;
-    return bytes;
+    return _fLauncherChannel.getApplicationBanner(packageName);
+  }
+
+  void _customBannerChanged(String packageName) {
+    _bannerCache.remove(packageName);
+    _bannerRequests.remove(packageName);
+    _applications[packageName]?.imageRevision++;
+    notifyListeners();
   }
 
   Future<void> setCustomAppBanner(String packageName, String imagePath) async {
     final prefs = await _prefsAsync;
     await prefs.setString('custom_banner_$packageName', imagePath);
-    _bannerCache.remove(packageName);
-    notifyListeners();
+    _customBannerChanged(packageName);
   }
 
   Future<void> removeCustomAppBanner(String packageName) async {
@@ -655,8 +731,7 @@ class AppsService extends ChangeNotifier {
       }
     }
     await prefs.remove('custom_banner_$packageName');
-    _bannerCache.remove(packageName);
-    notifyListeners();
+    _customBannerChanged(packageName);
   }
 
   Future<bool> hasCustomBanner(String packageName) async {
@@ -666,18 +741,25 @@ class AppsService extends ChangeNotifier {
 
   App? getApp(String packageName) => _applications[packageName];
 
-  Future<Uint8List> getAppIcon(String packageName) async {
-    if (_iconCache.containsKey(packageName)) {
-      return _iconCache[packageName]!;
-    }
-    final bytes = await _fLauncherChannel.getApplicationIcon(packageName);
-    if (bytes.isNotEmpty) {
-      _iconCache[packageName] = bytes;
-    }
-    return bytes;
-  }
+  Future<Uint8List> getAppIcon(String packageName) => _cachedImage(packageName,
+      _iconCache, _iconRequests, _fLauncherChannel.getApplicationIcon,
+      cacheEmpty: false);
 
   Future<void> launchApp(App app) async {
+    // Whether an app needs an action to launch is not saved, only reported by Android.
+    if (!_systemAppsLoaded.isCompleted) {
+      await _systemAppsLoaded.future;
+      app = _applications[app.packageName] ?? app;
+    }
+
+    // The app opens first; the bookkeeping must not hold it up.
+    final Future<void> launch = app.action == null
+        ? _fLauncherChannel.launchApp(app.packageName)
+        : _fLauncherChannel.launchActivityFromAction(app.action!);
+    await Future.wait([launch, _recordLaunch(app)]);
+  }
+
+  Future<void> _recordLaunch(App app) async {
     app.lastLaunchedAt = DateTime.now();
     await _database.updateApp(app.packageName,
         AppsCompanion(lastLaunchedAt: Value(app.lastLaunchedAt)));
@@ -687,15 +769,6 @@ class AppsService extends ChangeNotifier {
       }
     }
     notifyListeners();
-
-    Future<void> future;
-    if (app.action == null) {
-      future = _fLauncherChannel.launchApp(app.packageName);
-    } else {
-      future = _fLauncherChannel.launchActivityFromAction(app.action!);
-    }
-
-    return future;
   }
 
   Future<void> openAppInfo(App app) =>

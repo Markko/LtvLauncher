@@ -1,3 +1,7 @@
+// Counts frames, rebuilds, image requests and scroll steps of the home screen with made-up apps.
+// Run it with: flutter test benchmark/launcher_bench_test.dart
+// It counts work, it does not time it: frame times need a profile run on a TV.
+// ignore_for_file: invalid_use_of_visible_for_testing_member, invalid_use_of_protected_member
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 import 'package:flauncher/database.dart';
@@ -70,9 +74,7 @@ Future<AppsService> start(WidgetTester tester, int tv, int nonTv, {Map<String, O
     for (final e in ['apps', 'network', 'notifications', 'weather', 'watch_next']) {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockStreamHandler(EventChannel('me.efesser.flauncher/event_$e'), MockStreamHandler.inline(onListen: (_, __) {}));
     }
-    for (final m in ['getApplicationDocumentsDirectory']) {
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(const MethodChannel('plugins.flutter.io/path_provider'), (_) async => '/tmp/nowall');
-    }
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(const MethodChannel('plugins.flutter.io/path_provider'), (_) async => '/tmp/nowall');
     settings = SettingsService(await SharedPreferences.getInstance());
     apps = AppsService(channel, FLauncherDatabase.inMemory(), settings);
     ls = LauncherState();

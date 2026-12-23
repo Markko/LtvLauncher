@@ -32,6 +32,9 @@ class RowByRowTraversalPolicy extends FocusTraversalPolicy with DirectionalFocus
         // is not yet laid out/rendered in viewport), fallback to widget order traversal to untrap focus.
         return _fallbackPolicy.inDirection(currentNode, direction) || super.inDirection(currentNode, direction);
       }
+      if (direction == TraversalDirection.up || direction == TraversalDirection.down) {
+        candidates = _preferSameList(candidates, currentNode);
+      }
       FocusNode nextNode = searcher.findBestFocusNode(candidates, currentNode);
       nextNode.requestFocus();
       return true;
@@ -39,6 +42,19 @@ class RowByRowTraversalPolicy extends FocusTraversalPolicy with DirectionalFocus
       _centers = null;
     }
   }
+}
+
+/// The candidates in the same vertical list as [from], or all of them if there are none.
+/// While the list scrolls, its next row can be behind the status bar, whose icons would then be
+/// the closest ones on screen.
+List<CandidateNode> _preferSameList(List<CandidateNode> candidates, FocusNode from) {
+  ScrollableState? listOf(FocusNode node) => Scrollable.maybeOf(node.context!, axis: Axis.vertical);
+
+  final ScrollableState? list = listOf(from);
+  if (list == null) return candidates;
+  final List<CandidateNode> sameList =
+      candidates.where((candidate) => listOf(candidate.node) == list).toList();
+  return sameList.isEmpty ? candidates : sameList;
 }
 
 class NodeSearcher {

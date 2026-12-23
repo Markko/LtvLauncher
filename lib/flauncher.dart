@@ -26,6 +26,7 @@ import 'package:flauncher/widgets/apps_grid.dart';
 import 'package:flauncher/widgets/category_row.dart';
 import 'package:flauncher/widgets/launcher_alternative_view.dart';
 import 'package:flauncher/widgets/focus_aware_app_bar.dart';
+import 'package:flutter/foundation.dart' hide Category;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:flauncher/widgets/continue_watching_row.dart';
@@ -33,6 +34,7 @@ import 'package:flauncher/providers/watch_next_service.dart';
 import 'package:flauncher/providers/settings_service.dart';
 import 'package:flauncher/l10n/app_localizations.dart';
 
+import 'models/app.dart';
 import 'models/category.dart';
 
 class FLauncher extends StatefulWidget {
@@ -44,6 +46,10 @@ class FLauncher extends StatefulWidget {
 
 class _FLauncherState extends State<FLauncher> {
   final GlobalKey<FocusAwareAppBarState> _appBarKey = GlobalKey();
+
+  /// The widgets of the last build. A section that did not change returns the same widget, which
+  /// Flutter then skips, tiles included.
+  Map<Key, _BuiltSection> _builtSections = {};
 
   @override
   Widget build(BuildContext context) => Actions(
@@ -79,41 +85,49 @@ class _FLauncherState extends State<FLauncher> {
               appBar: FocusAwareAppBar(key: _appBarKey, clockSize: context.select<SettingsService, int>((s) => s.statusBarClockSize)),
               body: Padding(
                 padding: EdgeInsets.zero,
-                child: Consumer<AppsService>(
-                  builder: (context, appsService, _) {
-                    if (appsService.initialized) {
-                      return Selector<WatchNextService, bool>(
-                        selector: (_, watchNext) => watchNext.programs.isNotEmpty,
-                        builder: (context, hasContinuingPrograms, _) =>
-                            Selector<SettingsService, ({bool show, int order})>(
-                              selector: (_, settings) => (
-                                show: settings.showContinueWatching,
-                                order: settings.continueWatchingOrder,
-                              ),
-                              builder: (context, cwSettings, _) =>
-                                  // Lazy: only sections near the viewport are
-                                  // built. cacheExtent keeps the next row laid
-                                  // out so D-pad up/down can find it.
-                                  ListView(
-                                    physics: const ClampingScrollPhysics(),
+                child: Selector<AppsService, List<_SectionState>?>(
+                  selector: (_, appsService) => appsService.initialized
+                      ? [for (final section in appsService.launcherSections) _SectionState(section)]
+                      : null,
+                  shouldRebuild: (previous, next) => !listEquals(previous, next),
+                  builder: (context, sections, _) {
+                    if (sections == null) return _emptyState(context);
+
+                    return Selector<WatchNextService, bool>(
+                      selector: (_, watchNext) => watchNext.programs.isNotEmpty,
+                      builder: (context, hasContinuingPrograms, _) =>
+                          Selector<SettingsService, ({bool show, int order})>(
+                            selector: (_, settings) => (
+                              show: settings.showContinueWatching,
+                              order: settings.continueWatchingOrder,
+                            ),
+                            builder: (context, cwSettings, _) =>
+                                // Lazy: only tiles near the viewport are
+                                // built. cacheExtent keeps the next row laid
+                                // out so D-pad up/down can find it.
+                                CustomScrollView(
+                                  physics: const ClampingScrollPhysics(),
+                                  cacheExtent: 400,
+                                  slivers: [
                                     // Inset inside the list, not around it: the list clips at its
                                     // edge and would cut the focused tile's shadow.
-                                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                                    cacheExtent: 400,
-                                    children: _sections(
-                                        appsService.launcherSections,
+                                    const SliverPadding(padding: EdgeInsets.only(top: 8)),
+                                    for (final sliver in _slivers(
+                                        sections,
                                         continueWatchingActive:
                                             cwSettings.show &&
                                             hasContinuingPrograms,
                                         continueWatchingOrder:
-                                            cwSettings.order),
-                                  ),
-                            ),
+                                            cwSettings.order))
+                                      SliverPadding(
+                                        key: sliver.key,
+                                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                                        sliver: sliver,
+                                      ),
+                                  ],
+                                ),
+                          ),
                     );
-                    }
-                    else {
-                      return _emptyState(context);
-                    }
                   }
                 )
               )
@@ -124,74 +138,78 @@ class _FLauncherState extends State<FLauncher> {
     ),
   );
 
-  List<Widget> _sections(
-    List<LauncherSection> sections, {
-    bool continueWatchingActive = false,
-    int continueWatchingOrder = 0,
+  /// One sliver per grid, and one for each run of other sections in between.
+  List<Widget> _slivers(
+    List<_SectionState> sections, {
+    required bool continueWatchingActive,
+    required int continueWatchingOrder,
   }) {
-    List<Widget> children = [];
-    bool firstCategoryFound = false;
-    bool cwInserted = false;
+    final List<Widget> slivers = [];
+    List<Widget> boxes = [];
+    void addBoxes() {
+      if (boxes.isEmpty) return;
+      slivers.add(SliverList.list(key: ValueKey(("before", slivers.length)), children: boxes));
+      boxes = [];
+    }
 
-    int sectionIdx = 0;
-    for (var section in sections) {
-      if (continueWatchingActive && !cwInserted && sectionIdx == continueWatchingOrder) {
-        final bool isFirstSection = !firstCategoryFound;
-        children.add(ContinueWatchingRow(isFirstSection: isFirstSection));
-        cwInserted = true;
-        firstCategoryFound = true;
+    final Map<Key, _BuiltSection> built = {};
+    final int continueWatchingIndex =
+        continueWatchingActive ? continueWatchingOrder.clamp(0, sections.length) : -1;
+    // Up from the first section goes to the settings icon.
+    bool isFirstSection = true;
+
+    for (int i = 0; i <= sections.length; i++) {
+      if (i == continueWatchingIndex) {
+        boxes.add(ContinueWatchingRow(isFirstSection: isFirstSection));
+        isFirstSection = false;
       }
+      if (i == sections.length) break;
 
-      final Key sectionKey = Key(section.id.toString());
-
-      if (section is LauncherSpacer) {
-        children.add(SizedBox(key: sectionKey, height: section.height.toDouble()));
-        sectionIdx++;
+      final _SectionState state = sections[i];
+      final LauncherSection section = state.section;
+      final Key key = ValueKey((section.runtimeType, section.id));
+      if (section is! Category) {
+        boxes.add(SizedBox(key: key, height: state.height!.toDouble()));
         continue;
       }
 
-      Category category = section as Category;
-      Widget categoryWidget;
-
-      // Pass isFirstSection only to the first category found
-      bool isFirstSection = !firstCategoryFound;
-      if (isFirstSection) firstCategoryFound = true;
-
-      switch (category.type) {
-        case CategoryType.row:
-          categoryWidget = CategoryRow(
-              key: sectionKey,
-              category: category,
-              applications: category.applications,
-              isFirstSection: isFirstSection
-          );
-          break;
-        case CategoryType.grid:
-          categoryWidget = AppsGrid(
-              key: sectionKey,
-              category: category,
-              applications: category.applications,
-              isFirstSection: isFirstSection
-          );
-          break;
+      _BuiltSection? previous = _builtSections[key];
+      if (previous == null || previous.state != state || previous.isFirst != isFirstSection) {
+        previous = _BuiltSection(state, isFirstSection, _category(key, section, state, isFirstSection));
       }
+      built[key] = previous;
+      isFirstSection = false;
 
-      children.add(Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          child: categoryWidget
-      ));
-      sectionIdx++;
+      if (state.type == CategoryType.grid) {
+        addBoxes();
+        slivers.add(previous.widget);
+      } else {
+        boxes.add(previous.widget);
+      }
     }
-
-    if (continueWatchingActive && !cwInserted) {
-      final bool isFirstSection = !firstCategoryFound;
-      children.add(ContinueWatchingRow(isFirstSection: isFirstSection));
-      cwInserted = true;
-      firstCategoryFound = true;
-    }
-
-    return children;
+    addBoxes();
+    _builtSections = built;
+    return slivers;
   }
+
+  Widget _category(Key key, Category category, _SectionState state, bool isFirstSection) =>
+      switch (state.type!) {
+        CategoryType.row => Padding(
+            key: key,
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: CategoryRow(
+              category: category,
+              applications: state.applications,
+              isFirstSection: isFirstSection,
+            ),
+          ),
+        CategoryType.grid => AppsGrid(
+            key: key,
+            category: category,
+            applications: state.applications,
+            isFirstSection: isFirstSection,
+          ),
+      };
 
   Widget _wallpaper(BuildContext context, WallpaperService wallpaperService) {
     Widget background;
@@ -254,4 +272,64 @@ class _NoPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_NoPainter oldDelegate) => false;
+}
+
+/// Everything about a section that the home screen shows, copied because sections change in place.
+@immutable
+class _SectionState {
+  final LauncherSection section;
+  final int? height;
+  final CategoryType? type;
+  final String? name;
+  final int? columnsCount;
+  final int? rowHeight;
+  final List<App> applications;
+  final List<int> _imageRevisions;
+
+  factory _SectionState(LauncherSection section) => switch (section) {
+        Category() => _SectionState._(
+            section,
+            type: section.type,
+            name: section.name,
+            columnsCount: section.columnsCount,
+            rowHeight: section.rowHeight,
+            applications: List.unmodifiable(section.applications),
+          ),
+        LauncherSpacer() => _SectionState._(section, height: section.height),
+        _ => _SectionState._(section, height: 0),
+      };
+
+  _SectionState._(
+    this.section, {
+    this.height,
+    this.type,
+    this.name,
+    this.columnsCount,
+    this.rowHeight,
+    this.applications = const [],
+  }) : _imageRevisions = [for (final app in applications) app.imageRevision];
+
+  @override
+  bool operator ==(Object other) =>
+      other is _SectionState &&
+      identical(section, other.section) &&
+      height == other.height &&
+      type == other.type &&
+      name == other.name &&
+      columnsCount == other.columnsCount &&
+      rowHeight == other.rowHeight &&
+      // Compares the objects: an updated app is a new one.
+      listEquals(applications, other.applications) &&
+      listEquals(_imageRevisions, other._imageRevisions);
+
+  @override
+  int get hashCode => Object.hash(section, height, type, name, applications.length);
+}
+
+class _BuiltSection {
+  final _SectionState state;
+  final bool isFirst;
+  final Widget widget;
+
+  const _BuiltSection(this.state, this.isFirst, this.widget);
 }

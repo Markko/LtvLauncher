@@ -94,10 +94,12 @@ void main() {
 
       await tester.pumpWidget(
         _buildTestWidget(
-          AppsGrid(
-            category: testCategory,
-            applications: const [],
-          ),
+          CustomScrollView(slivers: [
+            AppsGrid(
+              category: testCategory,
+              applications: const [],
+            ),
+          ]),
           settingsService,
         ),
       );
@@ -113,10 +115,12 @@ void main() {
 
       await tester.pumpWidget(
         _buildTestWidget(
-          AppsGrid(
-            category: testCategory,
-            applications: const [],
-          ),
+          CustomScrollView(slivers: [
+            AppsGrid(
+              category: testCategory,
+              applications: const [],
+            ),
+          ]),
           settingsService,
         ),
       );

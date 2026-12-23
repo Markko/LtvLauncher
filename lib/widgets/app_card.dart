@@ -419,7 +419,9 @@ class _AppCardState extends State<AppCard> with SingleTickerProviderStateMixin {
 
   bool _shouldHighlight(BuildContext context)
   {
-    return FocusManager.instance.highlightMode == FocusHighlightMode.traditional && Focus.of(context).hasFocus;
+    // Focus.of comes first: it subscribes the tile to focus changes, which must also happen in
+    // touch mode. A tile built before the first key press is not rebuilt when the mode changes.
+    return Focus.of(context).hasFocus && FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
   }
 
   Matrix4 _scaleTransform(BuildContext context, String theme, double maxWidth) {

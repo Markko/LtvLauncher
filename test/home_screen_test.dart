@@ -16,6 +16,7 @@ import 'package:flauncher/providers/wallpaper_service.dart';
 import 'package:flauncher/providers/watch_next_service.dart';
 import 'package:flauncher/providers/weather_service.dart';
 import 'package:flauncher/widgets/app_card.dart';
+import 'package:flauncher/widgets/card_focus_style.dart';
 import 'package:flutter/foundation.dart' hide Category;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -222,6 +223,33 @@ void main() {
     appsService.notifyListeners();
     await tester.pumpAndSettle();
     verify(appsService.getAppBanner('a.2')).called(1);
+  });
+
+  testWidgets('the focused tile is highlighted, also when it was built before the first key press', (tester) async {
+    sections = [category('grid', CategoryType.grid, 12), category('row', CategoryType.row, 5)];
+    await pumpHome(tester);
+    // Android starts in touch mode, which shows no highlight until a key is pressed.
+    expect(FocusManager.instance.highlightMode, FocusHighlightMode.touch);
+
+    List<String> highlighted() => [
+          for (final card in find.byType(AppCard).evaluate())
+            if (tester
+                .widget<CardFocusOutline>(
+                    find.descendant(of: find.byWidget(card.widget), matching: find.byType(CardFocusOutline)))
+                .visible)
+              (card.widget as AppCard).application.packageName,
+        ];
+
+    for (final (key, app) in [
+      (LogicalKeyboardKey.arrowRight, 'grid.1'),
+      (LogicalKeyboardKey.arrowDown, 'grid.7'),
+      (LogicalKeyboardKey.arrowLeft, 'grid.6'),
+      (LogicalKeyboardKey.arrowDown, 'row.0'),
+    ]) {
+      await press(tester, key);
+      expect(focusedApp(), app);
+      expect(highlighted(), [app]);
+    }
   });
 
   testWidgets('the highlight pulse stops, and starts again on the next tile', (tester) async {

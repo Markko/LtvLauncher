@@ -1,3 +1,6 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -19,7 +22,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get alphabetical => 'По алфавиту';
 
   @override
-  String get appCardHighlightAnimation => 'Анимация выделения карточки приложения';
+  String get appCardHighlightAnimation =>
+      'Анимация выделения карточки приложения';
 
   @override
   String get appInfo => 'Информация о приложении';
@@ -64,7 +68,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dialogOptionBackButtonActionShowClock => 'Показать часы';
 
   @override
-  String get dialogTextNoFileExplorer => 'Пожалуйста, установите файловый менеджер, чтобы выбрать изображение.';
+  String get dialogTextNoFileExplorer =>
+      'Пожалуйста, установите файловый менеджер, чтобы выбрать изображение.';
 
   @override
   String disambiguateCategoryTitle(String title) {
@@ -158,16 +163,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get showCategoryTitles => 'Показывать заголовки категорий';
 
   @override
-  String get showCategoryAppCount => 'Показывать количество приложений в категориях';
+  String get showCategoryAppCount =>
+      'Показывать количество приложений в категориях';
 
   @override
   String get themes => 'Темы';
 
   @override
-  String get hideHighlightOutlineOnHomescreen => 'Скрыть контур выделения на главном экране';
+  String get hideHighlightOutlineOnHomescreen =>
+      'Скрыть контур выделения на главном экране';
 
   @override
-  String get appSelectorTransitionAnimation => 'Анимация перехода селектора приложений';
+  String get appSelectorTransitionAnimation =>
+      'Анимация перехода селектора приложений';
 
   @override
   String get sort => 'Сортировать';
@@ -209,16 +217,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get accessibility => 'Специальные возможности';
 
   @override
-  String get defaultLauncherIsDefault => 'LTvLauncher является лаунчером по умолчанию';
+  String get defaultLauncherIsDefault =>
+      'LTvLauncher является лаунчером по умолчанию';
 
   @override
-  String get defaultLauncherNotDefault => 'LTvLauncher не является лаунчером по умолчанию';
+  String get defaultLauncherNotDefault =>
+      'LTvLauncher не является лаунчером по умолчанию';
 
   @override
   String get setAsDefaultLauncher => 'Установить как лаунчер по умолчанию';
 
   @override
-  String get defaultLauncherDescription => 'При установке в качестве лаунчера по умолчанию кнопка «Домой» всегда будет возвращать к LTvLauncher. ТВ также будет загружаться напрямую в LTvLauncher.';
+  String get defaultLauncherDescription =>
+      'При установке в качестве лаунчера по умолчанию кнопка «Домой» всегда будет возвращать к LTvLauncher. ТВ также будет загружаться напрямую в LTvLauncher.';
 
   @override
   String get inputs => 'Входы';
@@ -244,7 +255,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get importSuccess => 'Резервная копия успешно импортирована';
 
   @override
-  String get importConfirm => 'Вы уверены, что хотите импортировать резервную копию? Это перезапишет ваши текущие настройки и макет.';
+  String get importConfirm =>
+      'Вы уверены, что хотите импортировать резервную копию? Это перезапишет ваши текущие настройки и макет.';
 
   @override
   String get noBackupFiles => 'Файлы резервных копий не найдены';
@@ -272,10 +284,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get continueWatching => 'Продолжить просмотр';
 
   @override
-  String get showContinueWatchingOnHome => 'Показывать «Продолжить просмотр» на главном экране';
+  String get showContinueWatchingOnHome =>
+      'Показывать «Продолжить просмотр» на главном экране';
 
   @override
-  String get permissionDeniedContinueWatching => 'Требуется разрешение для показа «Продолжить просмотр»';
+  String get permissionDeniedContinueWatching =>
+      'Требуется разрешение для показа «Продолжить просмотр»';
 
   @override
   String get interface => 'Интерфейс';
@@ -302,13 +316,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get screensaverAnimationBounce => 'Отскок DVD';
 
   @override
-  String get screensaverAnimationBounceSubtitle => 'Классический отскок логотипа DVD со сменой цвета у границ';
+  String get screensaverAnimationBounceSubtitle =>
+      'Классический отскок логотипа DVD со сменой цвета у границ';
 
   @override
   String get screensaverAnimationFade => 'Плавное затухание';
 
   @override
-  String get screensaverAnimationFadeSubtitle => 'Плавное исчезновение и появление на новых позициях';
+  String get screensaverAnimationFadeSubtitle =>
+      'Плавное исчезновение и появление на новых позициях';
 
   @override
   String get screensaverAnimationScatter => 'Рассыпание символов';
@@ -341,7 +357,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get disabled => 'Отключено';
 
   @override
-  String get showAppNamesBelowIcons => 'Показывать названия приложений под значками';
+  String get showAppNamesBelowIcons =>
+      'Показывать названия приложений под значками';
 
   @override
   String get dataUsage => 'Использование данных';
@@ -434,7 +451,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get weather => 'Погода';
 
   @override
-  String get showWeatherWarnings => 'Показывать предупреждения о погоде и дожде';
+  String get showWeatherWarnings =>
+      'Показывать предупреждения о погоде и дожде';
 
   @override
   String get temperatureUnit => 'Единица температуры';
@@ -446,7 +464,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get fahrenheit => 'Фаренгейт (°F)';
 
   @override
-  String get breezyWeatherSetupHint => 'Установите Breezy Weather и включите \'Локальный обмен данными\' / \'Gadgetbridge\' в его настройках для отображения погоды и предупреждений.';
+  String get breezyWeatherSetupHint =>
+      'Установите Breezy Weather и включите \'Локальный обмен данными\' / \'Gadgetbridge\' в его настройках для отображения погоды и предупреждений.';
 
   @override
   String get displayAndScreensaver => 'Экран и заставка';
@@ -455,7 +474,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get notifications => 'Уведомления';
 
   @override
-  String get continueWatchingDescription => 'Показывать недавно просмотренные фильмы и передачи на главном экране';
+  String get continueWatchingDescription =>
+      'Показывать недавно просмотренные фильмы и передачи на главном экране';
 
   @override
   String get requestPermission => 'Запросить разрешение';
@@ -467,7 +487,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get openApp => 'Открыть';
 
   @override
-  String get noBlockedAppsDesc => 'Всем приложениям в данный момент разрешено показывать уведомления';
+  String get noBlockedAppsDesc =>
+      'Всем приложениям в данный момент разрешено показывать уведомления';
 
   @override
   String get notificationsAllowed => 'Уведомления разрешены';
@@ -482,7 +503,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dpadOptionsHint => 'OK: Параметры';
 
   @override
-  String get autoAddNewApps => 'Добавлять новые установленные приложения в лаунчер';
+  String get autoAddNewApps =>
+      'Добавлять новые установленные приложения в лаунчер';
 
   @override
   String get whatsNew => 'Что нового';

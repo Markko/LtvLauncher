@@ -1,3 +1,6 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -218,7 +221,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get setAsDefaultLauncher => '기본 런처로 설정';
 
   @override
-  String get defaultLauncherDescription => '기본 런처로 설정하면 홈 버튼은 항상 LTvLauncher로 돌아갑니다. TV도 직접 LTvLauncher로 부팅됩니다.';
+  String get defaultLauncherDescription =>
+      '기본 런처로 설정하면 홈 버튼은 항상 LTvLauncher로 돌아갑니다. TV도 직접 LTvLauncher로 부팅됩니다.';
 
   @override
   String get inputs => '입력';
@@ -302,7 +306,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get screensaverAnimationBounce => 'DVD 바운스';
 
   @override
-  String get screensaverAnimationBounceSubtitle => '벽에 부딪힐 때마다 색상이 바뀌는 클래식 DVD 로고 바운스';
+  String get screensaverAnimationBounceSubtitle =>
+      '벽에 부딪힐 때마다 색상이 바뀌는 클래식 DVD 로고 바운스';
 
   @override
   String get screensaverAnimationFade => '미니멀 페이드';
@@ -446,7 +451,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fahrenheit => '화씨 (°F)';
 
   @override
-  String get breezyWeatherSetupHint => 'Breezy Weather를 설치하고 설정에서 \'로컬 데이터 공유\' / \'Gadgetbridge\'를 활성화하면 날씨 및 강우 경보가 표시됩니다.';
+  String get breezyWeatherSetupHint =>
+      'Breezy Weather를 설치하고 설정에서 \'로컬 데이터 공유\' / \'Gadgetbridge\'를 활성화하면 날씨 및 강우 경보가 표시됩니다.';
 
   @override
   String get displayAndScreensaver => '디스플레이 및 화면 보호기';

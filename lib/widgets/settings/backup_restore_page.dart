@@ -53,7 +53,7 @@ class BackupRestorePage extends StatelessWidget {
     try {
       final settingsService = context.read<SettingsService>();
       final pathStr = await context.read<BackupService>().exportBackup(settingsService);
-      await Share.shareXFiles([XFile(pathStr)], text: 'LTvLauncher Backup');
+      await SharePlus.instance.share(ShareParams(files: [XFile(pathStr)], text: 'LTvLauncher Backup'));
     } catch (e) {
       if (context.mounted) {
         showDialog(

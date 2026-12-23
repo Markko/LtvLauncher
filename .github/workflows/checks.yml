@@ -1,0 +1,56 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+    paths-ignore:
+      - '.github/badges/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Java
+        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: 'zulu'
+          java-version: '21'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version: '3.50.4'
+
+      - name: Install Dependencies
+        run: flutter pub get --enforce-lockfile
+
+      - name: Generate Mocks
+        run: dart run build_runner build
+
+      - name: Generate Database Migrations Schema
+        run: dart run drift_dev schema generate drift_schemas/ test/generated_migrations/
+
+      # Errors and warnings fail the check. Infos are mostly deprecations and only get listed.
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos
+
+      - name: Run Tests
+        run: flutter test
+
+      - name: Build Unsigned Release APK
+        run: flutter build apk --release --target-platform=android-arm,android-arm64

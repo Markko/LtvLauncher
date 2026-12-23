@@ -1,3 +1,6 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -58,13 +61,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get dialogOptionBackButtonActionDoNothing => 'Nada';
 
   @override
-  String get dialogOptionBackButtonActionShowScreensaver => 'Mostrar salvapantallas';
+  String get dialogOptionBackButtonActionShowScreensaver =>
+      'Mostrar salvapantallas';
 
   @override
   String get dialogOptionBackButtonActionShowClock => 'Mostrar reloj';
 
   @override
-  String get dialogTextNoFileExplorer => 'Por favor, instale un gestor de archivos para seleccionar una imagen.';
+  String get dialogTextNoFileExplorer =>
+      'Por favor, instale un gestor de archivos para seleccionar una imagen.';
 
   @override
   String disambiguateCategoryTitle(String title) {
@@ -158,16 +163,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get showCategoryTitles => 'Mostrar títulos de categorías';
 
   @override
-  String get showCategoryAppCount => 'Mostrar recuento de aplicaciones en categorías';
+  String get showCategoryAppCount =>
+      'Mostrar recuento de aplicaciones en categorías';
 
   @override
   String get themes => 'Temas';
 
   @override
-  String get hideHighlightOutlineOnHomescreen => 'Ocultar el contorno de resaltado en la pantalla de inicio';
+  String get hideHighlightOutlineOnHomescreen =>
+      'Ocultar el contorno de resaltado en la pantalla de inicio';
 
   @override
-  String get appSelectorTransitionAnimation => 'Animación de transición del selector de aplicaciones';
+  String get appSelectorTransitionAnimation =>
+      'Animación de transición del selector de aplicaciones';
 
   @override
   String get sort => 'Orden';
@@ -209,16 +217,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get accessibility => 'Accesibilidad';
 
   @override
-  String get defaultLauncherIsDefault => 'LTvLauncher es el lanzador predeterminado';
+  String get defaultLauncherIsDefault =>
+      'LTvLauncher es el lanzador predeterminado';
 
   @override
-  String get defaultLauncherNotDefault => 'LTvLauncher no es el lanzador predeterminado';
+  String get defaultLauncherNotDefault =>
+      'LTvLauncher no es el lanzador predeterminado';
 
   @override
   String get setAsDefaultLauncher => 'Establecer como lanzador predeterminado';
 
   @override
-  String get defaultLauncherDescription => 'Cuando se establece como lanzador predeterminado, el botón de inicio siempre regresará a LTvLauncher. El TV también iniciará directamente en LTvLauncher.';
+  String get defaultLauncherDescription =>
+      'Cuando se establece como lanzador predeterminado, el botón de inicio siempre regresará a LTvLauncher. El TV también iniciará directamente en LTvLauncher.';
 
   @override
   String get inputs => 'Entradas';
@@ -244,10 +255,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get importSuccess => 'Copia de seguridad importada con éxito';
 
   @override
-  String get importConfirm => '¿Está seguro de que desea importar la copia de seguridad? Esto sobrescribirá su configuración y diseño actuales.';
+  String get importConfirm =>
+      '¿Está seguro de que desea importar la copia de seguridad? Esto sobrescribirá su configuración y diseño actuales.';
 
   @override
-  String get noBackupFiles => 'No se encontraron archivos de copia de seguridad';
+  String get noBackupFiles =>
+      'No se encontraron archivos de copia de seguridad';
 
   @override
   String importError(String error) {
@@ -266,7 +279,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get notificationBell => 'Campana de notificaciones';
 
   @override
-  String get autoHideNotificationBell => 'Ocultar campana de notificaciones automáticamente';
+  String get autoHideNotificationBell =>
+      'Ocultar campana de notificaciones automáticamente';
 
   @override
   String get continueWatching => 'Continuar viendo';
@@ -275,7 +289,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get showContinueWatchingOnHome => 'Mostrar Continuar viendo en Inicio';
 
   @override
-  String get permissionDeniedContinueWatching => 'Se requiere permiso para mostrar Continuar viendo';
+  String get permissionDeniedContinueWatching =>
+      'Se requiere permiso para mostrar Continuar viendo';
 
   @override
   String get interface => 'Interfaz';
@@ -302,19 +317,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get screensaverAnimationBounce => 'Rebote DVD';
 
   @override
-  String get screensaverAnimationBounceSubtitle => 'Rebote clásico de logotipo DVD con cambio de color al chocar';
+  String get screensaverAnimationBounceSubtitle =>
+      'Rebote clásico de logotipo DVD con cambio de color al chocar';
 
   @override
   String get screensaverAnimationFade => 'Desvanecimiento sutil';
 
   @override
-  String get screensaverAnimationFadeSubtitle => 'Desvanecimiento suave en nuevas posiciones';
+  String get screensaverAnimationFadeSubtitle =>
+      'Desvanecimiento suave en nuevas posiciones';
 
   @override
   String get screensaverAnimationScatter => 'Dispersión de caracteres';
 
   @override
-  String get screensaverAnimationScatterSubtitle => 'Caracteres animados que rebotan';
+  String get screensaverAnimationScatterSubtitle =>
+      'Caracteres animados que rebotan';
 
   @override
   String get dataUsagePeriod => 'Período de uso de datos';
@@ -410,7 +428,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get hebrew => 'Hebreo';
 
   @override
-  String get hidePersistentNotifications => 'Ocultar notificaciones persistentes';
+  String get hidePersistentNotifications =>
+      'Ocultar notificaciones persistentes';
 
   @override
   String get blockedNotificationApps => 'Aplicaciones bloqueadas';
@@ -446,7 +465,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get fahrenheit => 'Fahrenheit (°F)';
 
   @override
-  String get breezyWeatherSetupHint => 'Instala Breezy Weather y activa \'Compartir datos locales\' / \'Gadgetbridge\' en sus ajustes para ver el clima y avisos de lluvia.';
+  String get breezyWeatherSetupHint =>
+      'Instala Breezy Weather y activa \'Compartir datos locales\' / \'Gadgetbridge\' en sus ajustes para ver el clima y avisos de lluvia.';
 
   @override
   String get displayAndScreensaver => 'Pantalla y salvapantallas';
@@ -455,7 +475,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get notifications => 'Notificaciones';
 
   @override
-  String get continueWatchingDescription => 'Mostrar películas y series vistas recientemente en la pantalla de inicio';
+  String get continueWatchingDescription =>
+      'Mostrar películas y series vistas recientemente en la pantalla de inicio';
 
   @override
   String get requestPermission => 'Solicitar permiso';
@@ -467,7 +488,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get openApp => 'Abrir';
 
   @override
-  String get noBlockedAppsDesc => 'Todas las aplicaciones tienen permitido mostrar notificaciones';
+  String get noBlockedAppsDesc =>
+      'Todas las aplicaciones tienen permitido mostrar notificaciones';
 
   @override
   String get notificationsAllowed => 'Notificaciones permitidas';
@@ -482,7 +504,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get dpadOptionsHint => 'OK: Opciones';
 
   @override
-  String get autoAddNewApps => 'Añadir aplicaciones recién instaladas al iniciador';
+  String get autoAddNewApps =>
+      'Añadir aplicaciones recién instaladas al iniciador';
 
   @override
   String get whatsNew => 'Novedades';

@@ -1,3 +1,6 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -19,7 +22,8 @@ class AppLocalizationsSl extends AppLocalizations {
   String get alphabetical => 'Po abecedi';
 
   @override
-  String get appCardHighlightAnimation => 'Animacija označevanja kartice aplikacije';
+  String get appCardHighlightAnimation =>
+      'Animacija označevanja kartice aplikacije';
 
   @override
   String get appInfo => 'Podatki o aplikaciji';
@@ -58,13 +62,15 @@ class AppLocalizationsSl extends AppLocalizations {
   String get dialogOptionBackButtonActionDoNothing => 'Ne naredi ničesar';
 
   @override
-  String get dialogOptionBackButtonActionShowScreensaver => 'Prikaži ohranjevalnik zaslona';
+  String get dialogOptionBackButtonActionShowScreensaver =>
+      'Prikaži ohranjevalnik zaslona';
 
   @override
   String get dialogOptionBackButtonActionShowClock => 'Prikaži uro';
 
   @override
-  String get dialogTextNoFileExplorer => 'Za izbiro slike namestite raziskovalec datotek.';
+  String get dialogTextNoFileExplorer =>
+      'Za izbiro slike namestite raziskovalec datotek.';
 
   @override
   String disambiguateCategoryTitle(String title) {
@@ -164,10 +170,12 @@ class AppLocalizationsSl extends AppLocalizations {
   String get themes => 'Teme';
 
   @override
-  String get hideHighlightOutlineOnHomescreen => 'Skrij obrobo poudarka na domačem zaslonu';
+  String get hideHighlightOutlineOnHomescreen =>
+      'Skrij obrobo poudarka na domačem zaslonu';
 
   @override
-  String get appSelectorTransitionAnimation => 'Prehodna animacija izbirnika aplikacij';
+  String get appSelectorTransitionAnimation =>
+      'Prehodna animacija izbirnika aplikacij';
 
   @override
   String get sort => 'Razvrsti';
@@ -218,7 +226,8 @@ class AppLocalizationsSl extends AppLocalizations {
   String get setAsDefaultLauncher => 'Nastavi kot privzeti zaganjalnik';
 
   @override
-  String get defaultLauncherDescription => 'Ko je nastavljen kot privzeti zaganjalnik, se s pritiskom na gumb Domov vedno vrnete v LTvLauncher. TV se bo zagnal neposredno v LTvLauncher.';
+  String get defaultLauncherDescription =>
+      'Ko je nastavljen kot privzeti zaganjalnik, se s pritiskom na gumb Domov vedno vrnete v LTvLauncher. TV se bo zagnal neposredno v LTvLauncher.';
 
   @override
   String get inputs => 'Vhodi';
@@ -244,7 +253,8 @@ class AppLocalizationsSl extends AppLocalizations {
   String get importSuccess => 'Varnostna kopija uspešno uvožena';
 
   @override
-  String get importConfirm => 'Ali ste prepričani, da želite uvoziti varnostno kopijo? To bo prepisalo vaše trenutne nastavitve in postavitev.';
+  String get importConfirm =>
+      'Ali ste prepričani, da želite uvoziti varnostno kopijo? To bo prepisalo vaše trenutne nastavitve in postavitev.';
 
   @override
   String get noBackupFiles => 'Datotek varnostnih kopij ni bilo mogoče najti';
@@ -272,10 +282,12 @@ class AppLocalizationsSl extends AppLocalizations {
   String get continueWatching => 'Nadaljuj z ogledom';
 
   @override
-  String get showContinueWatchingOnHome => 'Prikaži Nadaljuj z ogledom na domačem zaslonu';
+  String get showContinueWatchingOnHome =>
+      'Prikaži Nadaljuj z ogledom na domačem zaslonu';
 
   @override
-  String get permissionDeniedContinueWatching => 'Za prikaz Nadaljuj z ogledom je potrebno dovoljenje';
+  String get permissionDeniedContinueWatching =>
+      'Za prikaz Nadaljuj z ogledom je potrebno dovoljenje';
 
   @override
   String get interface => 'Vmesnik';
@@ -302,19 +314,22 @@ class AppLocalizationsSl extends AppLocalizations {
   String get screensaverAnimationBounce => 'DVD odboj';
 
   @override
-  String get screensaverAnimationBounceSubtitle => 'Klasičen odboj logotipa s spreminjanjem barv ob stenah';
+  String get screensaverAnimationBounceSubtitle =>
+      'Klasičen odboj logotipa s spreminjanjem barv ob stenah';
 
   @override
   String get screensaverAnimationFade => 'Minimalno bledenje';
 
   @override
-  String get screensaverAnimationFadeSubtitle => 'Gladko bledenje in pojavljanje na novih položajih';
+  String get screensaverAnimationFadeSubtitle =>
+      'Gladko bledenje in pojavljanje na novih položajih';
 
   @override
   String get screensaverAnimationScatter => 'Razpršeni znaki';
 
   @override
-  String get screensaverAnimationScatterSubtitle => 'Razposajeni poskakujoči znaki';
+  String get screensaverAnimationScatterSubtitle =>
+      'Razposajeni poskakujoči znaki';
 
   @override
   String get dataUsagePeriod => 'Obdobje porabe podatkov';
@@ -446,7 +461,8 @@ class AppLocalizationsSl extends AppLocalizations {
   String get fahrenheit => 'Fahrenheit (°F)';
 
   @override
-  String get breezyWeatherSetupHint => 'Namestite Breezy Weather in v njegovih nastavitvah omogočite »Lokalna skupna raba podatkov« / »Gadgetbridge«, da boste videli opozorila za vreme in dež.';
+  String get breezyWeatherSetupHint =>
+      'Namestite Breezy Weather in v njegovih nastavitvah omogočite »Lokalna skupna raba podatkov« / »Gadgetbridge«, da boste videli opozorila za vreme in dež.';
 
   @override
   String get displayAndScreensaver => 'Zaslon in ohranjevalnik';
@@ -455,7 +471,8 @@ class AppLocalizationsSl extends AppLocalizations {
   String get notifications => 'Obvestila';
 
   @override
-  String get continueWatchingDescription => 'Prikaži nedavno gledane filme in TV-oddaje iz podprtih aplikacij na domačem zaslonu';
+  String get continueWatchingDescription =>
+      'Prikaži nedavno gledane filme in TV-oddaje iz podprtih aplikacij na domačem zaslonu';
 
   @override
   String get requestPermission => 'Zahtevaj dovoljenje';
@@ -467,7 +484,8 @@ class AppLocalizationsSl extends AppLocalizations {
   String get openApp => 'Odpri';
 
   @override
-  String get noBlockedAppsDesc => 'Vsem aplikacijam je trenutno dovoljeno prikazovanje obvestil';
+  String get noBlockedAppsDesc =>
+      'Vsem aplikacijam je trenutno dovoljeno prikazovanje obvestil';
 
   @override
   String get notificationsAllowed => 'Obvestila dovoljena';
@@ -482,7 +500,8 @@ class AppLocalizationsSl extends AppLocalizations {
   String get dpadOptionsHint => 'OK: Možnosti';
 
   @override
-  String get autoAddNewApps => 'Dodaj na novo nameščene aplikacije v zaganjalnik';
+  String get autoAddNewApps =>
+      'Dodaj na novo nameščene aplikacije v zaganjalnik';
 
   @override
   String get whatsNew => 'Novosti';

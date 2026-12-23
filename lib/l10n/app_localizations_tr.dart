@@ -1,3 +1,6 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -58,13 +61,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get dialogOptionBackButtonActionDoNothing => 'Hiçbir şey yapma';
 
   @override
-  String get dialogOptionBackButtonActionShowScreensaver => 'Ekran koruyucuyu göster';
+  String get dialogOptionBackButtonActionShowScreensaver =>
+      'Ekran koruyucuyu göster';
 
   @override
   String get dialogOptionBackButtonActionShowClock => 'Saati göster';
 
   @override
-  String get dialogTextNoFileExplorer => 'Resim seçmek için lütfen bir dosya gezgini yükleyin.';
+  String get dialogTextNoFileExplorer =>
+      'Resim seçmek için lütfen bir dosya gezgini yükleyin.';
 
   @override
   String disambiguateCategoryTitle(String title) {
@@ -164,10 +169,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get themes => 'Temalar';
 
   @override
-  String get hideHighlightOutlineOnHomescreen => 'Ana ekranda vurgu anahattını gizle';
+  String get hideHighlightOutlineOnHomescreen =>
+      'Ana ekranda vurgu anahattını gizle';
 
   @override
-  String get appSelectorTransitionAnimation => 'Uygulama seçici geçiş animasyonu';
+  String get appSelectorTransitionAnimation =>
+      'Uygulama seçici geçiş animasyonu';
 
   @override
   String get sort => 'Sırala';
@@ -212,13 +219,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get defaultLauncherIsDefault => 'LTvLauncher varsayılan başlatıcıdır';
 
   @override
-  String get defaultLauncherNotDefault => 'LTvLauncher varsayılan başlatıcı değildir';
+  String get defaultLauncherNotDefault =>
+      'LTvLauncher varsayılan başlatıcı değildir';
 
   @override
   String get setAsDefaultLauncher => 'Varsayılan başlatıcı olarak ayarla';
 
   @override
-  String get defaultLauncherDescription => 'Varsayılan başlatıcı olarak ayarlandığında, Ana Sayfa düğmesi her zaman LTvLauncher\'a döner. TV de doğrudan LTvLauncher\'da başlar.';
+  String get defaultLauncherDescription =>
+      'Varsayılan başlatıcı olarak ayarlandığında, Ana Sayfa düğmesi her zaman LTvLauncher\'a döner. TV de doğrudan LTvLauncher\'da başlar.';
 
   @override
   String get inputs => 'Girişler';
@@ -244,7 +253,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get importSuccess => 'Yedek başarıyla içe aktarıldı';
 
   @override
-  String get importConfirm => 'Yedeği içe aktarmak istediğinizden emin misiniz? Bu işlem mevcut ayarlarınızın ve düzeninizin üzerine yazacaktır.';
+  String get importConfirm =>
+      'Yedeği içe aktarmak istediğinizden emin misiniz? Bu işlem mevcut ayarlarınızın ve düzeninizin üzerine yazacaktır.';
 
   @override
   String get noBackupFiles => 'Yedek dosyası bulunamadı';
@@ -272,10 +282,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get continueWatching => 'İzlemeye Devam Et';
 
   @override
-  String get showContinueWatchingOnHome => 'Ana Ekranda İzlemeye Devam Et\'i göster';
+  String get showContinueWatchingOnHome =>
+      'Ana Ekranda İzlemeye Devam Et\'i göster';
 
   @override
-  String get permissionDeniedContinueWatching => 'İzlemeye Devam Et\'i göstermek için izin gerekli';
+  String get permissionDeniedContinueWatching =>
+      'İzlemeye Devam Et\'i göstermek için izin gerekli';
 
   @override
   String get interface => 'Arayüz';
@@ -302,19 +314,22 @@ class AppLocalizationsTr extends AppLocalizations {
   String get screensaverAnimationBounce => 'DVD sekmesi';
 
   @override
-  String get screensaverAnimationBounceSubtitle => 'Kenarlara çarptıkça renk değiştiren klasik DVD logosu sekmesi';
+  String get screensaverAnimationBounceSubtitle =>
+      'Kenarlara çarptıkça renk değiştiren klasik DVD logosu sekmesi';
 
   @override
   String get screensaverAnimationFade => 'Hafif kararma';
 
   @override
-  String get screensaverAnimationFadeSubtitle => 'Yeni konumlarda yumuşakça kaybolup belirme';
+  String get screensaverAnimationFadeSubtitle =>
+      'Yeni konumlarda yumuşakça kaybolup belirme';
 
   @override
   String get screensaverAnimationScatter => 'Karakter dağılması';
 
   @override
-  String get screensaverAnimationScatterSubtitle => 'Eğlenceli zıplayan karakterler';
+  String get screensaverAnimationScatterSubtitle =>
+      'Eğlenceli zıplayan karakterler';
 
   @override
   String get dataUsagePeriod => 'Veri Kullanım Dönemi';
@@ -341,7 +356,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get disabled => 'Devre Dışı';
 
   @override
-  String get showAppNamesBelowIcons => 'Uygulama adlarını simgelerin altında göster';
+  String get showAppNamesBelowIcons =>
+      'Uygulama adlarını simgelerin altında göster';
 
   @override
   String get dataUsage => 'Veri Kullanımı';
@@ -446,7 +462,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get fahrenheit => 'Fahrenheit (°F)';
 
   @override
-  String get breezyWeatherSetupHint => 'Hava durumu ve yağmur uyarılarını görmek için Breezy Weather\'ı yükleyin ve ayarlarından \'Yerel veri paylaşımı\' / \'Gadgetbridge\' özelliğini etkinleştirin.';
+  String get breezyWeatherSetupHint =>
+      'Hava durumu ve yağmur uyarılarını görmek için Breezy Weather\'ı yükleyin ve ayarlarından \'Yerel veri paylaşımı\' / \'Gadgetbridge\' özelliğini etkinleştirin.';
 
   @override
   String get displayAndScreensaver => 'Ekran ve Ekran Koruyucu';
@@ -455,7 +472,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get notifications => 'Bildirimler';
 
   @override
-  String get continueWatchingDescription => 'Son izlenen filmleri ve dizileri ana ekranda göster';
+  String get continueWatchingDescription =>
+      'Son izlenen filmleri ve dizileri ana ekranda göster';
 
   @override
   String get requestPermission => 'İzin İste';
@@ -467,7 +485,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get openApp => 'Aç';
 
   @override
-  String get noBlockedAppsDesc => 'Şu anda tüm uygulamaların bildirim göstermesine izin veriliyor';
+  String get noBlockedAppsDesc =>
+      'Şu anda tüm uygulamaların bildirim göstermesine izin veriliyor';
 
   @override
   String get notificationsAllowed => 'Bildirimlere İzin Verildi';
